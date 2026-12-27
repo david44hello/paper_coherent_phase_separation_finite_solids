@@ -1,0 +1,1065 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={No Misfit Strain, However Large, Can Stop Spinodal Decomposition in a Large Enough Free-Standing Crystal},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Spinodal decomposition in free-standing crystals]{No Misfit Strain, However Large, Can Stop Spinodal Decomposition in a Large Enough Free-Standing Crystal}
+\author{Dave Goel}
+\subjclass[2020]{Primary 74B05; Secondary 74N20, 74G65, 35Q74, 35K35}
+\keywords{coherent phase separation, misfit strain, spinodal decomposition, critical size, free surface, linear elasticity, harmonic functions, Cahn--Hilliard--Larch\'e equations}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ctensor}{\mathbb{C}}
+\newcommand{\veps}{\boldsymbol{\varepsilon}}
+\newcommand{\vsig}{\boldsymbol{\sigma}}
+\newcommand{\vtau}{\boldsymbol{\tau}}
+\newcommand{\vu}{\mathbf{u}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vg}{\mathbf{g}}
+\newcommand{\vn}{\mathbf{n}}
+\newcommand{\vk}{\mathbf{k}}
+\newcommand{\vI}{\mathbf{I}}
+\newcommand{\vK}{\mathbf{K}}
+\newcommand{\vM}{\mathbf{M}}
+\newcommand{\vE}{\mathbf{E}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\Per}{\mathrm{Per}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Efree}{E_{\mathrm{el}}^{\mathrm{free}}}
+\newcommand{\EBC}{E_{\mathrm{BC}}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Rcal}{\mathcal{R}}
+\newcommand{\Lfree}{\Lambda_1^{\mathrm{free}}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25673936}{December 27, 2026, 03:15 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QLDCC.HDSVR}{mathpreprints.org/QLDCC.HDSVR}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+When a solid separates into two phases on one coherent crystal lattice, the misfit between the phases costs elastic energy. In an unbounded isotropic solid with equal misfit in all directions this energy depends only on the variance of the composition (Bitter, Crum, Cahn), and a large misfit can suppress spinodal decomposition altogether. We study finite bodies with a free surface, in three-dimensional linear elasticity with a misfit strain proportional to the composition. A composition that varies linearly in space costs no elastic energy, whatever the shape of the body and whatever its elastic constants. Therefore the misfit, however large, can raise the critical size for spinodal decomposition at most by a factor that depends only on the shape and on the gradient energy. For a ball with isotropic gradient energy the increase is at most 7.43 percent, and for isotropic elasticity and equal misfit in all directions we derive the exact equation for its threshold. In this isotropic case the strain cannot be removed completely, however: every two-phase pattern in a ball keeps at least the fraction $19(1-\nu)/(64(7+5\nu))$ of the Bitter--Crum energy, where $\nu$ is Poisson's ratio. The proof starts from an exact splitting of the isotropic energy on every bounded Lipschitz domain, by which only the harmonic part of the composition can relax at the surface. We determine this relaxation for half-spaces, balls and spherical cavities, prove bounds for anisotropic and two-phase crystals, and show for stiffness independent of composition that the uniform state attracts every energy-dissipating solution of the Cahn--Hilliard--Larch\'e equations exponentially fast, if the second derivative of the chemical energy stays above the negative of the threshold at all admissible compositions.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QLDCC.HDSVR}{mathpreprints.org/QLDCC.HDSVR} and \href{https://github.com/david44hello/paper_coherent_phase_separation_finite_solids/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 03:15 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25673936}{doi:10.5281/zenodo.25673936} (latest \href{https://doi.org/10.5281/zenodo.25673935}{25673935}) \textperiodcentered{} \href{https://github.com/david44hello/paper_coherent_phase_separation_finite_solids/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{subsec:question}
+
+Many solids separate into two phases while their crystal lattice stays continuous across the interfaces. Examples are precipitates in alloys such as $\mathrm{Ni\text{--}Al}$, $\mathrm{Cu\text{--}Co}$, $\mathrm{Al\text{--}Zn}$, and $\mathrm{Au\text{--}Ni}$~\cite{AshbyBrown1963,ArdellNicholson1966,Phillips1966,Ardell1972,RundmanHilliard1967,GoldingMoss1967}, hydrogen in palladium~\cite{Alefeld1972,SchwarzKhachaturyan2006}, and lithium in the battery material $\mathrm{Li}_x\mathrm{FePO}_4$~\cite{Padhi1997,Yamada2006,Meethong2007ESL,CogswellBazant2012,Lim2016}. The lattice parameter depends on the composition, so a continuous lattice is strained, and the strain costs elastic energy. In the simplest model, Vegard's law, the stress-free strain is $c\,\veps_0$, where $c$ is the composition and $\veps_0$ a constant symmetric matrix. The misfit is called \emph{dilatational} when it is the same in all directions, $\veps_0=\eta\,\vI$.
+
+Bitter~\cite{Bitter1931}, Crum (reported by Nabarro~\cite{Nabarro1940}), and Cahn~\cite{Cahn1961} showed that in an infinite or periodic isotropic solid with dilatational misfit the elastic energy does not depend on the arrangement of the phases. It is
+\begin{equation}\label{eq:intro-bc}
+\EBC[c;\Omega] = \frac{\eta^2 Y}{1-\nu}\int_\Omega (c(\vx)-\bar{c})^2\dd V,
+\end{equation}
+where $Y$ is Young's modulus, $\nu$ is Poisson's ratio, and $\bar{c}$ is the mean of $c$. This has a strong consequence for spinodal decomposition, the spontaneous growth of small fluctuations. Without elasticity, a uniform composition $\bar{c}$ in a large body is unstable as soon as the second derivative $f''_{\mathrm{ch}}(\bar{c})$ of the chemical free-energy density is negative. With the energy~\eqref{eq:intro-bc} it stays stable until $f''_{\mathrm{ch}}(\bar{c}) < -2\eta^2 Y/(1-\nu)$, so a large misfit can suppress the decomposition altogether.
+
+A particle, however, has a free surface, and it can bend, swell, and shear. How much of the energy~\eqref{eq:intro-bc} can a free surface remove, and for which compositions? What remains of the stabilizing effect of the misfit in a finite body, and is there a two-phase pattern that escapes the elastic energy? This paper answers these questions in three-dimensional linear elasticity.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig3_spinodal_ceiling_and_bathtub.pdf}
+\caption{Two limits in a ball. (a) Misfit cannot stabilize a ball with a free surface by more than a fixed amount. The uniform state of an isotropic ball of radius $R$ becomes unstable when $-f''_{\mathrm{ch}}(\bar{c})$ exceeds $\hat{\Lambda}\kappa/R^2$, where $\kappa$ is the gradient-energy coefficient. The solid curve is the exact threshold $\hat{\Lambda}(\beta)$ of Theorem~\ref{thm:spinodal}(3) as a function of the misfit parameter $\beta=2\eta^2 YR^2/((1-\nu)\kappa)$. It rises from $4.333$ to the bound $5$ and no further, whereas the energy~\eqref{eq:intro-bc} of an infinite solid would give $4.333+\beta$ (dash-dotted). (b) With isotropic elasticity and dilatational misfit, the strain never disappears from a two-phase pattern in a ball. The solid curve $\Phi$ is the least squared distance of a two-phase pattern from the linear compositions, divided by its variance, for each volume fraction $\bar{c}$ (Theorem~\ref{thm:bathtub}(2)). It is attained by planar cuts. The dashed curve is the resulting lower bound for the elastic energy, as a fraction of~\eqref{eq:intro-bc}, for $\nu=0.27$.}
+\label{fig:spinodal-bathtub}
+\end{figure}
+
+\subsection{Results}\label{subsec:results}
+
+Let $\Omega\subset\R^3$ be a bounded connected Lipschitz domain, filled by a linearly elastic solid whose surface is free of traction, and let $\Efree[c]$ be its elastic energy after relaxation. The precise setting and the six theorems are in Section~\ref{sec:setting}. In words, they say the following.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Only the harmonic part of the composition can relax} (Theorem~\ref{thm:splitting}). Let the solid be isotropic with dilatational misfit. Project $c$ in $L^2(\Omega)$ onto the harmonic functions. The remaining part of $c$ pays the full energy~\eqref{eq:intro-bc}, for every domain, and there is no interaction between the two parts. If $\Omega$ has no internal cavity, then the free surface lowers the energy of $c$ if and only if $c-\bar{c}$ has a harmonic part. For example, a core-shell pattern in a ball, or any other radial composition, gains nothing from the free surface.
+\item \emph{Flat, convex, and concave surfaces} (Theorem~\ref{thm:curvature}). Let the solid be as in (a). At the surface of a half-space, harmonic compositions keep exactly the fraction $\frac{1-\nu}{2}$ of the energy~\eqref{eq:intro-bc}. In a ball they keep less, and around a spherical cavity they keep more. We determine all eigenvalues of the relaxation. For the ball and the cavity they are equivalent to the classical Cosserat eigenvalues~\cite{Mikhlin1973,MarkenscoffPaukshto1998}. In a ball, $c$ always keeps at least $\frac{\eta^2Y}{7+5\nu}$ times its squared distance from the linear functions (constants included), and this constant is sharp.
+\item \emph{A large misfit raises the critical size only by a bounded factor} (Theorem~\ref{thm:spinodal} and Corollary~\ref{cor:critical-size}). A linear composition costs no elastic energy, for every domain, every constant matrix $\veps_0$, and all elastic constants, even if they are anisotropic and vary in space. Hence in every body of sufficiently large volume the uniform state is unstable when $f''_{\mathrm{ch}}(\bar{c})<0$, no matter how large the misfit is. With isotropic gradient energy the misfit can raise the critical size of a ball by at most $7.43\%$, and that of a rectangular box by at most $10.27\%$. For an isotropic ball with dilatational misfit we find the threshold exactly (Figure~\ref{fig:spinodal-bathtub}(a)).
+\item \emph{In an isotropic ball no two-phase pattern escapes the elastic energy} (Theorem~\ref{thm:bathtub}). In every domain, a suitable planar cut has the least $L^2$-distance from the linear functions among all two-phase patterns of the same volume fraction. In an isotropic ball with dilatational misfit it follows that every pattern keeps more than the fraction $\frac{19(1-\nu)}{64(7+5\nu)}$ of the energy~\eqref{eq:intro-bc} (Figure~\ref{fig:spinodal-bathtub}(b)). For the ball that is cut into two halves we compute the energy exactly. It is $18.4\%$ of~\eqref{eq:intro-bc} at $\nu=0.27$. We derive bounds for the critical radius of a particle with sharp interfaces.
+\item \emph{Anisotropic and two-phase crystals} (Theorem~\ref{thm:anisotropic}). We prove upper and lower bounds for the energy when the elastic constants depend on the composition, and when the crystal and the misfit have no symmetry. For cubic crystals the bounds contain exactly the two moduli of Cahn~\cite{Cahn1962}.
+\item \emph{Below the threshold the uniform state attracts all solutions} (Theorem~\ref{thm:dynamics}). Let the stiffness be independent of the composition, let the mobility be bounded below by a positive constant, and let $f''_{\mathrm{ch}}>-\Lambda$ at all admissible compositions, not only at $\bar{c}$, where $\Lambda$ is the value of $-f''_{\mathrm{ch}}(\bar{c})$ at which the uniform state loses its linear stability. Then the uniform state is the only minimizer and the only stationary state among all states with the same mean, and every energy-dissipating weak solution of the Cahn--Hilliard--Larch\'e equations converges to it at an explicit exponential rate.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{What was known and what this paper adds.}
+\label{tab:known-new}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Question & Known before & This paper \\
+\midrule
+Elastic energy of a composition & Formula~\eqref{eq:intro-bc} for infinite isotropic solids~\cite{Bitter1931,Cahn1961} & Exact splitting for every bounded Lipschitz domain, and when~\eqref{eq:intro-bc} still holds (Thm.~\ref{thm:splitting}) \\
+\addlinespace
+Relaxation at curved surfaces & Cosserat eigenvalues of ball and cavity~\cite{Mikhlin1973,MarkenscoffPaukshto1998} & Their meaning for coherent energies, the law for the half-space, the sharp constant $\frac{1}{7+5\nu}$ (Thm.~\ref{thm:curvature}) \\
+\addlinespace
+Compositions without stress & Linear fields in isotropic, simply connected bodies~\cite{BoleyWeiner1960,Szabo1989} & Linear fields in every body, for all elastic constants (Thm.~\ref{thm:spinodal}(1)) \\
+\addlinespace
+Critical size for spinodal decomposition & Linear stability of spheres and near flat surfaces~\cite{Johnson2001,Hoyt2009,TangKarma2012}; a bounded increase in particles~\cite{ZhangTang2027} & A bound for every shape and all elastic constants, the exact equation for the isotropic ball (Thm.~\ref{thm:spinodal}, Cor.~\ref{cor:critical-size}) \\
+\addlinespace
+Two-phase patterns & Energies of given patterns, such as two half-balls~\cite{Kolesnikova2018} & A lower bound for all patterns in an isotropic ball (Thm.~\ref{thm:bathtub}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theorems~\ref{thm:splitting} to~\ref{thm:dynamics} are proved in Sections~\ref{sec:proof1} to~\ref{sec:proof6}. Section~\ref{sec:numerics} compares them with numerical solutions and evaluates them for six materials. Section~\ref{sec:scope} lists the limits of the model and open questions. The details of the computations are in Appendix~\ref{app:computations}.
+
+\subsection{Relation to earlier work}\label{subsec:context}
+
+\paragraph{Infinite media.} Eshelby~\cite{Eshelby1957} treated the elastic field of an inclusion. Cahn~\cite{Cahn1962} and Khachaturyan~\cite{Khachaturyan1983} extended~\eqref{eq:intro-bc} to anisotropic crystals, where plane waves of composition relax along elastically soft directions. Larch\'e and Cahn~\cite{LarcheCahn1973,LarcheCahn1982,LarcheCahn1985}, Onuki~\cite{Onuki1989,Onuki2002}, Fratzl, Penrose, and Lebowitz~\cite{Fratzl1999}, and Garcke~\cite{Garcke2003} developed the coupled theory of diffusion and stress. Theorem~\ref{thm:anisotropic} brings the moduli of Cahn and of Khachaturyan, together with comparison arguments known from composites~\cite{HashinShtrikman1963,Levin1967,Milton2002}, to finite bodies with a free surface.
+
+\paragraph{Free surfaces and finite particles.} Larch\'e and Cahn~\cite{LarcheCahn1985} and Schwarz and Khachaturyan~\cite{SchwarzKhachaturyan1995,SchwarzKhachaturyan2006} pointed out that free surfaces relax the long-wavelength modes. Johnson~\cite{Johnson2001} studied spinodal decomposition in a radially stressed sphere, and Hoyt~\cite{Hoyt2009} found that in very small spheres the first unstable mode is the first-order spherical harmonic. Song and Ahluwalia~\cite{SongAhluwalia2008} saw no critical size in their traction-free model, in contrast to constrained particles. Size effects in battery particles were studied in~\cite{BurchBazant2009,CogswellBazant2012}. Tang and Karma~\cite{TangKarma2012} discovered that a flat free surface has its own unstable modes. In their two-dimensional model these modes are unstable up to the spinodal without elasticity, $f''_{\mathrm{ch}}(\bar{c})=0$. Their misfit acts only in the plane of the deformation, and then harmonic compositions cost no energy. In three dimensions with dilatational misfit, Theorem~\ref{thm:curvature}(1) gives a different answer for the half-space: there the surface reduces the shift of the spinodal to exactly the fraction $\frac{1-\nu}{2}$, and it does not remove it (Remark~\ref{rem:flat-surface}). In a finite body it is the linear composition that removes the shift as the body grows.
+
+\paragraph{Cosserat spectrum and stress-free fields.} The eigenvalues of Theorem~\ref{thm:curvature} for the ball and the cavity are not new as numbers. They are rational functions of the classical Cosserat eigenvalues of the traction problem~\cite{Mikhlin1973,MarkenscoffPaukshto1998,LiuMarkenscoffPaukshto1998}, and Section~5 of~\cite{MarkenscoffPaukshto1998} studies an operator that determines our relaxation operator (Remark~\ref{rem:cosserat}). New are the splitting on arbitrary Lipschitz domains, the condition for equality in~\eqref{eq:intro-bc}, the law for the half-space with its place between ball and cavity, and the sharp lower bound for the energy in a ball. Expansions in spherical harmonics are classical in thermoelasticity~\cite{BoleyWeiner1960,Nowacki1986}. Boley and Weiner~\cite{BoleyWeiner1960} and Szab\'o~\cite{Szabo1989} noted that linear temperature or composition fields are free of stress in simply connected isotropic bodies. Theorem~\ref{thm:spinodal}(1) gives one quadratic displacement that works for every body and all elastic constants.
+
+\paragraph{Two-phase patterns and dynamics.} Kolesnikova et al.~\cite{Kolesnikova2018} used series to compute the strain energy of spherical particles made of two caps, and they discuss difficulties with the convergence. Their largest value is above the bound that we prove for all caps (Remark~\ref{rem:earlier-computation}). Theorem~\ref{thm:bathtub} concerns all measurable patterns. It uses the bathtub principle~\cite{LiebLoss2001} and, for the critical radius, the relative isoperimetric inequality of Bokowski and Sperner~\cite{BokowskiSperner1979}. Nucleation barriers with elastic energy were studied in~\cite{KnupferKohnOtto2013}. Bounds on coarsening rates~\cite{KohnOtto2002,ContiNiethammerOtto2006} and the existence theory for the Cahn--Hilliard--Larch\'e equations~\cite{Garcke2003} concern regimes other than that of Theorem~\ref{thm:dynamics}, which treats the approach to the uniform state below the threshold.
+
+\medskip
+During the preparation and submission of this manuscript, we learned that Zhang and Tang~\cite{ZhangTang2027} had also found that the critical size stays bounded: they report that coherency stress raises the critical size of nanoscale particles by less than about ten percent, even when the misfit energy diverges. Our proof was found independently. This paper proves a bound that does not depend on the misfit for bodies of every shape, for all elastic constants, and for every constant misfit matrix, and it goes on to the question that comes after the instability, namely how much elastic energy the two-phase patterns must keep. For the critical size, Corollary~\ref{cor:critical-size} gives the bound as an explicit function of the shape and of the gradient energy. For the isotropic ball, Theorem~\ref{thm:spinodal}(3) gives the threshold for every size of the misfit as the root of one explicit equation, its exact value at $\beta=35/8$, and its expansion $5-5\beta^{-1/2}+20\beta^{-1}+O(\beta^{-3/2})$ for large misfit.
+
+\section{Setting and theorems}\label{sec:setting}
+
+\subsection{Notation}\label{subsec:notation}
+
+Unless stated otherwise, $\Omega\subset\R^3$ denotes a bounded connected Lipschitz domain with outward unit normal $\vn$ on $\partial\Omega$, or, where explicitly stated for unbounded boundary geometries, the open half-space $\R^3_+ := \{(x,y,z)\in\R^3 : z>0\}$ or the exterior spherical cavity $\Omega_{\mathrm{ext}} := \R^3\setminus\overline{B_R}$ outside the open ball $B_R := \{\vx\in\R^3 : |\vx|<R\}$ of radius $R>0$. We write $L^2(\Omega)$ with inner product $\langle f,g\rangle_{L^2(\Omega)} = \int_\Omega f g\dd V$ and norm $\|f\|_{L^2(\Omega)}$, and $|\Omega|$ for the three-dimensional Lebesgue measure of $\Omega$. As usual, $H_0^2(\Omega)$ is the closure of $C_c^\infty(\Omega)$ in the Sobolev space $H^2(\Omega)$, and $\mathcal{U}\ominus\mathcal{V}$ is the orthogonal complement of $\mathcal{V}$ in $\mathcal{U}$. For a set $E$, $\Per_{B_R}(E)$ is its perimeter relative to $B_R$, that is, the area of the part of its boundary that lies inside the ball. The functions $j_\ell$ and $i_\ell$ are the spherical Bessel functions and the modified spherical Bessel functions of the first kind. For a unit vector $\hat{\vk}$, $\hat{\vk}\cdot\Ctensor\cdot\hat{\vk}$ is the acoustic tensor, the matrix with entries $\sum_{j,n}\Ctensor_{ijmn}\hat{k}_j\hat{k}_n$. We write $\theta$ for the polar angle, $\cos\theta=x_3/|\vx|$, and $\nabla_\perp$ for the gradient in the first two variables.
+
+For a displacement field $\vv$, the linearized strain tensor is $\veps(\vv) := \frac{1}{2}(\nabla\vv + (\nabla\vv)^T)$. The admissible displacement space is $V(\Omega) := H^1(\Omega;\R^3)$ when $\Omega$ is bounded, and the homogeneous Sobolev space $V(\Omega) := \dot{H}^1(\Omega;\R^3) := \{\vv\in H^1_{\mathrm{loc}}(\Omega;\R^3) : \nabla\vv \in L^2(\Omega;\R^{3\times 3})\}$ when $\Omega$ is unbounded; $\Rcal := \{\mathbf{a}+\mathbf{b}\times\vx : \mathbf{a},\mathbf{b}\in\R^3\}$ denotes the six-dimensional space of infinitesimal rigid motions. A symmetric fourth-order elasticity tensor field $\Ctensor \in L^\infty(\Omega;\mathrm{Sym}(\R^{3\times 3}_{\mathrm{sym}}))$ is uniformly coercive if there exist constants $0<c_0\le C_0<\infty$ such that
+\begin{equation}\label{eq:coercivity}
+c_0 |\vE|_F^2 \le \vE:\Ctensor(\vx):\vE \le C_0 |\vE|_F^2 \qquad \text{for a.e. } \vx\in\Omega \text{ and all } \vE\in\R^{3\times 3}_{\mathrm{sym}},
+\end{equation}
+where $\mathbf{A}:\mathbf{B} := \tr(\mathbf{A}^T\mathbf{B})$ and $|\vE|_F^2 := \vE:\vE$. For a homogeneous isotropic solid with Young's modulus $Y>0$ and Poisson's ratio $\nu\in(-1,1/2)$, the Lam\'e parameters and bulk modulus are
+\begin{equation}\label{eq:lame}
+\mu = \frac{Y}{2(1+\nu)}>0, \qquad \lambda = \frac{Y\nu}{(1+\nu)(1-2\nu)}, \qquad K = \lambda + \frac{2}{3}\mu = \frac{Y}{3(1-2\nu)}>0,
+\end{equation}
+with Hooke's law $\Ctensor_{\mathrm{iso}}:\vE = 2\mu\vE + \lambda(\tr\vE)\vI$. We also write $\Ctensor_{\mathrm{iso}}(K,\mu)$ for this tensor, and we call $\frac{Y}{1-\nu}$ its Bitter--Crum modulus.
+
+Given a scalar composition field $c\in L^2(\Omega)$ and a constant symmetric Vegard eigenstrain tensor $\veps_0\in\R^{3\times 3}_{\mathrm{sym}}$ (for isotropic dilatational misfit, $\veps_0 = \eta\vI$ with $\eta\in\R\setminus\{0\}$), the \emph{traction-free coherent elastic energy} is
+\begin{equation}\label{eq:efree-def}
+\Efree[c;\Omega,\Ctensor,\veps_0] := \inf_{\vv\in V(\Omega)} \frac{1}{2}\int_\Omega \big(\veps(\vv) - c\,\veps_0\big) : \Ctensor : \big(\veps(\vv) - c\,\veps_0\big)\dd V.
+\end{equation}
+When $\Omega$, $\Ctensor$, and $\veps_0$ are clear from context we write $\Efree[c]$, and on a bounded Lipschitz domain $\Omega$ we denote by $\vu[c]\in H^1(\Omega;\R^3)/\Rcal$ the unique minimizer of~\eqref{eq:efree-def} and by $\vsig[c]:=\Ctensor:(\veps(\vu[c]) - c\,\veps_0)\in L^2(\Omega;\R^{3\times 3}_{\mathrm{sym}})$ the associated traction-free equilibrium stress field. Note that on a bounded domain, adding any constant $\bar{c}$ shifts $\veps(\vv)$ by the compatible uniform strain $\bar{c}\,\veps_0$ via $\vv \mapsto \vv + \bar{c}\,\veps_0\vx$, leaving $\Efree[c] = \Efree[c-\bar{c}]$ invariant. Under homogeneous isotropic elasticity $(Y,\nu)$ and dilatational misfit $\veps_0=\eta\vI$, the \emph{Bitter--Crum reference energy} is defined as
+\begin{equation}\label{eq:ebc-def}
+\EBC[c;\Omega] := \begin{cases}
+\dfrac{\eta^2 Y}{1-\nu}\|c-\bar{c}\|_{L^2(\Omega)}^2, & \Omega \text{ bounded } \big(\bar{c} := \frac{1}{|\Omega|}\int_\Omega c\dd V\big), \\[8pt]
+\dfrac{\eta^2 Y}{1-\nu}\|c\|_{L^2(\Omega)}^2, & \Omega \in \{\R^3_+,\Omega_{\mathrm{ext}}\},
+\end{cases}
+\end{equation}
+where on unbounded $\R^3_+$ and $\Omega_{\mathrm{ext}}$ no nonzero constant belongs to $L^2(\Omega)$. On every bounded or unbounded open domain $\Omega\subset\R^3$, $\Efree[c;\Omega]$ equals half the squared $\Ctensor$-energy distance in $L^2(\Omega;\R^{3\times 3}_{\mathrm{sym}})$ from $c\,\veps_0$ to the closed compatible-strain subspace $\overline{\{\veps(\vv):\vv\in V(\Omega)\}}$, so $\Efree$ is a nonnegative quadratic form on $L^2(\Omega)$ even where minimizer attainment is analyzed separately. Moreover, under homogeneous isotropic elasticity and dilatational misfit, extending $c\in L^2(\Omega)$ by zero to $\tilde{c}=c\mathbf{1}_\Omega\in L^2(\R^3)$ and restricting the full-space Newtonian potential displacement $\vv_0 = -\frac{\eta(1+\nu)}{1-\nu}\nabla(-\Delta)^{-1}\tilde{c} = \frac{\eta(1+\nu)}{1-\nu}\nabla w \in \dot{H}^1(\R^3;\R^3)$ (where $\Delta w = \tilde{c}$ on $\R^3$, cf.\ Step~1.5) yields $\Efree[c;\Omega]\le \frac{\eta^2 Y}{1-\nu}\|c\|_{L^2(\Omega)}^2$. Consequently, the Riesz representation theorem associates with $\Efree$ a unique bounded self-adjoint \emph{normalized relaxation operator} $\mathcal{T}_\Omega:L^2(\Omega)\to L^2(\Omega)$ satisfying $0\le\mathcal{T}_\Omega\le I$ and
+\begin{equation}\label{eq:relax-op}
+\Efree[c;\Omega] = \frac{\eta^2 Y}{1-\nu}\langle \mathcal{T}_\Omega c, c\rangle_{L^2(\Omega)} \qquad \forall c\in L^2(\Omega).
+\end{equation}
+All spectral statements (point spectrum, essential spectrum, and spectral gaps) in Theorem~\ref{thm:curvature} and Section~\ref{subsec:open} refer to $\mathcal{T}_\Omega$.
+
+The central object is the space of square-integrable harmonic functions, the \emph{harmonic Bergman space}
+\begin{equation}\label{eq:bergman-def}
+\Hcal(\Omega) := \left\{h\in L^2(\Omega) : \int_\Omega h\,\Delta\varphi\dd V = 0 \;\;\forall \varphi\in C_c^\infty(\Omega)\right\},
+\end{equation}
+which is a closed subspace of $L^2(\Omega)$ consisting of $C^\infty(\Omega)$ harmonic functions by Weyl's lemma~\cite{Weyl1940,GilbargTrudinger2001}. On any bounded domain $\Omega$, the four-dimensional \emph{affine subspace} $\Aff(\Omega) := \{a_0 + \vg\cdot\vx : a_0\in\R,\;\vg\in\R^3\}$ is a closed subspace of $\Hcal(\Omega)$, with $L^2(\Omega)$-orthogonal projection $P_{\mathrm{aff}}:L^2(\Omega)\to\Aff(\Omega)$. We write $P_{\Hcal}:L^2(\Omega)\to\Hcal(\Omega)$ for the orthogonal projection onto the harmonic Bergman space. Every $c\in L^2(\Omega)$ admits a unique three-way $L^2(\Omega)$-orthogonal decomposition:
+\begin{equation}\label{eq:3way-decomp}
+c = c_{\mathrm{aff}} + c_{\mathrm{harm}}^\perp + c_{\mathrm{bulk}}, \qquad c_{\mathrm{aff}} := P_{\mathrm{aff}}c \in \Aff(\Omega), \quad c_{\mathrm{harm}}^\perp \in \Hcal(\Omega)\ominus\Aff(\Omega), \quad c_{\mathrm{bulk}} \in \Hcal(\Omega)^\perp.
+\end{equation}
+
+\subsection{The six theorems}\label{subsec:theorems}
+
+\begin{theorem}[Splitting of the energy]\label{thm:splitting}
+Let $\Omega\subset\R^3$ be a bounded connected Lipschitz domain with homogeneous isotropic elasticity $(Y,\nu)$ ($Y>0$, $\nu\in(-1,1/2)$) and dilatational Vegard eigenstrain $\veps^*(c)=\eta c\,\vI$ ($\eta\in\R\setminus\{0\}$). For every $c\in L^2(\Omega)$ decomposed $L^2(\Omega)$-orthogonally as $c = c_{\mathrm{aff}} + c_{\mathrm{harm}}^\perp + c_{\mathrm{bulk}}$ in~\eqref{eq:3way-decomp}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Stress of the non-harmonic part).} There exists a unique clamped Sobolev potential $\psi\in H_0^2(\Omega)$ satisfying $\Delta\psi = c_{\mathrm{bulk}}$ in $L^2(\Omega)$. The explicit displacement and Beltrami stress fields
+\begin{equation}\label{eq:beltrami-fields}
+\vu_{\mathrm{bulk}} := \frac{\eta(1+\nu)}{1-\nu}\nabla\psi \in H_0^1(\Omega;\R^3), \qquad \vsig_{\mathrm{bulk}} := -\frac{\eta Y}{1-\nu}\big((\Delta\psi)\vI - \nabla^2\psi\big) \in L^2(\Omega;\R^{3\times 3}_{\mathrm{sym}})
+\end{equation}
+solve the exact weak traction-free equilibrium problem for $c_{\mathrm{bulk}}$: $\vsig_{\mathrm{bulk}} = \Ctensor_{\mathrm{iso}}:(\veps(\vu_{\mathrm{bulk}}) - \eta c_{\mathrm{bulk}}\vI)$ in $L^2(\Omega)$ and $\int_\Omega \vsig_{\mathrm{bulk}}:\veps(\vv)\dd V = 0$ for every $\vv\in H^1(\Omega;\R^3)$.
+\item \emph{(Splitting).} The traction-free elastic energy splits with identically zero cross-terms:
+\begin{equation}\label{eq:pythagorean}
+\Efree[c;\Omega] = \frac{\eta^2 Y}{1-\nu}\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2 + \Efree[c_{\mathrm{harm}}^\perp;\Omega].
+\end{equation}
+In particular, since $1\in\Aff(\Omega)\subset\Hcal(\Omega)$ implies $\overline{c_{\mathrm{bulk}}}=0$, we have $\Efree[c_{\mathrm{bulk}};\Omega] = \EBC[c_{\mathrm{bulk}};\Omega]$ identically on every bounded Lipschitz domain, and every radial profile $c = c(r)\in L^2(B_R)$ satisfies $c-\bar{c}\in\Hcal(B_R)^\perp$ and hence $\Efree[c(r);B_R] = \EBC[c(r);B_R]$.
+\item \emph{(Two-sided bound).} For every $c\in L^2(\Omega)$,
+\begin{equation}\label{eq:universal-bracket}
+\frac{\eta^2 Y}{1-\nu}\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2 \;\le\; \Efree[c;\Omega] \;\le\; \frac{\eta^2 Y}{1-\nu}\|c - P_{\mathrm{aff}}c\|_{L^2(\Omega)}^2.
+\end{equation}
+\item \emph{(Equality in the Bitter--Crum formula).} If $\R^3\setminus\overline{\Omega}$ is connected (no internal cavities), then $\Efree[c;\Omega] = \EBC[c;\Omega]$ holds for $c\in L^2(\Omega)$ if and only if $P_{\Hcal}(c-\bar{c})=0$ (equivalently, $c-\bar{c}\in\Hcal(\Omega)^\perp = \Delta(H_0^2(\Omega))$); constant fields satisfy both sides trivially as $0=0$, while every non-constant harmonic mode $h\in\Hcal(\Omega)$ experiences strict free-surface relaxation: $\Efree[h;\Omega] < \EBC[h;\Omega]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Relaxation at flat, convex, and concave surfaces]\label{thm:curvature}
+Under homogeneous isotropic elasticity $(Y,\nu)$ ($Y>0$, $\nu\in(-1,1/2)$) and dilatational misfit $\veps^*(c)=\eta c\,\vI$ ($\eta\neq 0$), the normalized relaxation operator $\mathcal{T}_\Omega$ of~\eqref{eq:relax-op} behaves as follows at flat, convex, and concave traction-free boundaries:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Half-space $\R^3_+$).} For every $c\in L^2(\R^3_+)$ decomposed $L^2(\R^3_+)$-orthogonally as $c = c_{\mathrm{bulk}} + c_{\mathrm{harm}}$ with $c_{\mathrm{harm}}\in\Hcal(\R^3_+)$ and $c_{\mathrm{bulk}}\in\Hcal(\R^3_+)^\perp$, the traction-free energy over $\dot{H}^1(\R^3_+;\R^3)$ has exactly two eigenvalues, $1$ and $\frac{1-\nu}{2}$, relative to $\EBC$:
+\begin{equation}\label{eq:halfspace-law}
+\begin{aligned}
+\Efree[c;\R^3_+]
+&= \frac{\eta^2 Y}{1-\nu}\|c_{\mathrm{bulk}}\|_{L^2(\R^3_+)}^2 + \frac{\eta^2 Y}{2}\|c_{\mathrm{harm}}\|_{L^2(\R^3_+)}^2 \\
+&= \EBC[c_{\mathrm{bulk}};\R^3_+] + \frac{1-\nu}{2}\EBC[c_{\mathrm{harm}};\R^3_+].
+\end{aligned}
+\end{equation}
+\item \emph{(Ball $B_R$).} Let $H_\ell(\vx) = r^\ell Y_\ell(\hat{\vx})$ ($\ell\ge 0$, $r=|\vx|$, $\hat{\vx}=\vx/r$) denote any solid spherical harmonic of degree $\ell$ on $B_R$, where $Y_\ell$ is a spherical harmonic (and $Y$ without index is Young's modulus), and let $\Hcal_\ell(B_R)$ be the span of these functions. The operator $\mathcal{T}_{B_R}$ is diagonal on the complete orthogonal decomposition $L^2(B_R) = \Hcal(B_R)^\perp \oplus \bigoplus_{\ell=0}^\infty \Hcal_\ell(B_R)$ with eigenvalues $\lambda_{\mathrm{bulk}}=1$ on $\Hcal(B_R)^\perp$, $\lambda_0^{\mathrm{int}}=0$ on constants (where $\Efree[H_0]=\EBC[H_0]=0$), and for every $\ell\ge 1$,
+\begin{equation}\label{eq:sphere-eig}
+\lambda_\ell^{\mathrm{int}}(\nu) := \frac{\Efree[H_\ell;B_R]}{\EBC[H_\ell;B_R]} = \frac{\ell(\ell-1)(1-\nu)}{2\big[\ell^2+\ell+1+(2\ell+1)\nu\big]} \qquad (\ell\ge 1).
+\end{equation}
+Moreover, $\lambda_1^{\mathrm{int}}=0$, the point-spectrum sequence $\{\lambda_\ell^{\mathrm{int}}(\nu)\}_{\ell\ge 1}$ increases strictly toward the essential-spectrum accumulation point $\lim_{\ell\to\infty}\lambda_\ell^{\mathrm{int}}(\nu)=\frac{1-\nu}{2}$ (so $\sigma(\mathcal{T}_{B_R}) = \{\lambda_\ell^{\mathrm{int}}(\nu)\}_{\ell\ge 1}\cup\{\frac{1-\nu}{2},1\}$), the entire open interval $\big(\frac{1-\nu}{2},1\big)$ is a spectral gap containing no spectrum of $\mathcal{T}_{B_R}$, and every $c\in L^2(B_R)$ obeys the sharp coercivity floor (attained by every $\ell=2$ harmonic quadrupole, with $1-\nu$ cancelling identically):
+\begin{equation}\label{eq:sphere-coercivity}
+\Efree[c;B_R] \;\ge\; \lambda_2^{\mathrm{int}}(\nu)\,\EBC[c-P_{\mathrm{aff}}c;B_R] \;=\; \frac{\eta^2 Y}{7+5\nu}\|c - P_{\mathrm{aff}}c\|_{L^2(B_R)}^2.
+\end{equation}
+\item \emph{(Spherical cavity, $\Omega_{\mathrm{ext}} = \R^3\setminus\overline{B_R}$).} On $\Omega_{\mathrm{ext}}$, $\Hcal(\Omega_{\mathrm{ext}}) = \bigoplus_{\ell=1}^\infty \Hcal_\ell^{\mathrm{ext}}$ is spanned in $L^2(\Omega_{\mathrm{ext}})$ by the $L^2$-integrable exterior solid harmonics $H_{-(\ell+1)}(\vx)=r^{-(\ell+1)}Y_\ell(\hat{\vx})$ ($\ell\ge 1$), and $\Hcal_\ell^{\mathrm{ext}}$ is the span of those of degree $\ell$. The operator $\mathcal{T}_{\Omega_{\mathrm{ext}}}$ over $\dot{H}^1(\Omega_{\mathrm{ext}};\R^3)$ diagonalizes on $\Hcal(\Omega_{\mathrm{ext}})^\perp \oplus \bigoplus_{\ell=1}^\infty \Hcal_\ell^{\mathrm{ext}}$ with exact eigenvalues
+\begin{equation}\label{eq:cavity-eig}
+\lambda_{\mathrm{bulk}} = 1, \qquad \lambda_\ell^{\mathrm{ext}}(\nu) := \frac{\Efree[H_{-(\ell+1)};\Omega_{\mathrm{ext}}]}{\EBC[H_{-(\ell+1)};\Omega_{\mathrm{ext}}]} = \frac{(\ell+1)(\ell+2)(1-\nu)}{2\big[\ell^2+\ell+1-(2\ell+1)\nu\big]} \qquad (\ell\ge 1).
+\end{equation}
+The sequence $\{\lambda_\ell^{\mathrm{ext}}(\nu)\}_{\ell\ge 1}$ decreases strictly from exact full Bitter--Crum attainment $\lambda_1^{\mathrm{ext}}(\nu) \equiv 1$ (for every $\nu\in(-1,1/2)$, where the exterior dipole $r^{-2}Y_1^m$ induces a pure rigid-body translation of the cavity boundary $\partial B_R$) down to $\lim_{\ell\to\infty}\lambda_\ell^{\mathrm{ext}}(\nu)=\frac{1-\nu}{2}$. Consequently, for every $\ell\ge 2$ and $\nu\in(-1,1/2)$,
+\begin{equation}\label{eq:dichotomy-chain}
+0 = \lambda_1^{\mathrm{int}}(\nu) < \lambda_2^{\mathrm{int}}(\nu) < \dots < \frac{1-\nu}{2} = \lambda^{\mathrm{half}}(\nu) < \dots < \lambda_2^{\mathrm{ext}}(\nu) < \lambda_1^{\mathrm{ext}}(\nu) = 1.
+\end{equation}
+\item \emph{(Compositions of two variables, and thin plates).} Let $\Omega\subset\R^3$ be any bounded connected Lipschitz domain with $xy$-projection $\omega := \pi_{xy}(\Omega)\subset\R^2$, and suppose $c(x,y,z)=\operatorname{Re} F(x+iy)$ is $z$-independent where $F=G'$ admits a globally single-valued holomorphic primitive $G\in H^1(\omega;\mathbb{C})$ (guaranteed automatically whenever $\omega$ is simply connected and $F$ is holomorphic on a neighborhood of $\overline{\omega}$). Then $\Efree[c;\Omega] \le \frac{1-\nu}{2}\EBC[c;\Omega]$. Moreover, on a thin traction-free plate $\Omega_h = \omega\times(-h/2,h/2)$ with $c = \operatorname{Re} G' \in H^1(\omega)$ ($G\in H^1(\omega;\mathbb{C})$ holomorphic and single-valued on $\omega$),
+\begin{equation}\label{eq:thin-plate}
+\Efree[c;\Omega_h] \;\le\; \frac{\mu\eta^2 h^3}{24}\|\nabla_\perp c\|_{L^2(\omega)}^2,
+\end{equation}
+which for non-constant $c$ reads $\Efree[c;\Omega_h]/\EBC[c;\Omega_h] \le \frac{(1-\nu)h^2}{48(1+\nu)}\frac{\|\nabla_\perp c\|_{L^2(\omega)}^2}{\|c-\bar{c}\|_{L^2(\omega)}^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Affine compositions and the threshold of a finite body]\label{thm:spinodal}
+Let $\Omega\subset\R^3$ be any bounded connected Lipschitz domain (convex, non-convex, or multiply-connected), let $\Ctensor\in L^\infty(\Omega;\mathrm{Sym}(\R^{3\times 3}_{\mathrm{sym}}))$ be any uniformly coercive (possibly 21-constant anisotropic and spatially inhomogeneous) elasticity tensor field, let $\veps_0\in\R^{3\times 3}_{\mathrm{sym}}$ be any constant symmetric eigenstrain tensor, and let $\vK\in\R^{3\times 3}_{\mathrm{sym}}$ be any symmetric positive-definite gradient-energy tensor. Define the centroid $\bar{\vx}:=\frac{1}{|\Omega|}\int_\Omega \vx\dd V$, the geometric covariance (inertia) tensor $\vM_\Omega := \frac{1}{|\Omega|}\int_\Omega (\vx-\bar{\vx})\otimes(\vx-\bar{\vx})\dd V$, and the traction-free coherent linear spinodal eigenvalue
+\begin{equation}\label{eq:spinodal-def}
+\Lfree(\Omega;\vK,\Ctensor,\veps_0) := \inf_{\substack{c\in H^1(\Omega)\setminus\{0\} \\ \int_\Omega c\dd V = 0}} \frac{\int_\Omega \nabla c\cdot\vK\nabla c\dd V + 2\Efree[c;\Omega,\Ctensor,\veps_0]}{\int_\Omega c^2\dd V}.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Affine compositions are free of stress).} For every affine field $c_{\mathrm{aff}}(\vx) = a_0 + \vg\cdot(\vx-\bar{\vx})$, the explicit globally single-valued quadratic displacement
+\begin{equation}\label{eq:u-aff}
+u_i^{\mathrm{aff}}(\vx) := a_0\big(\veps_0(\vx-\bar{\vx})\big)_i + \big(\vg\cdot(\vx-\bar{\vx})\big)\big(\veps_0(\vx-\bar{\vx})\big)_i - \frac{1}{2}g_i\big((\vx-\bar{\vx})^T\veps_0(\vx-\bar{\vx})\big)
+\end{equation}
+belongs to $H^1(\Omega;\R^3)$ and satisfies $\veps(\vu^{\mathrm{aff}}) = c_{\mathrm{aff}}\,\veps_0$ pointwise in $\Omega$. Hence $\Efree[c_{\mathrm{aff}};\Omega,\Ctensor,\veps_0] \equiv 0$, regardless of elastic anisotropy, spatial modulus inhomogeneity, or domain topology.
+\item \emph{(Upper bound for the threshold).} Independently of the magnitude of $\Ctensor$ and $\veps_0$,
+\begin{equation}\label{eq:inertia-ceiling}
+\Lfree(\Omega;\vK,\Ctensor,\veps_0) \;\le\; \min_{\vg\in\R^3\setminus\{0\}} \frac{\vg^T\vK\vg}{\vg^T\vM_\Omega\vg} \;=\; \frac{1}{\lambda_{\max}\!\big(\vK^{-1/2}\vM_\Omega\vK^{-1/2}\big)}.
+\end{equation}
+For isotropic gradient energy $\vK=\kappa\vI$ ($\kappa>0$) on a sphere $B_R$ (where $\vM_{B_R}=\frac{R^2}{5}\vI$), $\Lfree(B_R)\le \frac{5\kappa}{R^2}$, compared to the stress-free Neumann Laplacian eigenvalue $\mu_1^N(B_R)\kappa = \frac{z_{1,1}^2\kappa}{R^2}\approx \frac{4.332959\,\kappa}{R^2}$ (where $z_{1,1}$ is the first positive root of $j_1'(z)=0$), capping the maximum possible elastic linear-spinodal shift of a traction-free sphere at $5/z_{1,1}^2 - 1 \le 15.3946\%$ even in the rigid-misfit limit $\|\Ctensor\|\|\veps_0\|^2\to\infty$.
+\item \emph{(Exact threshold of the isotropic ball).} For homogeneous isotropic elasticity $(Y,\nu)$, dilatational misfit $\eta\vI$, and isotropic $\vK=\kappa\vI$ on $B_R$, define the dimensionless elasto-capillary parameter $\beta := \frac{2\eta^2 Y R^2}{(1-\nu)\kappa}\ge 0$. For every $\beta\ge 0$, the three-dimensional ground-state eigenspace lies inside the infinite-dimensional $\ell=1$ dipole sector (spanned by $f_\beta(r)Y_1^m(\hat{\vx})$, $m\in\{-1,0,1\}$, with one radial function $f_\beta$ and the spherical harmonics $Y_1^m$ of degree one) and $\Lfree(B_R;\beta) = \frac{\kappa}{R^2}\hat{\Lambda}(\beta)$, where:
+\begin{itemize}[leftmargin=1.4em]
+\item $\hat{\Lambda}(0) = z_{1,1}^2 \approx 4.332959$ and $\hat{\Lambda}(\tfrac{35}{8}) = \tfrac{35}{8} = 4.375$ (with exact polynomial eigenmode $c(\vx)=r(3-r^2/R^2)\cos\theta$);
+\item for $\beta > \frac{35}{8}$, $\hat{\Lambda}(\beta) = \beta - s^2$ where $s>0$ is the unique positive root of $\frac{\beta}{s^2}\!\left(1 - \frac{5\,i_2(s)}{s^2\,i_1'(s)}\right) = 1$ (with modified spherical Bessel functions $i_1,i_2$);
+\item for $0 < \beta < \frac{35}{8}$, $\hat{\Lambda}(\beta) = \beta + q^2$ where $q\in(0,z_{1,1})$ is the unique root of $\frac{\beta}{q^2}\!\left(\frac{5\,j_2(q)}{q^2\,j_1'(q)} - 1\right) = 1$;
+\item $\hat{\Lambda}(\beta)$ increases strictly from $z_{1,1}^2$ to $5$ as $\beta\to\infty$, with boundary-layer asymptotics $\hat{\Lambda}(\beta) = 5 - 5\beta^{-1/2} + 20\beta^{-1} + O(\beta^{-3/2})$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Part~(2) limits the influence of the misfit on the critical size. For $L>0$ let $L\Omega=\{L\vx:\vx\in\Omega\}$ be the enlarged body, with the elasticity tensor $\Ctensor(\vx/L)$ at the point $\vx$. We call the uniform state $\bar{c}$ of $L\Omega$ \emph{linearly stable} if the second variation of the free energy at $\bar{c}$,
+\begin{equation}\label{eq:second-variation}
+\int_{L\Omega}\big(f''_{\mathrm{ch}}(\bar{c})\,\varphi^2+\nabla\varphi\cdot\vK\nabla\varphi\big)\dd V+2\Efree[\varphi;L\Omega],
+\end{equation}
+is positive for all $\varphi\in H^1(L\Omega)\setminus\{0\}$ with mean zero, and \emph{linearly unstable} if it is negative for some such $\varphi$.
+
+\begin{corollary}[Critical size]\label{cor:critical-size}
+Let $\Omega$, $\Ctensor$, $\veps_0$, and $\vK$ be as in Theorem~\ref{thm:spinodal}, and let $f''_{\mathrm{ch}}(\bar{c})<0$. Then there is a critical size $L_c>0$ such that the uniform state of $L\Omega$ is linearly stable for $L<L_c$ and linearly unstable for $L>L_c$. Let $L_0$ be the critical size of the same body without misfit $(\veps_0=\mathbf{0})$, and let $\mu_{\vK}(\Omega)$ be the minimum of $\int_\Omega\nabla\varphi\cdot\vK\nabla\varphi\dd V$ over all $\varphi\in H^1(\Omega)$ with $\int_\Omega\varphi\dd V=0$ and $\int_\Omega\varphi^2\dd V=1$. Then
+\begin{equation}\label{eq:critical-size}
+1\;\le\;\frac{L_c}{L_0}\;\le\;\Big(\mu_{\vK}(\Omega)\,\lambda_{\max}\!\big(\vK^{-1/2}\vM_\Omega\vK^{-1/2}\big)\Big)^{-1/2}.
+\end{equation}
+The upper bound contains neither $\Ctensor$ nor $\veps_0$. For $\vK=\kappa\vI$ it equals $\sqrt{5}/z_{1,1}<1.0743$ for every ball and $\sqrt{12}/\pi<1.1027$ for every rectangular box.
+\end{corollary}
+
+In particular, no misfit can stabilize a body of large volume, whatever its shape. Among all bodies of a given volume the ball has the least trace of $\vM_\Omega$, so $\lambda_{\max}(\vM_\Omega)\ge\rho^2/5$, where $\rho$ is the radius of the ball with the volume of $\Omega$. By~\eqref{eq:inertia-ceiling}, the uniform state of $\Omega$ is linearly unstable as soon as $\rho^2>5\lambda_{\max}(\vK)/|f''_{\mathrm{ch}}(\bar{c})|$.
+
+\begin{remark}[The spinodal at a flat surface]\label{rem:flat-surface}
+The same second variation decides the stability of the uniform state in the half-space $\R^3_+$, where we take isotropic elasticity, dilatational misfit, and $\vK=\kappa\vI$ with $\kappa>0$. Since $\frac{1-\nu}{2}<1$, equation~\eqref{eq:halfspace-law} gives $2\Efree[c;\R^3_+]\ge\eta^2Y\|c\|_{L^2(\R^3_+)}^2$ for all $c\in L^2(\R^3_+)$, with equality for harmonic $c$. Harmonic compositions of long horizontal wavelength can be chosen in $H^1(\R^3_+)$ with arbitrarily small gradient energy relative to $\int c^2\dd V$. Therefore the infimum of $\big(\int\kappa|\nabla c|^2\dd V+2\Efree[c]\big)/\int c^2\dd V$ over $c\in H^1(\R^3_+)\setminus\{0\}$ equals $\eta^2Y$. A flat free surface thus moves the spinodal from $-f''_{\mathrm{ch}}(\bar{c})=\frac{2\eta^2Y}{1-\nu}$, its position in the infinite solid, to $-f''_{\mathrm{ch}}(\bar{c})=\eta^2Y$. In the two-dimensional model of Tang and Karma~\cite{TangKarma2012} the misfit has no component perpendicular to the plane of the deformation. Harmonic compositions then produce no stress, and the spinodal moves to $f''_{\mathrm{ch}}(\bar{c})=0$.
+\end{remark}
+
+\begin{theorem}[Two-phase patterns]\label{thm:bathtub}
+Let $\Omega\subset\R^3$ be a bounded connected Lipschitz domain and let $E\subset\Omega$ be any measurable subset of volume fraction $\bar{c}=|E|/|\Omega|\in(0,1)$, representing a sharp-interface binary microstructure $c=\mathbf{1}_E$ with variance $\|c-\bar{c}\|_{L^2(\Omega)}^2 = \bar{c}(1-\bar{c})|\Omega|$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Planar cuts are optimal).} The minimum non-affine $L^2$-residual
+\begin{equation}\label{eq:bathtub-inf}
+\inf_{\substack{E\subset\Omega\text{ meas.}\\ |E|=\bar{c}|\Omega|}} \|\mathbf{1}_E - P_{\mathrm{aff}}\mathbf{1}_E\|_{L^2(\Omega)}^2
+\end{equation}
+is attained by a single planar slice $E_* = \{\vx\in\Omega : \hat{\vg}\cdot\vx > t_*\}$ for an optimal unit normal $\hat{\vg}\in S^2$ and threshold $t_*=t_*(\bar{c},\hat{\vg})$ fixing $|E_*|=\bar{c}|\Omega|$.
+\item \emph{(Lower bounds in a ball).} On a ball $B_R$, let $s\in(-1,1)$ be the unique root of $\frac{(1-s)^2(2+s)}{4}=\bar{c}$. Then every measurable binary microstructure $E\subset B_R$ of volume fraction $\bar{c}$ satisfies
+\begin{equation}\label{eq:phi-s}
+\|\mathbf{1}_E - P_{\mathrm{aff}}\mathbf{1}_E\|_{L^2(B_R)}^2 \;\ge\; \Phi(s)\,\bar{c}(1-\bar{c})|B_R| \;\ge\; \frac{19}{64}\,\bar{c}(1-\bar{c})|B_R|, \qquad \Phi(s) := \frac{19 + 74 s^2 - 45 s^4}{16(4 - s^2)},
+\end{equation}
+where $\Phi(s)$ increases strictly in $|s|\in[0,1)$ from its global minimum $\Phi(0)=\frac{19}{64}=0.296875$ at $\bar{c}=1/2$ to $\lim_{|s|\to 1^-}\Phi(s)=1$, with equality in the $L^2$ residual floor attained by every spherical cap $E_* = \{\hat{\vg}\cdot\vx > s R\}$. Consequently, under homogeneous isotropic elasticity $(Y,\nu)$ ($Y>0$, $\nu\in(-1,1/2)$) and dilatational misfit $\eta\vI$ ($\eta\neq 0$),
+\begin{equation}\label{eq:binary-elastic-floor}
+\begin{aligned}
+\Efree[\mathbf{1}_E;B_R]
+&\ge \frac{\eta^2 Y}{7+5\nu}\,\Phi(s)\,\bar{c}(1-\bar{c})|B_R|
+= \frac{1-\nu}{7+5\nu}\,\Phi(s)\,\EBC[\mathbf{1}_E;B_R] \\
+&\ge \frac{19(1-\nu)}{64(7+5\nu)}\,\EBC[\mathbf{1}_E;B_R].
+\end{aligned}
+\end{equation}
+(While the geometric $L^2$ floor~\eqref{eq:phi-s} is sharp, the elastic lower bound~\eqref{eq:binary-elastic-floor} is strict for every $\bar{c}\in(0,1)$ because binary indicator functions cannot lie in, or converge strongly in $L^2(B_R)$ to, a non-constant affine-plus-$\ell=2$-harmonic polynomial; moreover, non-dilatational rank-1 misfits admit zero-energy binary planar cuts, as shown in Remark~\ref{rem:aniso-counterexample}.)
+\item \emph{(The ball cut into two halves).} Under homogeneous isotropic elasticity $(Y,\nu)$ and dilatational misfit $\eta\vI$ on $B_R$, the half-ball pattern $c_J := \mathbf{1}_{\{x_3>0\}} - \frac{1}{2}$ (a symmetric Janus particle) has exact three-way $L^2(B_R)$ energy decomposition
+\begin{equation}\label{eq:janus-weights}
+\frac{\|P_{\mathrm{aff}}c_J\|_{L^2}^2}{\|c_J\|_{L^2}^2} = \frac{45}{64}, \qquad \frac{\|c_{J,\mathrm{harm}}^\perp\|_{L^2}^2}{\|c_J\|_{L^2}^2} = \sum_{m=1}^\infty w_{2m+1}, \qquad \frac{\|c_{J,\mathrm{bulk}}\|_{L^2}^2}{\|c_J\|_{L^2}^2} = 1 - \sum_{m=0}^\infty w_{2m+1},
+\end{equation}
+with exact rational harmonic weights $w_{2m+1} := \frac{3(4m+3)(4m+5)}{(2m+4)^2}\!\left[\frac{(2m)!}{2^{2m+1}m!(m+1)!}\right]^2$ ($m\ge 0$), yielding the exact closed-form traction-free elastic energy ratio
+\begin{equation}\label{eq:janus-ratio}
+\alpha_J(\nu) := \frac{\Efree[c_J;B_R]}{\EBC[c_J;B_R]} = \left(1 - \sum_{m=0}^\infty w_{2m+1}\right) + \sum_{m=1}^\infty \lambda_{2m+1}^{\mathrm{int}}(\nu)\,w_{2m+1}.
+\end{equation}
+\item \emph{(Critical radius for sharp interfaces).} Under homogeneous isotropic elasticity $(Y,\nu)$ ($Y>0$, $\nu\in(-1,1/2)$) and dilatational misfit $\eta\vI$ ($\eta\neq 0$), consider a traction-free spherical nanoparticle $B_R$ with sharp-interface tension $\gamma_{\mathrm{int}}>0$, chemical free-energy density $f_{\mathrm{ch}}$ with positive driving gain $\Delta f_{\mathrm{ch}}(\bar{c}) := f_{\mathrm{ch}}(\bar{c}) - [\bar{c}f_{\mathrm{ch}}(1)+(1-\bar{c})f_{\mathrm{ch}}(0)] > 0$, and sharp-interface total free energy $\Fcal_{\mathrm{sharp}}[E] := \gamma_{\mathrm{int}}\Per_{B_R}(E) + \Efree[\mathbf{1}_E;B_R] + \int_{B_R} f_{\mathrm{ch}}(\mathbf{1}_E)\dd V$ (relative to the uniform state $\Fcal_{\mathrm{sharp}}[\bar{c}] := f_{\mathrm{ch}}(\bar{c})|B_R|$). Let $\psi_{\mathrm{iso}}(\bar{c})\in(0,1]$ be the Bokowski--Sperner relative isoperimetric profile of $B_R$ ($\Per_{B_R}(E)\ge \pi R^2\psi_{\mathrm{iso}}(\bar{c})$, with $\psi_{\mathrm{iso}}(1/2)=1$ attained by the equatorial disk~\cite{BokowskiSperner1979}), and define the sharp-interface critical radius $R_c(\bar{c}) := \inf\{R>0 : \inf_{|E|=\bar{c}|B_R|}(\Fcal_{\mathrm{sharp}}[E]-\Fcal_{\mathrm{sharp}}[\bar{c}]) < 0\}$ (with $\inf\emptyset := +\infty$). Then every finite-perimeter binary state $E\subset B_R$ of volume fraction $\bar{c}$ satisfies
+\begin{equation}\label{eq:sharp-fe-lb}
+\Fcal_{\mathrm{sharp}}[E] - \Fcal_{\mathrm{sharp}}[\bar{c}] \;\ge\; \pi R^2 \gamma_{\mathrm{int}}\,\psi_{\mathrm{iso}}(\bar{c}) + \left[\frac{\eta^2 Y}{7+5\nu}\Phi(s(\bar{c}))\,\bar{c}(1-\bar{c}) - \Delta f_{\mathrm{ch}}(\bar{c})\right]\frac{4\pi}{3}R^3.
+\end{equation}
+If $\Delta f_{\mathrm{ch}}(\bar{c}) \le \frac{\eta^2 Y}{7+5\nu}\Phi(s(\bar{c}))\,\bar{c}(1-\bar{c})$, binary phase separation is thermodynamically forbidden at every finite radius ($R_c(\bar{c}) = +\infty$). Whenever $\Delta f_{\mathrm{ch}}(\bar{c}) > \frac{\eta^2 Y}{7+5\nu}\Phi(s(\bar{c}))\,\bar{c}(1-\bar{c})$, phase separation is forbidden for all radii $R < R_c^{\mathrm{LB}}(\bar{c}) := \frac{3\gamma_{\mathrm{int}}\psi_{\mathrm{iso}}(\bar{c})}{4[\Delta f_{\mathrm{ch}}(\bar{c}) - \frac{\eta^2 Y}{7+5\nu}\Phi(s(\bar{c}))\bar{c}(1-\bar{c})]}$ (so $R_c(\bar{c})\ge R_c^{\mathrm{LB}}(\bar{c})$). Conditionally at $\bar{c}=1/2$ with $\Delta f_{\mathrm{ch}}(1/2) > \frac{\alpha_J(\nu)}{4}\frac{\eta^2 Y}{1-\nu}$, $R_c(1/2)$ satisfies the two-sided bracket $R_c^{\mathrm{LB}}(1/2) \le R_c(1/2) \le R_c^{\mathrm{Janus}}(1/2) := \frac{3\gamma_{\mathrm{int}}}{4[\Delta f_{\mathrm{ch}}(1/2) - \frac{\alpha_J(\nu)}{4}\frac{\eta^2 Y}{1-\nu}]}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Anisotropic and composition-dependent stiffness]\label{thm:anisotropic}
+Let $\Omega\subset\R^3$ be a bounded connected Lipschitz domain.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Monotonicity in the stiffness).} If two uniformly coercive elasticity tensor fields satisfy $\Ctensor_1(\vx)\le\Ctensor_2(\vx)$ in the symmetric quadratic-form (Loewner) order for a.e. $\vx\in\Omega$, then for every $c\in L^2(\Omega)$ and $\veps_0\in\R^{3\times 3}_{\mathrm{sym}}$,
+\begin{equation}\label{eq:loewner-mono}
+\Efree[c;\Omega,\Ctensor_1,\veps_0] \;\le\; \Efree[c;\Omega,\Ctensor_2,\veps_0].
+\end{equation}
+For a two-phase inhomogeneous solid with composition-dependent stiffness $\Ctensor_{\min}\le \Ctensor(c(\vx))\le \Ctensor_{\max}$ and linear Vegard eigenstrain $c\veps_0$, affine fields still satisfy $\Efree[c_{\mathrm{aff}};\Omega,\Ctensor(c),\veps_0]\equiv 0$, while every $c\in L^2(\Omega)$ obeys $\Efree[c;\Omega,\Ctensor_{\min},\veps_0] \le \Efree[c;\Omega,\Ctensor(c),\veps_0] \le \Efree[c;\Omega,\Ctensor_{\max},\veps_0]$.
+\item \emph{(Cubic crystals).} Let $\Ctensor_{\mathrm{cubic}}$ be a homogeneous positive-definite cubic elasticity tensor with Voigt constants $(C_{11},C_{12},C_{44})$, bulk modulus $K=\frac{1}{3}(C_{11}+2C_{12})$, shear eigenvalues $\mu_1=\frac{1}{2}(C_{11}-C_{12})$ and $\mu_2=C_{44}$, and extremal shear moduli $\mu_- := \min(\mu_1,\mu_2)$, $\mu_+ := \max(\mu_1,\mu_2)$. Define the isotropic tensors $\Ctensor_\pm := \Ctensor_{\mathrm{iso}}(K,\mu_\pm)$. Then $\Ctensor_- \le \Ctensor_{\mathrm{cubic}} \le \Ctensor_+$ holds sharply in the Loewner order, the Bitter--Crum moduli of $\Ctensor_-$ and $\Ctensor_+$ coincide identically with Cahn's~\cite{Cahn1962} extremal directional moduli $Y_{\langle 100\rangle} = \frac{(C_{11}-C_{12})(C_{11}+2C_{12})}{C_{11}}$ and $Y_{\langle 111\rangle} = \frac{6C_{44}(C_{11}+2C_{12})}{C_{11}+2C_{12}+4C_{44}}$:
+\begin{equation}\label{eq:cubic-cahn}
+\frac{Y(\Ctensor_-)}{1-\nu(\Ctensor_-)} = \min\!\big(Y_{\langle 100\rangle},Y_{\langle 111\rangle}\big) =: Y_{\min}^{\mathrm{Cahn}}, \qquad \frac{Y(\Ctensor_+)}{1-\nu(\Ctensor_+)} = \max\!\big(Y_{\langle 100\rangle},Y_{\langle 111\rangle}\big) =: Y_{\max}^{\mathrm{Cahn}},
+\end{equation}
+and on every bounded Lipschitz traction-free cubic crystal $\Omega$ with dilatational misfit $\eta\vI$,
+\begin{equation}\label{eq:cubic-bracket}
+\eta^2 Y_{\min}^{\mathrm{Cahn}}\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2 + \Efree[c_{\mathrm{harm}}^\perp;\Omega,\Ctensor_-] \;\le\; \Efree[c;\Omega,\Ctensor_{\mathrm{cubic}}] \;\le\; \eta^2 Y_{\max}^{\mathrm{Cahn}}\|c - P_{\mathrm{aff}}c\|_{L^2(\Omega)}^2,
+\end{equation}
+with both bulk prefactors $\eta^2 Y_{\min}^{\mathrm{Cahn}}$ and $\eta^2 Y_{\max}^{\mathrm{Cahn}}$ attained asymptotically by high-frequency interior plane-wave packets along $\langle 100\rangle$ and $\langle 111\rangle$.
+\item \emph{(General crystals and misfits).} For any homogeneous coercive 21-constant elasticity tensor $\Ctensor$ and any constant symmetric eigenstrain $\veps_0\in\R^{3\times 3}_{\mathrm{sym}}$, let $B(\hat{\vk}) := \frac{1}{2}\veps_0:\big(\Ctensor - \Ctensor\hat{\vk}(\hat{\vk}\cdot\Ctensor\cdot\hat{\vk})^{-1}\hat{\vk}\Ctensor\big):\veps_0$ be Khachaturyan's acoustic-tensor directional elastic modulus~\cite{Khachaturyan1983} ($\hat{\vk}\in S^2$), with $B_{\max}:=\max_{\hat{\vk}\in S^2}B(\hat{\vk})$. Then for every $c\in L^2(\Omega)$:
+\begin{itemize}[leftmargin=1.4em]
+\item $\Efree[c;\Omega,\Ctensor,\veps_0] \le B_{\max}\|c - P_{\mathrm{aff}}c\|_{L^2(\Omega)}^2$;
+\item for any isotropic Loewner minorant $\Ctensor_{\mathrm{iso}}(K_-,\mu_-)\le\Ctensor$ (with Young's modulus $Y_-$ and Poisson's ratio $\nu_-$), decomposing $\veps_0 = \eta_{\mathrm{vol}}\vI + \veps_0^{\mathrm{dev}}$ ($\eta_{\mathrm{vol}}:=\frac{1}{3}\tr\veps_0$, $\tr\veps_0^{\mathrm{dev}}=0$) and letting $\psi\in H_0^2(\Omega)$ solve $\Delta\psi = c_{\mathrm{bulk}}\neq 0$,
+\begin{equation}\label{eq:castigliano-lb}
+\Efree[c;\Omega,\Ctensor,\veps_0] \;\ge\; \frac{Y_-}{1-\nu_-}\,\frac{\left(\eta_{\mathrm{vol}}\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2 - \frac{1}{2}\int_\Omega c\,(\veps_0^{\mathrm{dev}}:\nabla^2\psi)\dd V\right)^2}{\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2}.
+\end{equation}
+For any zero-mean radial core-shell $c=c(r)$ on $B_R$, the deviatoric integral vanishes identically, giving $\Efree[c;B_R,\Ctensor,\veps_0] \ge \frac{\eta_{\mathrm{vol}}^2 Y_-}{1-\nu_-}\|c\|_{L^2(B_R)}^2$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Stability of the uniform state below the threshold]\label{thm:dynamics}
+Let $\Omega\subset\R^3$ be a bounded connected Lipschitz domain, let $\vK\in\R^{3\times 3}_{\mathrm{sym}}$ be positive definite, let $\Ctensor\in L^\infty(\Omega;\mathrm{Sym}(\R^{3\times 3}_{\mathrm{sym}}))$ be a composition-independent uniformly coercive elasticity tensor field (possibly 21-constant anisotropic and spatially heterogeneous), let $\veps_0\in\R^{3\times 3}_{\mathrm{sym}}$, and let $f_{\mathrm{ch}}\in C^2(I)$ on a compact interval $I=[c_{\min},c_{\max}]\ni\bar{c}$ satisfy $f''_{\mathrm{ch}}(s)\ge -\alpha$ for all $s\in I$ ($\alpha>0$). On the convex admissible set $\Acal_{\bar{c}}(I) := \{c\in H^1(\Omega) : c(\vx)\in I\text{ a.e.},\;\frac{1}{|\Omega|}\int_\Omega c\dd V = \bar{c}\}$, consider the 3D Cahn--Hilliard--Larch\'e free-energy functional
+\begin{equation}\label{eq:chl-fe}
+\Fcal[c] := \int_\Omega \left(f_{\mathrm{ch}}(c) + \frac{1}{2}\nabla c\cdot\vK\nabla c\right)\dd V + \Efree[c;\Omega,\Ctensor,\veps_0].
+\end{equation}
+Let $\Lfree(\Omega):=\Lfree(\Omega;\vK,\Ctensor,\veps_0)$ be the coupled spinodal eigenvalue of Theorem~\ref{thm:spinodal} and $\mu_1^N(\Omega)>0$ be the first nonzero Neumann eigenvalue of $-\Delta$ on the connected domain $\Omega$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Uniqueness).} If $\alpha < \Lfree(\Omega)$, then $\Fcal$ is $\gamma$-strongly convex on $\Acal_{\bar{c}}(I)$ with modulus $\gamma := \Lfree(\Omega) - \alpha > 0$:
+\begin{equation}\label{eq:strong-convexity}
+\begin{aligned}
+\Fcal[c] - \Fcal[\bar{c}] &\;\ge\; \frac{\gamma}{2}\|c-\bar{c}\|_{L^2(\Omega)}^2, \\
+\Fcal[c] - \Fcal[\bar{c}] &\;\ge\; \frac{1}{2}\left(1 - \frac{\alpha}{\Lfree(\Omega)}\right)\!\left(\int_\Omega \nabla c\cdot\vK\nabla c\dd V + 2\Efree[c]\right).
+\end{aligned}
+\end{equation}
+Hence the uniform solid solution $c\equiv\bar{c}$ is the unique global minimizer and unique constrained stationary point of $\Fcal$ on $\Acal_{\bar{c}}(I)$ in the variational-inequality sense $\langle\Fcal'[c], v-c\rangle \ge 0$ for all $v\in\Acal_{\bar{c}}(I)$ (and in particular the unique solution of the ambient mass-constrained Euler--Lagrange equation in $\Acal_{\bar{c}}(I)$, which says that the chemical potential $\mu$ of~\eqref{eq:chl-pde} is constant).
+\item \emph{(Exponential decay).} Let $c(\cdot,t)\in\Acal_{\bar{c}}(I)$ be any energy-dissipating weak solution of the 3D Cahn--Hilliard--Larch\'e system
+\begin{equation}\label{eq:chl-pde}
+\begin{gathered}
+\partial_t c = \nabla\cdot\big(M(c)\nabla\mu\big) \text{ in }\Omega, \qquad \mu = f'_{\mathrm{ch}}(c) - \nabla\cdot(\vK\nabla c) - \vsig[c]:\veps_0, \\
+M(c)\nabla\mu\cdot\vn = (\vK\nabla c)\cdot\vn = 0 \quad\text{on }\partial\Omega,
+\end{gathered}
+\end{equation}
+with mobility $M(c)\ge M_0>0$, such that $\mu\in L^2_{\mathrm{loc}}(0,\infty;H^1(\Omega))$ represents the constrained first variation $\delta\Fcal[c]/\delta c$ in $L^2(\Omega)$ for a.e.\ $t>0$ and $t\mapsto\Fcal[c(t)]$ is absolutely continuous on $[0,\infty)$ with $\frac{\mathrm{d}}{\mathrm{d}t}\Fcal[c(t)] = -\int_\Omega M(c)|\nabla\mu|^2\dd V$ a.e. Whenever $\alpha < \Lfree(\Omega)$, every such trajectory decays exponentially to $c\equiv\bar{c}$ for all $t\ge 0$:
+\begin{equation}\label{eq:exp-decay}
+\Fcal[c(t)] - \Fcal[\bar{c}] \;\le\; \big(\Fcal[c(0)] - \Fcal[\bar{c}]\big)\exp\!\Big(-2 M_0\mu_1^N(\Omega)\big(\Lfree(\Omega)-\alpha\big)t\Big),
+\end{equation}
+with $\|c(t)-\bar{c}\|_{L^2(\Omega)}^2 \le \frac{2}{\gamma}(\Fcal[c(0)]-\Fcal[\bar{c}])\exp(-2 M_0\mu_1^N(\Omega)\gamma t)$.
+\item \emph{(Cap against core-shell in a ball).} Under homogeneous isotropic elasticity $(Y,\nu)$ ($Y>0$, $\nu\in(-1,1/2)$), dilatational misfit $\eta\vI$ ($\eta\neq 0$), and interfacial tension $\gamma_{\mathrm{int}}>0$ on $B_R$, compare the excess sharp-interface elasto-capillary energy $\Fcal_{\mathrm{ec}}[E] := \gamma_{\mathrm{int}}\Per_{B_R}(E)+\Efree[\mathbf{1}_E;B_R]$ (omitting the volume-fraction-invariant bulk chemical term) of the concentric core-shell $E_{\mathrm{CS}}=B_{\bar{c}^{1/3}R}$ against the surface-wetting planar spherical cap $E_{\mathrm{cap}}(s)=\{x_3>s R\}\cap B_R$ of equal volume fraction $\bar{c}\in(0,1)$:
+\begin{itemize}[leftmargin=1.4em]
+\item for all $\bar{c}\in[\bar{c}_*,1)$ (where $\bar{c}_* = \frac{1}{4}(1-s_*)^2(2+s_*)\approx 0.024868$ and $s_*\approx 0.811917$ is the unique root in $(-1,1)$ of $5s^3+15s^2+3s-15=0$, including the symmetric half-ball $\bar{c}=1/2$), the surface cap has both smaller or equal interfacial area ($\Per_{B_R}(E_{\mathrm{cap}})\le\Per_{B_R}(E_{\mathrm{CS}})$; at $\bar{c}=1/2$, $\pi R^2 < 2^{4/3}\pi R^2$) and strictly lower coherent elastic energy ($\Efree[E_{\mathrm{cap}}] \le \Phi(s)\EBC < \EBC = \Efree[E_{\mathrm{CS}}]$; at $\bar{c}=1/2$, $\alpha_J(\nu)\EBC < \EBC$), beating the core-shell for every radius $R>0$;
+\item for every dilute fraction $0 < \bar{c} < \bar{c}_*\approx 0.024868$, interfacial tension favors $E_{\mathrm{CS}}$ ($\Per_{B_R}(E_{\mathrm{cap}}) > \Per_{B_R}(E_{\mathrm{CS}})$) while coherent elasticity strictly favors $E_{\mathrm{cap}}$, defining a unique crossover radius $R_{\mathrm{CS\to cap}}(\bar{c},\nu)>0$ above which the surface cap has strictly lower free energy than the interior core-shell. (By $\mathbf{1}_E\leftrightarrow 1-\mathbf{1}_E$ phase-label symmetry, the inverted core-shell $B_R\setminus\overline{B_{r_0}}$ with $r_0=(1-\bar{c})^{1/3}R$ symmetrically exhibits the same dilute crossover on $(1-\bar{c}_*,1)$.)
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Unbounded intervals]\label{rem:unbounded-interval}
+On a compact interval $I$, $f_{\mathrm{ch}}(c)$ and $f'_{\mathrm{ch}}(c)$ are bounded for every $c\in\Acal_{\bar{c}}(I)$. On an unbounded closed interval $I$, the strong convexity and the uniqueness of the minimizer in Theorem~\ref{thm:dynamics}(1) hold on the convex set $\{c\in\Acal_{\bar{c}}(I): f_{\mathrm{ch}}(c)\in L^1(\Omega)\}$ of finite energy. The variational inequality needs in addition that $f'_{\mathrm{ch}}(c)(v-c)\in L^1(\Omega)$ for all admissible $v$. This holds for example under the growth condition $|f'_{\mathrm{ch}}(s)|\le C(1+|s|^5)$, because $H^1(\Omega)\hookrightarrow L^6(\Omega)$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:splitting}}\label{sec:proof1}
+
+\paragraph{Step 1.1 (Existence, uniqueness, and the energy as a trace).}
+Since $\Omega\subset\R^3$ is a bounded Lipschitz domain, Korn's second inequality holds on $H^1(\Omega;\R^3)/\Rcal$~\cite{Nitsche1981}. By uniform coercivity of $\Ctensor_{\mathrm{iso}}$ and the Lax--Milgram theorem~\cite{Brezis2011}, for every $c\in L^2(\Omega)$ there exists a unique minimizer $\vu[c]\in H^1(\Omega;\R^3)/\Rcal$ of $\Efree[c;\Omega]$, characterized by the weak traction-free Euler--Lagrange equation
+\begin{equation}\label{eq:weak-el}
+\int_\Omega \vsig[c] : \veps(\vv)\dd V = 0 \qquad \forall\vv\in H^1(\Omega;\R^3), \qquad \vsig[c] := \Ctensor_{\mathrm{iso}}:\big(\veps(\vu[c]) - \eta c\,\vI\big).
+\end{equation}
+The map $c\mapsto\vsig[c]$ is bounded linear from $L^2(\Omega)$ to $L^2(\Omega;\R^{3\times 3}_{\mathrm{sym}})$. Setting $\vv=\vu[c_2]$ in~\eqref{eq:weak-el} for $c_1$ yields the symmetric positive-semidefinite bilinear energy form
+\begin{equation}\label{eq:bilinear-trace}
+\Bcal(c_1,c_2) := \frac{1}{2}\int_\Omega \vsig[c_1]:\big(\veps(\vu[c_2]) - \eta c_2\,\vI\big)\dd V = -\frac{\eta}{2}\int_\Omega \big(\tr\vsig[c_1]\big)\,c_2\dd V,
+\end{equation}
+with $\Efree[c;\Omega] = \Bcal(c,c) = -\frac{\eta}{2}\int_\Omega (\tr\vsig[c])\,c\dd V$.
+
+\paragraph{Step 1.2 (The identity $\Hcal(\Omega)^\perp = \Delta(H_0^2(\Omega))$).}
+For every $\varphi\in C_c^\infty(\Omega)$, integrating by parts twice with compact support gives the Hessian--Laplacian $L^2$-isometry
+\begin{equation}\label{eq:hessian-isometry}
+\|\Delta\varphi\|_{L^2(\Omega)}^2 = \int_\Omega (\partial_{ii}\varphi)(\partial_{jj}\varphi)\dd V = -\int_\Omega (\partial_i\varphi)(\partial_i\partial_{jj}\varphi)\dd V = \int_\Omega (\partial_{ij}\varphi)(\partial_{ij}\varphi)\dd V = \|\nabla^2\varphi\|_{L^2(\Omega)}^2.
+\end{equation}
+By the Poincar\'e inequality on the bounded open set $\Omega$ applied to $\varphi$ and $\nabla\varphi$~\cite{Evans2010}, $\|\Delta\varphi\|_{L^2(\Omega)}$ is an equivalent norm on $H_0^2(\Omega) = \overline{C_c^\infty(\Omega)}^{\|\cdot\|_{H^2}}$. Therefore $\Delta:H_0^2(\Omega)\to L^2(\Omega)$ is injective with closed range $R(\Delta)\subset L^2(\Omega)$. By density of $C_c^\infty(\Omega)$ in $H_0^2(\Omega)$, $h\in R(\Delta)^\perp$ if and only if $\int_\Omega h\,\Delta\varphi\dd V = 0$ for all $\varphi\in C_c^\infty(\Omega)$, i.e., $R(\Delta)^\perp = \Hcal(\Omega)$. Because $R(\Delta)$ is closed, $R(\Delta) = (R(\Delta)^\perp)^\perp = \Hcal(\Omega)^\perp$~\cite{Brezis2011}. Hence every $c_{\mathrm{bulk}}\in\Hcal(\Omega)^\perp$ admits a unique potential $\psi\in H_0^2(\Omega)$ with $\Delta\psi = c_{\mathrm{bulk}}$.
+
+\paragraph{Step 1.3 (Hooke's law and equilibrium without smoothness of the boundary).}
+Define $\vu_{\mathrm{bulk}}$ and $\vsig_{\mathrm{bulk}}$ as in~\eqref{eq:beltrami-fields}. First, $\veps(\vu_{\mathrm{bulk}}) = \frac{\eta(1+\nu)}{1-\nu}\nabla^2\psi$, so $\vE_{\mathrm{bulk}} := \veps(\vu_{\mathrm{bulk}}) - \eta c_{\mathrm{bulk}}\vI = \frac{\eta(1+\nu)}{1-\nu}\nabla^2\psi - \eta(\Delta\psi)\vI$ has trace $\tr\vE_{\mathrm{bulk}} = \eta\big(\frac{1+\nu}{1-\nu}-3\big)\Delta\psi = \frac{2\eta(2\nu-1)}{1-\nu}\Delta\psi$. Using $2\mu = \frac{Y}{1+\nu}$ and $\lambda = \frac{\nu Y}{(1+\nu)(1-2\nu)}$,
+\begin{align}
+\Ctensor_{\mathrm{iso}}:\vE_{\mathrm{bulk}}
+&= \frac{Y}{1+\nu}\left(\frac{\eta(1+\nu)}{1-\nu}\nabla^2\psi - \eta(\Delta\psi)\vI\right) + \frac{\nu Y}{(1+\nu)(1-2\nu)}\cdot\frac{2\eta(2\nu-1)}{1-\nu}(\Delta\psi)\vI \nonumber \\
+&= \frac{\eta Y}{1-\nu}\nabla^2\psi - \frac{\eta Y}{1-\nu}(\Delta\psi)\vI = \vsig_{\mathrm{bulk}} \qquad \text{in } L^2(\Omega;\R^{3\times 3}_{\mathrm{sym}}). \label{eq:beltrami-hooke}
+\end{align}
+Second, pick a sequence $\varphi_n\in C_c^\infty(\Omega)$ converging to $\psi$ in $H_0^2(\Omega)$ and set $\vsig_n := -\frac{\eta Y}{1-\nu}((\Delta\varphi_n)\vI - \nabla^2\varphi_n)\in C_c^\infty(\Omega;\R^{3\times 3}_{\mathrm{sym}})$. Pointwise in $\Omega$, $(\nabla\cdot\vsig_n)_i = -\frac{\eta Y}{1-\nu}(\partial_i\Delta\varphi_n - \partial_j\partial_i\partial_j\varphi_n) = 0$. Since $\vsig_n$ is compactly supported in $\Omega$, integration by parts against any $\vv\in H^1(\Omega;\R^3)$ produces zero boundary integral:
+\begin{equation}\label{eq:beltrami-weak}
+\int_\Omega \vsig_n : \veps(\vv)\dd V = -\int_\Omega (\nabla\cdot\vsig_n)\cdot\vv\dd V = 0.
+\end{equation}
+Since $\varphi_n\to\psi$ in $H_0^2(\Omega)$ implies $\vsig_n\to\vsig_{\mathrm{bulk}}$ in $L^2(\Omega;\R^{3\times 3}_{\mathrm{sym}})$, letting $n\to\infty$ yields $\int_\Omega \vsig_{\mathrm{bulk}}:\veps(\vv)\dd V = 0$ for all $\vv\in H^1(\Omega;\R^3)$, requiring zero boundary regularity beyond Lipschitz. By uniqueness in Step 1.1, $\vsig[c_{\mathrm{bulk}}] = \vsig_{\mathrm{bulk}}$ and $\vu[c_{\mathrm{bulk}}]=\vu_{\mathrm{bulk}}$ modulo $\Rcal$, proving Part~(1).
+
+\paragraph{Step 1.4 (Vanishing cross-terms and splitting).}
+Taking the trace of~\eqref{eq:beltrami-fields} gives $\tr\vsig_{\mathrm{bulk}} = -\frac{\eta Y}{1-\nu}(3\Delta\psi - \Delta\psi) = -\frac{2\eta Y}{1-\nu}c_{\mathrm{bulk}}$. Substituting into~\eqref{eq:bilinear-trace}:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\Efree[c_{\mathrm{bulk}};\Omega] = -\frac{\eta}{2}\int_\Omega \big(-\frac{2\eta Y}{1-\nu}c_{\mathrm{bulk}}\big)c_{\mathrm{bulk}}\dd V = \frac{\eta^2 Y}{1-\nu}\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2 = \EBC[c_{\mathrm{bulk}};\Omega]$ (since $1\in\Hcal(\Omega)$ implies $\overline{c_{\mathrm{bulk}}}=0$);
+\item for every $h\in\Hcal(\Omega)$, $\Bcal(c_{\mathrm{bulk}},h) = \frac{\eta^2 Y}{1-\nu}\langle c_{\mathrm{bulk}},h\rangle_{L^2(\Omega)} = 0$ because $c_{\mathrm{bulk}}\in\Hcal(\Omega)^\perp$;
+\item for $c_{\mathrm{aff}}(\vx)=a_0+\vg\cdot\vx\in\Aff(\Omega)$, the explicit polynomial displacement $u_i^{\mathrm{aff}}(\vx) = \eta a_0 x_i + \eta(\vg\cdot\vx)x_i - \frac{1}{2}\eta|\vx|^2 g_i \in H^1(\Omega;\R^3)$ satisfies $\veps(\vu^{\mathrm{aff}}) = \eta c_{\mathrm{aff}}\vI$ identically (verified in general in Section~\ref{sec:proof3}, Step~3.1), so $\vsig[c_{\mathrm{aff}}]=\mathbf{0}$ and $\Bcal(c_{\mathrm{aff}},w)=0$ for all $w\in L^2(\Omega)$.
+\end{enumerate}
+Expanding $\Bcal(c_{\mathrm{aff}}+c_{\mathrm{harm}}^\perp+c_{\mathrm{bulk}},\,c_{\mathrm{aff}}+c_{\mathrm{harm}}^\perp+c_{\mathrm{bulk}})$ directly yields~\eqref{eq:pythagorean}. For any radial $c(r)\in L^2(B_R)$ and any $h\in\Hcal(B_R)$, setting $c_0(r):=c(r)-\bar{c}$, the harmonic mean-value theorem~\cite{Evans2010} gives $\int_{B_R} c_0(r)h(\vx)\dd V = \int_0^R c_0(r)\,4\pi r^2 h(\mathbf{0})\dd r = h(\mathbf{0})\int_{B_R} c_0\dd V = 0$, so $c-\bar{c}\in\Hcal(B_R)^\perp$ and $\Efree[c(r);B_R]=\EBC[c(r);B_R]$. This proves Part~(2).
+
+\paragraph{Step 1.5 (Upper bound and the case of equality).}
+Set $f := c - P_{\mathrm{aff}}c\in L^2(\Omega)$ and extend by zero to $\tilde{f} := f\mathbf{1}_\Omega\in L^2(\R^3)$ with compact support. Let $w(\vx) := -\frac{1}{4\pi}\int_\Omega \frac{f(\vy)}{|\vx-\vy|}\dd V(\vy)$ be its Newtonian potential. Then $\Delta w = \tilde{f}$ in $\R^3$, $\nabla^2 w\in L^2(\R^3;\R^{3\times 3})$ with $\|\nabla^2 w\|_{L^2(\R^3)} = \|\tilde{f}\|_{L^2(\R^3)}$ by Plancherel~\cite{Stein1970}, and $w(\vx)=O(|\vx|^{-1})$, $|\nabla w(\vx)|=O(|\vx|^{-2})$ as $|\vx|\to\infty$. Define the trial displacement $\vv_0 := \frac{\eta(1+\nu)}{1-\nu}\nabla w \in \dot{H}^1(\R^3;\R^3)$, whose restriction $\vv_0|_\Omega$ lies in $H^1(\Omega;\R^3)$. As in Step~1.3, $\vsig_0 := \Ctensor_{\mathrm{iso}}:(\veps(\vv_0)-\eta\tilde{f}\vI) = -\frac{\eta Y}{1-\nu}((\Delta w)\vI - \nabla^2 w)$ satisfies $\nabla\cdot\vsig_0 = \mathbf{0}$ in $\mathcal{D}'(\R^3)$, and by Plancherel's theorem on $\R^3$,
+\begin{equation}\label{eq:fullspace-plancherel}
+\frac{1}{2}\int_{\R^3}\big(\veps(\vv_0)-\eta\tilde{f}\vI\big):\Ctensor_{\mathrm{iso}}:\big(\veps(\vv_0)-\eta\tilde{f}\vI\big)\dd V = -\frac{\eta}{2}\int_{\R^3}(\tr\vsig_0)\tilde{f}\dd V = \frac{\eta^2 Y}{1-\nu}\|f\|_{L^2(\Omega)}^2.
+\end{equation}
+Splitting $\R^3$ into $\Omega$ and $\R^3\setminus\Omega$ (where $\tilde{f}\equiv 0$) yields
+\begin{equation}\label{eq:exterior-energy-drop}
+\Efree[c;\Omega] = \Efree[f;\Omega] \;\le\; \frac{\eta^2 Y}{1-\nu}\|f\|_{L^2(\Omega)}^2 - \frac{1}{2}\int_{\R^3\setminus\Omega}\veps(\vv_0):\Ctensor_{\mathrm{iso}}:\veps(\vv_0)\dd V.
+\end{equation}
+Since the exterior integral is nonnegative, this proves the upper bound in~\eqref{eq:universal-bracket}, while the lower bound follows from~\eqref{eq:pythagorean} and $\Efree[c_{\mathrm{harm}}^\perp]\ge 0$.
+
+Finally, for Part~(4), assume $\R^3\setminus\overline{\Omega}$ is connected and $\Efree[c;\Omega]=\EBC[c;\Omega]$. Writing $c_0 := c - \bar{c}$ gives $f = c - P_{\mathrm{aff}}c = c_0 - P_{\mathrm{aff}}c_0$ (since $1\in\Aff(\Omega)$) and $\|f\|_{L^2(\Omega)}^2 = \|c_0\|_{L^2(\Omega)}^2 - \|P_{\mathrm{aff}}c_0\|_{L^2(\Omega)}^2$, so~\eqref{eq:exterior-energy-drop} forces both $P_{\mathrm{aff}}c_0 = 0$ (hence $f=c_0$) and $\int_{\R^3\setminus\Omega}\veps(\vv_0):\Ctensor_{\mathrm{iso}}:\veps(\vv_0)\dd V = 0$. By coercivity of $\Ctensor_{\mathrm{iso}}$, $\veps(\vv_0) = \frac{\eta(1+\nu)}{1-\nu}\nabla^2 w = \mathbf{0}$ a.e.\ on the connected open set $\R^3\setminus\overline{\Omega}$. Thus $w$ is affine on $\R^3\setminus\overline{\Omega}$, and $w(\vx)\to 0$ as $|\vx|\to\infty$ forces $w\equiv 0$ and $\nabla w\equiv\mathbf{0}$ on $\R^3\setminus\overline{\Omega}$. Because $\Omega$ is bounded Lipschitz and $w\in H^2_{\mathrm{loc}}(\R^3)$ vanishes identically on $\R^3\setminus\overline{\Omega}$, $w$ has compact support in $\overline{\Omega}$ and belongs to $H^2(\R^3)$; by the zero-extension characterization of Sobolev spaces on Lipschitz domains~\cite{Grisvard1985,AdamsFournier2003}, $w|_\Omega\in H_0^2(\Omega)$, whence $c-\bar{c} = \Delta(w|_\Omega) \in \Delta(H_0^2(\Omega)) = \Hcal(\Omega)^\perp$, i.e., $P_{\Hcal}(c-\bar{c})=0$. The converse is Part~(2). \hfill$\square$
+
+\section{Proof of Theorem~\ref{thm:curvature}}\label{sec:proof2}
+
+\paragraph{Step 2.1 (Half-space).}
+On $\R^3_+$, the $C_c^\infty(\R^3_+)$ Hessian--Laplacian isometry~\eqref{eq:hessian-isometry} defines the homogeneous space $D_0^{2,2}(\R^3_+) := \overline{C_c^\infty(\R^3_+)}^{\|\Delta\cdot\|_{L^2}}$ with $\Hcal(\R^3_+)^\perp = \Delta(D_0^{2,2}(\R^3_+))$. For $c_{\mathrm{bulk}}=\Delta\psi$ ($\psi\in D_0^{2,2}(\R^3_+)$), $\vu_{\mathrm{bulk}}=\frac{\eta(1+\nu)}{1-\nu}\nabla\psi\in\dot{H}^1(\R^3_+;\R^3)$ and $\vsig_{\mathrm{bulk}}=-\frac{\eta Y}{1-\nu}((\Delta\psi)\vI - \nabla^2\psi)\in L^2(\R^3_+;\R^{3\times 3}_{\mathrm{sym}})$ satisfy $\int_{\R^3_+}\vsig_{\mathrm{bulk}}:\veps(\vw)\dd V = 0$ for all $\vw\in\dot{H}^1(\R^3_+;\R^3)$ by $C_c^\infty(\R^3_+)$-density.
+
+For any $h\in\Hcal(\R^3_+)$, let $\hat{h}(\vk_\perp,z)$ denote its two-dimensional horizontal Fourier transform in $\vx_\perp=(x,y)$, with $\vk_\perp\in\R^2\setminus\{\mathbf{0}\}$ and $k=|\vk_\perp|>0$. Since $(-\partial_{zz}+k^2)\hat{h}=0$ and $h\in L^2(\R^3_+)$, we have $\hat{h}(\vk_\perp,z)=\hat{h}_0(\vk_\perp)e^{-kz}$ with $\|h\|_{L^2(\R^3_+)}^2 = \frac{1}{(2\pi)^2}\int_{\R^2}\frac{|\hat{h}_0(\vk_\perp)|^2}{2k}\dd\vk_\perp < \infty$. Introducing for each $\vk_\perp\neq\mathbf{0}$ the right-handed orthonormal triad $\hat{\mathbf{e}}_\parallel = (\vk_\perp/k,0)$, $\hat{\mathbf{e}}_\perp = (-k_y/k,k_x/k,0)$, $\hat{\mathbf{e}}_z = (0,0,1)$, define in horizontal Fourier space the $L^2(\R^3_+;\R^{3\times 3})$ tensor field $\mathbf{G}$ and symmetric stress field $\vsig_{\mathrm{harm}}$ by
+\begin{equation}\label{eq:halfspace-grad}
+\widehat{\mathbf{G}}(\vk_\perp,z) := \eta(1+\nu)\hat{h}(\vk_\perp,z)\big(\hat{\mathbf{e}}_\parallel\otimes\hat{\mathbf{e}}_\parallel + \hat{\mathbf{e}}_z\otimes\hat{\mathbf{e}}_z + i\,\hat{\mathbf{e}}_\parallel\otimes\hat{\mathbf{e}}_z - i\,\hat{\mathbf{e}}_z\otimes\hat{\mathbf{e}}_\parallel\big),
+\end{equation}
+\begin{equation}\label{eq:halfspace-sol}
+\hat{\vsig}_{\mathrm{harm}}(\vk_\perp,z) := -\eta Y\,\hat{h}(\vk_\perp,z)\,\hat{\mathbf{e}}_\perp\otimes\hat{\mathbf{e}}_\perp.
+\end{equation}
+Because $|\widehat{\mathbf{G}}|_F^2 = 4\eta^2(1+\nu)^2|\hat{h}|^2$, Plancherel's theorem yields $\|\mathbf{G}\|_{L^2(\R^3_+)}^2 = 4\eta^2(1+\nu)^2\|h\|_{L^2(\R^3_+)}^2 < \infty$ directly (with no need to divide by $k$ at $k=0$ or invoke an unbounded-domain Korn inequality). Moreover, in the $(\hat{\mathbf{e}}_\parallel,\hat{\mathbf{e}}_\perp,\hat{\mathbf{e}}_z)$ frame, $\partial_z \hat{h} = -k\hat{h}$ gives $\partial_z \widehat{\mathbf{G}}_{j\parallel} = -k\,\widehat{\mathbf{G}}_{j\parallel} = i k\,\widehat{\mathbf{G}}_{jz}$ for every $j$, while $\widehat{\mathbf{G}}_{j\perp}=0$ and $i k_\perp = 0$ imply exact distributional curl-free compatibility $\partial_\beta G_{j\alpha} = \partial_\alpha G_{j\beta}$ in $\mathcal{D}'(\R^3_+)$ for all $\alpha,\beta\in\{x,y,z\}$. Since $\R^3_+$ is simply connected, there exists a displacement $\vu_{\mathrm{harm}}\in\dot{H}^1(\R^3_+;\R^3)$ (unique up to constants) with $\nabla\vu_{\mathrm{harm}}=\mathbf{G}$ (formally $\hat{\vu}_{\mathrm{harm}}=\frac{\eta(1+\nu)}{k}\hat{h}(-i\hat{\mathbf{e}}_\parallel-\hat{\mathbf{e}}_z)$ for $k>0$). Its symmetric strain is diagonal with $\hat{\varepsilon}_{\parallel\parallel}=\hat{\varepsilon}_{zz}=\eta(1+\nu)\hat{h}$ and all other components zero, so $\hat{\vE}=\hat{\veps}-\eta\hat{h}\vI = \eta\hat{h}(\nu\hat{\mathbf{e}}_\parallel\otimes\hat{\mathbf{e}}_\parallel - \hat{\mathbf{e}}_\perp\otimes\hat{\mathbf{e}}_\perp + \nu\hat{\mathbf{e}}_z\otimes\hat{\mathbf{e}}_z)$ has $\tr\hat{\vE}=\eta(2\nu-1)\hat{h}$, and Hooke's law confirms $\Ctensor_{\mathrm{iso}}:\hat{\vE} = \hat{\vsig}_{\mathrm{harm}}$ identically. For any smooth compactly supported test field $\vw\in C_c^\infty(\overline{\R^3_+};\R^3)$, $\vw\in L^2(\R^3_+)$ admits an ordinary $L^2$ horizontal Fourier transform $\hat{\vw}$, and because $i\vk_\perp\cdot\hat{\mathbf{e}}_\perp = 0$ and $(\hat{\mathbf{e}}_\perp)_z = 0$, we have $\hat{\vsig}_{\mathrm{harm}}:\overline{\widehat{\veps}(\vw)} = \hat{\vsig}_{\mathrm{harm}}:\overline{\widehat{\nabla\vw}} = (-\eta Y\hat{h})\,\overline{i(\vk_\perp\cdot\hat{\mathbf{e}}_\perp)(\hat{\vw}\cdot\hat{\mathbf{e}}_\perp)} = 0$ pointwise, whence $\int_{\R^3_+}\vsig_{\mathrm{harm}}:\veps(\vw)\dd V = 0$ by Plancherel. Since $C_c^\infty(\overline{\R^3_+};\R^3)$ is dense in $\dot{H}^1(\R^3_+;\R^3)$ with respect to the gradient seminorm $\|\nabla\cdot\|_{L^2(\R^3_+)}$, it follows that $\int_{\R^3_+}\vsig_{\mathrm{harm}}:\veps(\vw)\dd V = 0$ for every $\vw\in\dot{H}^1(\R^3_+;\R^3)$.
+
+For any $c=c_{\mathrm{bulk}}+c_{\mathrm{harm}}\in L^2(\R^3_+)$, set $\vu := \vu_{\mathrm{bulk}}+\vu_{\mathrm{harm}}\in\dot{H}^1(\R^3_+;\R^3)$ and $\vsig := \vsig_{\mathrm{bulk}}+\vsig_{\mathrm{harm}}$. For any trial field $\vv\in\dot{H}^1(\R^3_+;\R^3)$, writing $\vw := \vv-\vu\in\dot{H}^1(\R^3_+;\R^3)$ and completing the square yields
+\begin{equation}\label{eq:direct-minimality}
+\begin{aligned}
+\frac{1}{2}\int_{\R^3_+}(\veps(\vv)-\eta c\vI):\Ctensor_{\mathrm{iso}}:(\veps(\vv)-\eta c\vI)\dd V
+&= \frac{1}{2}\int_{\R^3_+}(\veps(\vu)-\eta c\vI):\Ctensor_{\mathrm{iso}}:(\veps(\vu)-\eta c\vI)\dd V \\
+&\quad + \frac{1}{2}\int_{\R^3_+}\veps(\vw):\Ctensor_{\mathrm{iso}}:\veps(\vw)\dd V,
+\end{aligned}
+\end{equation}
+because the cross-term $\int_{\R^3_+}\vsig:\veps(\vw)\dd V = 0$ vanishes identically. Thus $\vu$ is an exact global minimizer over $\dot{H}^1(\R^3_+;\R^3)$. Evaluating its energy using $\tr\vsig_{\mathrm{bulk}}=-\frac{2\eta Y}{1-\nu}c_{\mathrm{bulk}}$, $\tr\vsig_{\mathrm{harm}}=-\eta Y c_{\mathrm{harm}}$, and $\langle c_{\mathrm{bulk}},c_{\mathrm{harm}}\rangle_{L^2(\R^3_+)}=0$ gives
+\begin{equation}\label{eq:halfspace-energy-eval}
+\begin{aligned}
+\Efree[c;\R^3_+] &= -\frac{\eta}{2}\int_{\R^3_+}\big(\tr\vsig_{\mathrm{bulk}}+\tr\vsig_{\mathrm{harm}}\big)\big(c_{\mathrm{bulk}}+c_{\mathrm{harm}}\big)\dd V \\
+&= \frac{\eta^2 Y}{1-\nu}\|c_{\mathrm{bulk}}\|_{L^2(\R^3_+)}^2 + \frac{\eta^2 Y}{2}\|c_{\mathrm{harm}}\|_{L^2(\R^3_+)}^2,
+\end{aligned}
+\end{equation}
+proving Part~(1).
+
+\paragraph{Step 2.2 (One solution for $B_R$ and $\Omega_{\mathrm{ext}}$).}
+By scale invariance of $\Efree/\EBC$, set $R=1$. First, on the bulk complement $\Hcal(\Omega_{\mathrm{ext}})^\perp = \overline{\Delta(C_c^\infty(\Omega_{\mathrm{ext}}))}^{L^2}$ (exactly as in Step~2.1 on $\R^3_+$), every compactly supported potential $\psi\in C_c^\infty(\Omega_{\mathrm{ext}})$ generates $\vu_{\mathrm{bulk}}=\frac{\eta(1+\nu)}{1-\nu}\nabla\psi\in\dot{H}^1(\Omega_{\mathrm{ext}};\R^3)$ and compactly supported divergence-free Beltrami stress $\vsig_{\mathrm{bulk}}=-\frac{\eta Y}{1-\nu}((\Delta\psi)\vI-\nabla^2\psi)$, which satisfies $\int_{\Omega_{\mathrm{ext}}}\vsig_{\mathrm{bulk}}:\veps(\vw)\dd V=0$ for all $\vw\in\dot{H}^1(\Omega_{\mathrm{ext}};\R^3)$ with zero boundary terms on $\partial B_1$ and at infinity, giving $\Efree[\Delta\psi;\Omega_{\mathrm{ext}}]=\EBC[\Delta\psi;\Omega_{\mathrm{ext}}]$ and $\Bcal(\Delta\psi,h)=0$ for all $h\in\Hcal(\Omega_{\mathrm{ext}})$; by continuity of the bounded self-adjoint operator $\mathcal{T}_{\Omega_{\mathrm{ext}}}$, $\mathcal{T}_{\Omega_{\mathrm{ext}}}=I$ on all of $\Hcal(\Omega_{\mathrm{ext}})^\perp$ with zero cross-coupling to $\Hcal(\Omega_{\mathrm{ext}})$ (and the analogous result on $B_1$ is Theorem~\ref{thm:splitting}(2)). Next, let $H_p(\vx)$ be any smooth homogeneous harmonic function of integer degree $p\in\mathbb{Z}$ ($\Delta H_p = 0$, $\vx\cdot\nabla H_p = p H_p$), with $p=\ell\ge 2$ on $B_1$ (since $p=0,1$ are affine and give $\lambda_0^{\mathrm{int}}=\lambda_1^{\mathrm{int}}=0$) or $p=-(\ell+1)\le -2$ on $\Omega_{\mathrm{ext}}=\R^3\setminus\overline{B_1}$ (since $\int_1^\infty r^{2p+2}\dd r<\infty \iff p\le -2$, i.e.\ $\ell\ge 1$). Consider the three-parameter Cartesian ansatz
+\begin{equation}\label{eq:solid-harmonic-ansatz}
+\vu(\vx) = A\,\nabla H_p(\vx) + B\,r^2\nabla H_p(\vx) + C\,H_p(\vx)\vx, \qquad r=|\vx|.
+\end{equation}
+On $B_1$ ($p\ge 2$), $\vu$ is a polynomial so $\vu\in H^1(B_1;\R^3)$; on $\Omega_{\mathrm{ext}}$ ($p\le -2$), $|\nabla\vu|=O(r^p)$ for the $B,C$ terms and $O(r^{p-2})$ for the $A$ term, so $\int_1^\infty |\nabla\vu|^2 r^2\dd r < \infty$, confirming $\vu\in\dot{H}^1(\Omega_{\mathrm{ext}};\R^3)$ directly. Using $\Delta H_p=0$, $\vx\cdot\nabla H_p = p H_p$, and $(\vx\cdot\nabla)\nabla H_p = (p-1)\nabla H_p$, we compute
+\begin{equation}\label{eq:div-lap-ansatz}
+\nabla\cdot\vu = \big(2p B + (p+3)C\big)H_p =: D\,H_p, \qquad \Delta\vu = \big((4p+2)B + 2C\big)\nabla H_p.
+\end{equation}
+The bulk Navier--Cauchy equilibrium equation $\mu\Delta\vu + (\lambda+\mu)\nabla(\nabla\cdot\vu) = (3\lambda+2\mu)\eta\nabla H_p$ reduces identically to the single scalar relation
+\begin{equation}\label{eq:nc-scalar}
+\big[(4p+2)\mu + 2p(\lambda+\mu)\big]B + \big[2\mu + (p+3)(\lambda+\mu)\big]C = (3\lambda+2\mu)\eta.
+\end{equation}
+For the traction on $r=1$ ($\vn=\pm\vx$), applying the vector identity $2\veps(\vv)\vx = (\vx\cdot\nabla)\vv + \nabla(\vx\cdot\vv) - \vv$ to each term gives at $r=1$:
+\begin{equation}\label{eq:strain-radial-id}
+2\veps(\nabla H_p)\vx = 2(p-1)\nabla H_p, \quad 2\veps(r^2\nabla H_p)\vx = 2p(\nabla H_p + H_p\vx), \quad 2\veps(H_p\vx)\vx = \nabla H_p + (p+2)H_p\vx.
+\end{equation}
+Hence $\vsig\vx|_{r=1} = \mu[2(p-1)A + 2p B + C]\nabla H_p + [\mu(2p B+(p+2)C) + \lambda D - (3\lambda+2\mu)\eta]H_p\vx = \mathbf{0}$ holds identically if and only if
+\begin{align}
+2(p-1)A + 2p B + C &= 0, \label{eq:bc1} \\
+2p(\lambda+\mu)B + \big[(p+2)\mu + (p+3)\lambda\big]C &= (3\lambda+2\mu)\eta. \label{eq:bc2}
+\end{align}
+Subtracting~\eqref{eq:bc2} from~\eqref{eq:nc-scalar} eliminates both $\lambda$ and $\eta$ in one step:
+\begin{equation}\label{eq:c-from-b}
+(4p+2)\mu B + 3\mu C = 0 \implies C = -\frac{4p+2}{3}B.
+\end{equation}
+Substituting~\eqref{eq:c-from-b} into~\eqref{eq:bc2} with $\lambda = \frac{2\mu\nu}{1-2\nu}$ and $3\lambda+2\mu = \frac{2\mu(1+\nu)}{1-2\nu}$ yields
+\begin{equation}\label{eq:b-c-closed}
+B = -\frac{3\eta(1+\nu)}{2 Q(p,\nu)}, \qquad C = \frac{(2p+1)\eta(1+\nu)}{Q(p,\nu)}, \qquad Q(p,\nu) := p^2 + p + 1 + (2p+1)\nu,
+\end{equation}
+and since $p\neq 1$, \eqref{eq:bc1} uniquely determines $A = -\frac{2p B + C}{2(p-1)}$. The denominator $Q(p,\nu)$ is strictly positive for all $p\in\mathbb{Z}$ and $\nu\in(-1,1/2)$: direct checks give $Q(0,\nu)=1+\nu>0$, $Q(-1,\nu)=1-\nu>0$, $Q(1,\nu)=3(1+\nu)>0$, and $Q(-2,\nu)=3(1-\nu)>0$, while for all remaining integers $p\notin\{-2,-1,0,1\}$ we have $|2p+1| < p^2+p+1$ strictly, so $Q(p,\nu) > p^2+p+1 - |2p+1| > 0$.
+
+On $\Omega_{\mathrm{ext}}$ ($p\le -2$), $\vsig = O(r^p)$ gives $\|\vsig\|_{L^2(\partial B_M)} = O(M^{p+1})$. Meanwhile, for any $\vw\in\dot{H}^1(\Omega_{\mathrm{ext}};\R^3)$, the radial Cauchy--Schwarz inequality along rays gives
+\[
+\|\vw(r_2,\cdot)-\vw(r_1,\cdot)\|_{L^2(S^2)} \le r_1^{-1/2}\|\nabla\vw\|_{L^2(|\vx|>r_1)} \qquad (1\le r_1<r_2),
+\]
+so $\vw(r,\cdot)$ converges in $L^2(S^2)$ as $r\to\infty$ to a limit $\vw_\infty\in L^2(S^2;\R^3)$ satisfying $\|\vw(r,\cdot)-\vw_\infty\|_{L^2(S^2)} \le r^{-1/2}\|\nabla\vw\|_{L^2(|\vx|>r)} = o(r^{-1/2})$. Because $\int_1^\infty\int_{S^2}|\nabla_{S^2}\vw(r,\omega)|^2\dd\omega\dd r \le \|\nabla\vw\|_{L^2(\Omega_{\mathrm{ext}})}^2 < \infty$, the angular gradient of $\vw_\infty$ vanishes and $\vw_\infty\in\R^3$ is a constant vector. Hence on the sphere $\partial B_M$ of radius $M$, the unnormalized norm satisfies $\|\vw-\vw_\infty\|_{L^2(\partial B_M)} = M\|\vw(M,\cdot)-\vw_\infty\|_{L^2(S^2)} = o(M^{1/2})$. Integrating $\int_{B_M\setminus B_1}\vsig:\veps(\vw-\vw_\infty)\dd V$ by parts (noting $\veps(\vw-\vw_\infty)=\veps(\vw)$ and $\vsig\vn|_{r=1}=\mathbf{0}$) produces a boundary error at $r=M$ bounded by $\|\vsig\|_{L^2(\partial B_M)}\allowbreak\|\vw-\vw_\infty\|_{L^2(\partial B_M)} = O(M^{p+1})\,o(M^{1/2}) = o(M^{p+3/2})\to 0$ as $M\to\infty$ for every $p\le -2$ (including the dipole $p=-2$), proving $\int_{\Omega_{\mathrm{ext}}}\vsig:\veps(\vw)\dd V = 0$ for all $\vw\in\dot{H}^1(\Omega_{\mathrm{ext}};\R^3)$. By the exact same complete-the-square identity as~\eqref{eq:direct-minimality}, $\vu$ is the global minimizer on both $B_1$ and $\Omega_{\mathrm{ext}}$. Computing $3\eta - D$ from~\eqref{eq:b-c-closed},
+\begin{equation}\label{eq:div-deficit}
+3\eta - D = \eta\,\frac{3 Q(p,\nu) - (1+\nu)[(p+3)(2p+1)-3p]}{Q(p,\nu)} = \eta\,\frac{p(p-1)(1-2\nu)}{Q(p,\nu)}.
+\end{equation}
+Since $\tr\vsig = -(3\lambda+2\mu)(3\eta - D)H_p = -\frac{Y}{1-2\nu}(3\eta - D)H_p$, the energy ratio is
+\begin{equation}\label{eq:unified-eig}
+\frac{\Efree[H_p]}{\EBC[H_p]} = \frac{-\frac{\eta}{2}\int (\tr\vsig)H_p\dd V}{\frac{\eta^2 Y}{1-\nu}\|H_p\|_{L^2}^2} = \frac{p(p-1)(1-\nu)}{2\big[p^2+p+1+(2p+1)\nu\big]}.
+\end{equation}
+Moreover, because $\tr\vsig[H_p]$ is a scalar multiple of $H_p$, any two $L^2$-orthogonal solid harmonics $H_p \perp H_{p'}$ satisfy $\Bcal(H_p,H_{p'}) = -\frac{\eta}{2}\int (\tr\vsig[H_p])H_{p'}\dd V = 0$. Since finite linear combinations of solid spherical harmonics are dense in $\Hcal(B_1)$ and $\Hcal(\Omega_{\mathrm{ext}})$ (by radial-spherical harmonic expansion of harmonic functions on concentric shells) and $\mathcal{T}_\Omega$ is bounded and self-adjoint on $L^2(\Omega)$, passing to $L^2$-limits diagonalizes $\mathcal{T}_\Omega$ on the complete orthogonal decomposition of $L^2(B_1)$ and $L^2(\Omega_{\mathrm{ext}})$.
+
+\paragraph{Step 2.3 (Monotonicity, gap, sharp lower bound, and translation of the cavity).}
+Setting $p=\ell\ge 1$ in~\eqref{eq:unified-eig} gives~\eqref{eq:sphere-eig}. Direct algebra yields
+\begin{align}
+\frac{1-\nu}{2} - \lambda_\ell^{\mathrm{int}}(\nu) &= \frac{(1-\nu)(1+\nu)(2\ell+1)}{2 Q(\ell,\nu)} > 0, \label{eq:int-gap} \\
+\lambda_{\ell+1}^{\mathrm{int}}(\nu) - \lambda_\ell^{\mathrm{int}}(\nu) &= \frac{(1-\nu)(1+\nu)\,\ell(\ell+2)}{Q(\ell,\nu)\,Q(\ell+1,\nu)} > 0 \qquad (\forall\ell\ge 1). \label{eq:int-mono}
+\end{align}
+Thus $0=\lambda_1^{\mathrm{int}} < \lambda_2^{\mathrm{int}} < \dots \nearrow \frac{1-\nu}{2}$, leaving $(\frac{1-\nu}{2},1)$ devoid of spectrum. Because $\lambda_2^{\mathrm{int}}(\nu) = \frac{1-\nu}{7+5\nu} < \lambda_\ell^{\mathrm{int}}(\nu) < 1$ for all $\ell\ge 3$, expanding any $c\in L^2(B_R)$ in $\Hcal(B_R)^\perp \oplus \bigoplus_{\ell\ge 0}\Hcal_\ell(B_R)$ yields the sharp floor~\eqref{eq:sphere-coercivity}.
+
+Setting $p=-(\ell+1)$ ($\ell\ge 1$) in~\eqref{eq:unified-eig} gives $p(p-1)=(\ell+1)(\ell+2)$, $p^2+p+1=\ell^2+\ell+1$, and $2p+1=-(2\ell+1)$, yielding~\eqref{eq:cavity-eig}. At $\ell=1$, $\lambda_1^{\mathrm{ext}}(\nu) = \frac{6(1-\nu)}{2(3-3\nu)} \equiv 1$ for every $\nu\in(-1,1/2)$. Geometrically, for $p=-2$ and $H_{-2}(\vx)=z/r^3$, \eqref{eq:c-from-b}--\eqref{eq:bc1} give $C=2B$ and $A=-B/3$; since $\nabla(z/r^3)|_{r=1} = \hat{\mathbf{e}}_z - 3z\vx$, the displacement on the cavity surface $r=1$ collapses identically to $\vu|_{r=1} = (A+B)(\hat{\mathbf{e}}_z - 3z\vx) + C z\vx = \frac{2B}{3}\hat{\mathbf{e}}_z$---a pure rigid-body translation of the spherical pore, so the free cavity surface provides zero additional compliance beyond the full-space solution. Furthermore,
+\begin{align}
+\lambda_\ell^{\mathrm{ext}}(\nu) - \frac{1-\nu}{2} &= \frac{(1-\nu)(1+\nu)(2\ell+1)}{2 Q(-(\ell+1),\nu)} > 0, \label{eq:ext-gap} \\
+\lambda_\ell^{\mathrm{ext}}(\nu) - \lambda_{\ell+1}^{\mathrm{ext}}(\nu) &= \frac{(1-\nu)(1+\nu)\,\ell(\ell+2)}{Q(-(\ell+1),\nu)\,Q(-(\ell+2),\nu)} > 0 \qquad (\forall\ell\ge 1), \label{eq:ext-mono}
+\end{align}
+proving~\eqref{eq:dichotomy-chain} and Parts~(2)--(3). Figure~\ref{fig:curvature} shows the eigenvalues.
+
+\begin{remark}[Relation to the classical Cosserat traction spectrum]\label{rem:cosserat}
+The closed-form spherical relaxation eigenvalues~\eqref{eq:sphere-eig} and~\eqref{eq:cavity-eig} and the infinite-multiplicity bulk sector $\Delta H_0^2(\Omega)$ are algebraically tied to the classical Cosserat spectrum of the traction problem~\cite{Mikhlin1973,MarkenscoffPaukshto1998,LiuMarkenscoffPaukshto1998}. Section~5 of~\cite{MarkenscoffPaukshto1998} studies the operator $B$ that maps a temperature field to the dilatation of the thermoelastic displacement. In our notation $Bc=\nabla\cdot\vu[c]$, and since $\Efree[c]=-\frac{\eta}{2}\int(\tr\vsig[c])\,c\dd V$ with $\tr\vsig[c]=\frac{Y}{1-2\nu}(\nabla\cdot\vu[c]-3\eta c)$, our relaxation operator is
+\[
+\mathcal{T}_\Omega=\frac{1-\nu}{2(1-2\nu)}\Big(3I-\frac{1}{\eta}B\Big).
+\]
+On any bounded Lipschitz domain the gradient fields $\nabla\psi$ ($\psi\in H_0^2(\Omega)$) of Theorem~\ref{thm:splitting}(1) generate an infinite-dimensional subspace of the classical traction Cosserat eigenspace at $\rho=-1$ (which coincides with the full $\rho=-1$ eigenspace modulo rigid motions when $\R^3\setminus\overline{\Omega}$ is connected by Theorem~\ref{thm:splitting}(4), whereas domains with internal cavities admit additional harmonic $\rho=-1$ modes---for example, on the hollow spherical shell $1<r<2$, the radial harmonic field $h(r)=r^{-1}-\overline{r^{-1}}\in\Hcal(\Omega)\setminus\{0\}$ produces a traction-free $\rho=-1$ eigenmode $\vu=\nabla w$ whose Newtonian potential $w$ is constant on the inner cavity $B_1$ and vanishes outside $B_2$, so $w|_\Omega\notin H_0^2(\Omega)$; see also~\cite{MarkenscoffPaukshto1998,LiuMarkenscoffPaukshto1998}). Writing $\omega := (1-2\nu)^{-1}$ and letting $\rho_p := \frac{2p+1}{2p^2+4p+3}$ denote the rational spherical Cosserat traction-eigenvalue parameter (cf.\ \cite[Eqs.~(5.16)--(5.20)]{MarkenscoffPaukshto1998}), the M\"obius transformation
+\[
+\lambda(\rho) := \frac{1-\nu}{2}\,\frac{1 - 3\rho}{1 - \omega^{-1}\rho}
+\]
+maps $\rho=-1$ to $\lambda(-1)=1$ and maps $\rho_p$ identically onto~\eqref{eq:unified-eig} for every integer degree $p$ (both interior $p=\ell\ge 0$ and exterior $p=-(\ell+1)\le -2$, with the exterior dipole $p=-2$ giving $\rho_{-2}=-1$ and $\lambda(-1)=1$, and the flat limit $|p|\to\infty$ giving $\rho\to 0$ and $\lambda(0)=\frac{1-\nu}{2}$). Because $\lambda'(\rho) = -\frac{1-\nu^2}{(1-\omega^{-1}\rho)^2} < 0$ on $[-1,\frac{1}{3}]$, the sign change of $\rho_p$ between convex ($\rho_\ell > 0$) and concave ($\rho_{-(\ell+1)} < 0$) boundaries directly explains the curvature dichotomy~\eqref{eq:dichotomy-chain}. Beyond the classical Cosserat eigenfunctions on balls, Theorems~\ref{thm:splitting}--\ref{thm:curvature} establish the exact $\Delta H_0^2(\Omega)$/Bergman orthogonal splitting on arbitrary bounded Lipschitz domains, the connected-complement Bitter--Crum rigidity characterization, the unified coherent phase-separation energy operator with its spectral gap and sharp sphere coercivity floor, and the universal 2D-invariant and $O(h^2)$ thin-plate bounds.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1_curvature_dichotomy.pdf}
+\caption{Fraction of the energy~\eqref{eq:intro-bc} that remains after relaxation at a free surface (Theorem~\ref{thm:curvature}). (a) Harmonic compositions of degree $\ell$ in a ball (solid, $\lambda_\ell^{\mathrm{int}}$) and around a spherical cavity (dashed, $\lambda_\ell^{\mathrm{ext}}$), for two values of $\nu$. The dotted lines are the values $\frac{1-\nu}{2}$ of the half-space, which separate the two families. Markers are finite-element solutions. For the cavity and $\ell=1$ they lie above the exact value $1$, because the computation ends at the outer radius $20R$. The shaded band is the gap $(\frac{1-\nu}{2},1)$ of the ball for $\nu=0.27$. (b) The ranges of the two families as functions of $\nu$, with the eigenvalues for $\ell=2$. The lower dashed curve is the sharp constant $\lambda_2^{\mathrm{int}}(\nu)=\frac{1-\nu}{7+5\nu}$.}
+\label{fig:curvature}
+\end{figure}
+
+\paragraph{Step 2.4 (Compositions of two variables, and thin plates).}
+If $c(x,y,z)=\operatorname{Re} F(x+iy)$ where $F=G'$ admits a globally single-valued holomorphic primitive $G\in H^1(\omega;\mathbb{C})$ on $\omega=\pi_{xy}(\Omega)$, define the mean-centered primitive $G_0(w) := G(w) - \bar{c}\,w \in H^1(\omega;\mathbb{C})$ (so $\operatorname{Re}G_0'(x+iy) = c(x,y) - \bar{c}$) and take the admissible trial displacement $u_x+i u_y := \eta(1+\nu)G_0(x+iy) + \eta\bar{c}(x+iy)$, $u_z := \eta\bar{c}\,z$ in $H^1(\Omega;\R^3)$ (single-valuedness of $G$ is essential on multiply connected projections: on an annulus, $F(w)=1/w$ has no single-valued primitive and its eigenstrain is globally incompatible). By the Cauchy--Riemann equations, the elastic strain $\veps(\vu)-\eta c\vI$ is diagonal with $\varepsilon_{xx}-\eta c = \varepsilon_{yy}-\eta c = \eta\nu(c-\bar{c})$ and $\varepsilon_{zz}-\eta c = -\eta(c-\bar{c})$, so the trial stress has $\sigma_{zz}=-\eta Y(c-\bar{c})$ and all other components zero. Its elastic energy is $\frac{1}{2}\int_\Omega \frac{\sigma_{zz}^2}{Y}\dd V = \frac{1}{2}\eta^2 Y\|c-\bar{c}\|_{L^2(\Omega)}^2 = \frac{1-\nu}{2}\EBC[c;\Omega]$, giving $\Efree[c;\Omega]\le \frac{1-\nu}{2}\EBC[c;\Omega]$ identically on bounded $\Omega$.
+
+On the thin plate $\Omega_h = \omega\times(-h/2,h/2)$ with $c=\operatorname{Re} G'\in H^1(\omega)$ and single-valued $G\in H^1(\omega;\mathbb{C})$, augment the trial displacement to $u_x+i u_y := \eta G(x+iy)$, $u_z := \eta z\,c(x,y)\in H^1(\Omega_h;\R^3)$. Then $\varepsilon_{xx}=\varepsilon_{yy}=\varepsilon_{zz}=\eta c$ and $\varepsilon_{xy}=0$, so the only nonzero elastic strains are $\varepsilon_{xz}=\frac{1}{2}\eta z\,\partial_x c$ and $\varepsilon_{yz}=\frac{1}{2}\eta z\,\partial_y c$. Computing the trial energy directly gives
+\begin{equation}\label{eq:thin-plate-calc}
+\Efree[c;\Omega_h] \;\le\; \frac{1}{2}\int_{\Omega_h} 4\mu(\varepsilon_{xz}^2+\varepsilon_{yz}^2)\dd V = \frac{\mu\eta^2}{2}\left(\int_{-h/2}^{h/2} z^2\dd z\right)\int_\omega |\nabla_\perp c|^2\dd A = \frac{\mu\eta^2 h^3}{24}\|\nabla_\perp c\|_{L^2(\omega)}^2.
+\end{equation}
+For non-constant $c$, subtracting $\bar{c}$ (via $G(w)\mapsto G(w)-\bar{c}\,w$, which leaves $\nabla_\perp c$ unchanged) and dividing by $\EBC[c;\Omega_h]=\frac{\eta^2 Y h}{1-\nu}\|c-\bar{c}\|_{L^2(\omega)}^2$ with $\mu/Y=\frac{1}{2(1+\nu)}$ establishes Part~(4). \hfill$\square$
+
+\section{Proof of Theorem~\ref{thm:spinodal} and Corollary~\ref{cor:critical-size}}\label{sec:proof3}
+
+\paragraph{Step 3.1 (The identity $\veps(\vu^{\mathrm{aff}})=c_{\mathrm{aff}}\veps_0$).}
+Translate coordinates so $\bar{\vx}=\mathbf{0}$. Writing~\eqref{eq:u-aff} in index notation with summation over repeated indices, $u_i^{\mathrm{aff}}(\vx) = a_0\varepsilon_{0,ik}x_k + (g_m x_m)(\varepsilon_{0,ik}x_k) - \frac{1}{2}g_i(\varepsilon_{0,kl}x_k x_l)$. Differentiating with respect to $x_j$ and using symmetry $\varepsilon_{0,kl}=\varepsilon_{0,lk}$ gives
+\begin{equation}\label{eq:u-aff-grad}
+\partial_j u_i^{\mathrm{aff}}(\vx) = a_0\varepsilon_{0,ij} + g_j(\varepsilon_{0,ik}x_k) + (g_m x_m)\varepsilon_{0,ij} - g_i(\varepsilon_{0,jk}x_k).
+\end{equation}
+Symmetrizing in $(i,j)$, the antisymmetric pair $\frac{1}{2}[g_j(\varepsilon_{0,ik}x_k) - g_i(\varepsilon_{0,jk}x_k)] + \frac{1}{2}[g_i(\varepsilon_{0,jk}x_k) - g_j(\varepsilon_{0,ik}x_k)] \equiv 0$ cancels identically. Hence $\varepsilon_{ij}(\vu^{\mathrm{aff}}) = (a_0 + \vg\cdot\vx)\varepsilon_{0,ij} = c_{\mathrm{aff}}(\vx)\varepsilon_{0,ij}$ pointwise everywhere in $\R^3$. Because $\vu^{\mathrm{aff}}$ is a globally defined quadratic polynomial on $\R^3$, $\vu^{\mathrm{aff}}|_\Omega\in H^1(\Omega;\R^3)$ regardless of whether $\Omega$ is simply or multiply connected, and the strain-energy integrand vanishes identically for every $\Ctensor(\vx)$. Thus $\Efree[c_{\mathrm{aff}};\Omega,\Ctensor,\veps_0]=0$, proving Part~(1).
+
+\paragraph{Step 3.2 (Upper bound).}
+For any $\vg\in\R^3\setminus\{\mathbf{0}\}$, the zero-mean test function $c_{\vg}(\vx):=\vg\cdot(\vx-\bar{\vx})\in H^1(\Omega)$ satisfies $\nabla c_{\vg}=\vg$, $\int_\Omega c_{\vg}^2\dd V = |\Omega|\,\vg^T\vM_\Omega\vg$, and $\Efree[c_{\vg}]=0$ by Step~3.1. Evaluating the Rayleigh quotient in~\eqref{eq:spinodal-def} gives
+\begin{equation}\label{eq:rayleigh-aff}
+\Lfree(\Omega;\vK,\Ctensor,\veps_0) \;\le\; \frac{\int_\Omega \vg^T\vK\vg\dd V + 0}{|\Omega|\,\vg^T\vM_\Omega\vg} = \frac{\vg^T\vK\vg}{\vg^T\vM_\Omega\vg}.
+\end{equation}
+Substituting $\vw = \vK^{1/2}\vg$ and minimizing over $\vw\neq\mathbf{0}$ yields~\eqref{eq:inertia-ceiling}. On $B_R$, symmetry gives $\vM_{B_R} = \frac{R^2}{5}\vI$, so $\Lfree(B_R)\le \frac{5\kappa}{R^2}$. By comparison, the first nonzero Neumann eigenvalue of $-\Delta$ on $B_R$ is $\mu_1^N(B_R) = z_{1,1}^2/R^2$, where $z_{1,1}\approx 2.081575978$ is the first positive root of $j_1'(z)=0$ ($z_{1,1}^2\approx 4.33295855$), giving $5/z_{1,1}^2 - 1 \approx 0.15394596 \le 15.3946\%$. This proves Part~(2).
+
+\paragraph{Step 3.3 (Isotropic ball).}
+Set $R=1$ and $\kappa=1$ by scaling. Both $\int_{B_1}|\nabla c|^2\dd V$ and $\Efree[c;B_1]$ are $SO(3)$-invariant, so the coupled quadratic form block-diagonalizes into spherical-harmonic sectors $\ell=0,1,2,\dots$ (each channel $m\in\{-\ell,\dots,\ell\}$ decoupled). In the $\ell=0$ zero-mean radial sector, the first Neumann Laplacian eigenvalue is $z_{0,1}^2 \approx 20.1907 > 5$; in every sector $\ell\ge 2$, the first Neumann eigenvalue satisfies $z_{\ell,1}^2 \ge z_{2,1}^2 \approx 11.1696 > 5$, and $2\Efree \ge 0$. Because Step~3.2 establishes $\Lfree(B_1)\le 5$, the three-dimensional ground-state eigenspace must lie inside the infinite-dimensional $\ell=1$ dipole sector $V_1 = \bigoplus_{m=-1}^1 V_{1,m}$ for every $\beta\ge 0$.
+
+Within each $\ell=1$ angular channel (taking $c(\vx)=f(r)\cos\theta$ without loss of generality), the harmonic subspace $\Hcal(B_1)\cap V_{\ell=1,m=0} = \operatorname{span}\{r\cos\theta\}$ is one-dimensional and coincides with the dipole affine mode. Consequently, for every $c=f(r)\cos\theta$, its harmonic projection is purely $P_{\mathrm{aff}}c = \alpha_1 r\cos\theta$ (with $\alpha_1 = 5\int_0^1 r^3 f(r)\dd r$), and $c-P_{\mathrm{aff}}c \in \Hcal(B_1)^\perp$. By Theorem~\ref{thm:splitting}(2), $2\Efree[c;B_1] = \beta\|c-P_{\mathrm{aff}}c\|_{L^2(B_1)}^2$ identically, so the radial operator on $L^2((0,1),r^2\dd r)$ is the rank-1 perturbation $H_\beta := A + \beta(I - e\otimes e)$, where $A = -\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\big(r^2\frac{\mathrm{d}}{\mathrm{d}r}\big)+\frac{2}{r^2}$ with Neumann boundary condition $f'(1)=0$ has simple eigenvalues $0<z_{1,1}^2<z_{1,2}^2<\dots$ and $e(r):=\sqrt{5}\,r$ is the normalized affine dipole ($\|e\|=1$). Because the ground eigenfunction $\phi_1(r)\propto j_1(z_{1,1}r)$ of $A$ satisfies $\int_0^1 r^3 j_1(z_{1,1}r)\dd r = j_2(z_{1,1})/z_{1,1} > 0$, we have $\langle e,\phi_1\rangle\neq 0$. Setting the shifted spectral parameter $\zeta := \hat{\Lambda}-\beta$, the eigenvalue equation $(A-\zeta)f = \beta\langle e,f\rangle e$ for $\zeta < z_{1,1}^2$ is equivalent to the Weinstein--Aronszajn scalar resolvent equation
+\begin{equation}\label{eq:rank1-ode}
+g(\zeta) := \big\langle e,(A-\zeta)^{-1}e\big\rangle = \frac{1}{\beta}, \qquad \zeta \in (-\infty, z_{1,1}^2).
+\end{equation}
+On $(-\infty,z_{1,1}^2)$, $g$ is strictly increasing ($g'(\zeta)=\|(A-\zeta)^{-1}e\|^2 > 0$) with $\lim_{\zeta\to-\infty}g(\zeta)=0$ and $\lim_{\zeta\to z_{1,1}^2-}g(\zeta)=+\infty$, while every other eigenvalue $\beta+\zeta$ of $H_\beta$ has $\zeta>z_{1,1}^2$ by interlacing of rank-1 perturbations, and therefore exceeds $\beta+\zeta_*(\beta)$, where $\zeta_*(\beta)\in(-\infty,z_{1,1}^2)$ is the unique root of~\eqref{eq:rank1-ode}. This simultaneously proves that the ground eigenvalue $\hat{\Lambda}(\beta)=\beta+\zeta_*(\beta)$ is unique and simple within each $m$-channel, that the regime split occurs precisely at $\zeta=0$ where $g(0)=1/\beta$, and that Hellmann--Feynman applies: $\frac{\mathrm{d}\hat{\Lambda}}{\mathrm{d}\beta} = \frac{\|f-\langle e,f\rangle e\|^2}{\|f\|^2} > 0$ strictly (since $e'(1)=\sqrt{5}\neq 0$ violates the Neumann boundary condition). Evaluating $g(\zeta)$ in closed form gives the three regimes:
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Exact polynomial point ($\zeta=0$, $\hat{\Lambda}=\beta$):} Solving $A f = \beta\alpha_1 r$ with $f'(1)=0$ yields $f(r)=\frac{\beta\alpha_1}{10}r(3-r^2)$ and $g(0) = \frac{5}{10}\int_0^1 r^4(3-r^2)\dd r = \frac{1}{2}(\frac{3}{5}-\frac{1}{7}) = \frac{8}{35}$, hence $\beta = \hat{\Lambda} = \frac{35}{8} = 4.375$.
+\item \emph{Strong-misfit regime ($\beta > \frac{35}{8}$, $\zeta = -s^2 < 0$):} The unique regular solution of $(A+s^2)f = \beta\alpha_1 r$ with $f'(1)=0$ is $f(r)=\frac{\beta\alpha_1}{s^2}\big(r - \frac{i_1(sr)}{s\,i_1'(s)}\big)$. Using the spherical Bessel identity $\frac{\mathrm{d}}{\mathrm{d}r}(r^3 i_2(sr)) = s r^3 i_1(sr)$~\cite{Olver2010}, $\int_0^1 r^3 i_1(sr)\dd r = i_2(s)/s$, so $g(-s^2)=1/\beta$ becomes
+\begin{equation}\label{eq:bessel-i}
+\frac{\beta}{s^2}\left(1 - \frac{5\,i_2(s)}{s^2\,i_1'(s)}\right) = 1.
+\end{equation}
+Since $i_1(s)=\frac{\cosh s}{s}-\frac{\sinh s}{s^2}$ and $i_2(s)=\big(\frac{3}{s^3}+\frac{1}{s}\big)\sinh s - \frac{3}{s^2}\cosh s$, as $s\to\infty$ we have $i_2(s)/i_1'(s) = 1 - s^{-1} - s^{-2} + O(s^{-3})$. Inverting~\eqref{eq:bessel-i} yields $\beta = s^2\big[1 - 5s^{-2}(1 - s^{-1} - s^{-2} + O(s^{-3}))\big]^{-1} = s^2 + 5 - 5s^{-1} + 20 s^{-2} + O(s^{-3})$, and hence $\hat{\Lambda}(\beta) = \beta - s^2 = 5 - 5\beta^{-1/2} + 20\beta^{-1} + O(\beta^{-3/2})$.
+\item \emph{Weak-misfit regime ($0 < \beta < \frac{35}{8}$, $\zeta = q^2 \in (0,z_{1,1}^2)$):} Analytic continuation $s = i q$ replaces $i_1,i_2$ by $j_1,j_2$ and gives $\frac{\beta}{q^2}\!\left(\frac{5 j_2(q)}{q^2 j_1'(q)} - 1\right) = 1$, with a unique root $q\in(0,z_{1,1})$ by strict monotonicity of $g$.
+\end{itemize}
+This proves Part~(3).
+
+\paragraph{Step 3.4 (Proof of Corollary~\ref{cor:critical-size}).}
+Substituting $\varphi(\vx)=\chi(\vx/L)$, and $\vv(\vx)=L\,\vw(\vx/L)$ for the displacements in~\eqref{eq:efree-def}, multiplies the elastic energy and $\int\varphi^2\dd V$ by $L^3$ and the gradient energy by $L$. Hence
+\begin{equation}\label{eq:scaled-threshold}
+\Lfree(L\Omega)=\inf_{\chi}\frac{L^{-2}\int_\Omega\nabla\chi\cdot\vK\nabla\chi\dd V+2\Efree[\chi;\Omega]}{\int_\Omega\chi^2\dd V},
+\end{equation}
+where $\chi$ runs through the nonzero functions in $H^1(\Omega)$ with mean zero. The infimum is attained, because $H^1(\Omega)$ embeds compactly in $L^2(\Omega)$ and $\Efree$ is continuous on $L^2(\Omega)$. A minimizer is not constant, so its gradient energy is positive, and $\Lfree(L\Omega)$ decreases strictly in $L$. As an infimum of affine functions of $L^{-2}$ it is concave in $L^{-2}$ and therefore continuous. Since $\Efree\ge 0$, and by Part~(2) applied to $L\Omega$ with $\vM_{L\Omega}=L^2\vM_\Omega$,
+\begin{equation}\label{eq:threshold-bracket}
+\frac{\mu_{\vK}(\Omega)}{L^2}\;\le\;\Lfree(L\Omega)\;\le\;\frac{1}{L^2\,\lambda_{\max}\!\big(\vK^{-1/2}\vM_\Omega\vK^{-1/2}\big)}.
+\end{equation}
+So $\Lfree(L\Omega)$ falls from $\infty$ to $0$, and there is exactly one $L_c$ with $\Lfree(L_c\Omega)=-f''_{\mathrm{ch}}(\bar{c})$. By~\eqref{eq:spinodal-def}, the second variation~\eqref{eq:second-variation} is positive for all admissible $\varphi$ if $-f''_{\mathrm{ch}}(\bar{c})<\Lfree(L\Omega)$, that is, if $L<L_c$, and it is negative for some $\varphi$ if $L>L_c$. For $\veps_0=\mathbf{0}$ the elastic energy vanishes, and $L_0^2=\mu_{\vK}(\Omega)/(-f''_{\mathrm{ch}}(\bar{c}))$. Inserting $L=L_c$ in~\eqref{eq:threshold-bracket} gives~\eqref{eq:critical-size}. For $\vK=\kappa\vI$ and a ball, $\mu_{\vK}(B_R)=\kappa z_{1,1}^2/R^2$ and $\vM_{B_R}=\frac{R^2}{5}\vI$. For a box with longest edge $a$, $\mu_{\vK}=\kappa\pi^2/a^2$ and $\lambda_{\max}(\vM_\Omega)=a^2/12$. \hfill$\square$
+
+\section{Proof of Theorem~\ref{thm:bathtub}}\label{sec:proof4}
+
+\paragraph{Step 4.1 (Planar cuts are optimal).}
+Because $P_{\mathrm{aff}}\mathbf{1}_E$ is the unique $L^2(\Omega)$-best affine approximation to $\mathbf{1}_E$, we rewrite~\eqref{eq:bathtub-inf} as a joint minimization over measurable sets and affine functions:
+\begin{equation}\label{eq:bathtub-exchange}
+\inf_{|E|=\bar{c}|\Omega|}\|\mathbf{1}_E - P_{\mathrm{aff}}\mathbf{1}_E\|_{L^2(\Omega)}^2
+= \inf_{a\in\Aff(\Omega)} M(a), \qquad M(a) := \inf_{|E|=\bar{c}|\Omega|} \|\mathbf{1}_E - a\|_{L^2(\Omega)}^2.
+\end{equation}
+Expanding $M(a) = \bar{c}|\Omega| + \|a\|_{L^2(\Omega)}^2 - 2\sup_{|E|=\bar{c}|\Omega|}\int_E a\dd V$ shows that $M$ is continuous on the four-dimensional space $\Aff(\Omega)$ (by Cauchy--Schwarz, $\big|\sup_E\int_E a_1 - \sup_E\int_E a_2\big|\le \sqrt{\bar{c}|\Omega|}\,\|a_1-a_2\|_{L^2(\Omega)}$) and coercive ($M(a)\ge (\|a\|_{L^2(\Omega)} - \sqrt{\bar{c}|\Omega|})^2 \to \infty$ as $\|a\|_{L^2(\Omega)}\to\infty$). Therefore $M$ attains its global minimum at some $a_*(\vx)=a_0+\vg_*\cdot\vx\in\Aff(\Omega)$. Any constant function $a\equiv a_0$ gives $M(a_0) \ge \bar{c}(1-\bar{c})|\Omega|$, whereas any planar slice $E_0=\{\hat{\vg}_0\cdot\vx>t_0\}$ of measure $\bar{c}|\Omega|$ has $\int_{E_0}\hat{\vg}_0\cdot(\vx-\bar{\vx})\dd V > 0$ and therefore achieves $\|\mathbf{1}_{E_0}-P_{\mathrm{aff}}\mathbf{1}_{E_0}\|_{L^2}^2 < \bar{c}(1-\bar{c})|\Omega|$. Hence $\vg_*\neq\mathbf{0}$, so every level set $\{\vx\in\Omega : a_*(\vx)=t\}$ has three-dimensional Lebesgue measure zero. By the Bathtub principle~\cite{LiebLoss2001}, the unique (up to null sets) measurable subset $E_*\subset\Omega$ of measure $\bar{c}|\Omega|$ maximizing $\int_E a_*\dd V$ is the planar superlevel set $E_* = \{\vx\in\Omega : \hat{\vg}_*\cdot\vx > t_*\}$ ($\hat{\vg}_* := \vg_*/|\vg_*|\in S^2$, $|E_*|=\bar{c}|\Omega|$). Finally,
+\[
+\inf_{|E|=\bar{c}|\Omega|}\|\mathbf{1}_E - P_{\mathrm{aff}}\mathbf{1}_E\|_{L^2}^2 \le \|\mathbf{1}_{E_*} - P_{\mathrm{aff}}\mathbf{1}_{E_*}\|_{L^2}^2 \le \|\mathbf{1}_{E_*} - a_*\|_{L^2}^2 = M(a_*) = \inf_{|E|=\bar{c}|\Omega|}\|\mathbf{1}_E - P_{\mathrm{aff}}\mathbf{1}_E\|_{L^2}^2,
+\]
+so the planar cut $E_*$ attains the global infimum (and automatically satisfies $P_{\mathrm{aff}}\mathbf{1}_{E_*}=a_*$). This proves Part~(1).
+
+\paragraph{Step 4.2 (Spherical caps and monotonicity of $\Phi(s)$).}
+On $B_1$ (taking $\hat{\vg}=\hat{\mathbf{e}}_3$ by $SO(3)$ invariance), the spherical cap $E_* = \{z>s\}\cap B_1$ ($s\in(-1,1)$) has volume fraction and first moment
+\begin{equation}\label{eq:cap-moments}
+\begin{aligned}
+\bar{c}(s) &= \frac{3}{4}\int_s^1 (1-z^2)\dd z = \frac{(1-s)^2(2+s)}{4}, \\
+M_1(s) &:= \frac{1}{|B_1|}\int_{E_*} z\dd V = \frac{3}{4}\int_s^1 z(1-z^2)\dd z = \frac{3}{16}(1-s^2)^2.
+\end{aligned}
+\end{equation}
+Since $\{1,\sqrt{5}\,z\}$ are orthonormal in $L^2(B_1,\dd V/|B_1|)$ and the $x,y$ moments vanish by axisymmetry, $\|P_{\mathrm{aff}}\mathbf{1}_{E_*} - \bar{c}\|_{L^2(B_1)}^2/|B_1| = 5 M_1(s)^2 = \frac{45}{256}(1-s^2)^4$. Subtracting from $\bar{c}(1-\bar{c}) = \frac{1}{16}(1-s^2)^2(4-s^2)$ yields
+\begin{equation}\label{eq:phi-derivation}
+\frac{\|\mathbf{1}_{E_*} - P_{\mathrm{aff}}\mathbf{1}_{E_*}\|_{L^2(B_1)}^2}{\bar{c}(1-\bar{c})|B_1|} = 1 - \frac{45(1-s^2)^2}{16(4-s^2)} = \frac{19 + 74 s^2 - 45 s^4}{16(4-s^2)} = \Phi(s).
+\end{equation}
+Setting $u := s^2\in[0,1)$ and differentiating gives
+\begin{equation}\label{eq:phi-deriv}
+\frac{\mathrm{d}\Phi}{\mathrm{d}u} = \frac{(74-90u)(4-u) + (19+74u-45u^2)}{16(4-u)^2} = \frac{45(1-u)(7-u)}{16(4-u)^2} > 0 \qquad \forall u\in[0,1).
+\end{equation}
+Hence $\Phi(s)$ is strictly increasing in $|s|$ from its global minimum $\Phi(0)=\frac{19}{64}$ to $\Phi(1^-)=1$. Combining~\eqref{eq:phi-s} with Theorem~\ref{thm:curvature}'s sharp coercivity floor~\eqref{eq:sphere-coercivity} establishes~\eqref{eq:binary-elastic-floor} and Part~(2).
+
+\begin{remark}[Failure of a universal binary elastic floor across arbitrary constant eigenstrains]\label{rem:aniso-counterexample}
+While small non-dilatational perturbations of $\eta\vI$ retain a positive binary floor on $B_R$ (by the reverse triangle inequality in strain space applied to~\eqref{eq:binary-elastic-floor}), no uniform positive binary elastic lower bound holds across arbitrary constant symmetric eigenstrains $\veps_0$. Indeed, for the rank-1 uniaxial eigenstrain $\veps_0 = \mathbf{e}_3\otimes\mathbf{e}_3$, the binary Janus profile $c(\vx) = \mathbf{1}_{\{x_3>0\}}$ on any domain $\Omega$ admits the continuous piecewise-linear displacement $\vu(\vx) := (x_3)_+\,\mathbf{e}_3 \in H^1(\Omega;\R^3)$, which satisfies $\veps(\vu) = c\,\veps_0$ a.e.\ and therefore achieves $\Efree[c;\Omega,\Ctensor,\veps_0] = 0$ identically for every positive-definite stiffness tensor $\Ctensor$.
+\end{remark}
+
+\paragraph{Step 4.3 (The ball cut into two halves).}
+On $B_1$, $c_J = \mathbf{1}_{\{z>0\}}-\frac{1}{2} = \frac{1}{2}\operatorname{sgn}(z)$ has $\|c_J\|_{L^2(B_1)}^2 = \frac{\pi}{3}$ and is axisymmetric and odd in $z$. Its projection onto $\Hcal(B_1)$ therefore involves only odd zonal solid harmonics $h_\ell(r,\theta) = r^\ell P_\ell(\cos\theta)$ ($\ell = 2m+1$, $m\ge 0$), with $\|h_\ell\|_{L^2(B_1)}^2 = 2\pi\int_0^1 r^{2\ell+2}\dd r\int_{-1}^1 P_\ell(t)^2\dd t = \frac{4\pi}{(2\ell+1)(2\ell+3)}$ and
+\begin{equation}\label{eq:janus-ip}
+\langle c_J, h_{2m+1}\rangle_{L^2(B_1)} = \frac{2\pi}{2m+4}\,I_{2m+1}, \qquad I_{2m+1} := \int_0^1 P_{2m+1}(t)\dd t.
+\end{equation}
+Using $(2\ell+1)P_\ell = P_{\ell+1}' - P_{\ell-1}'$ and $P_{2k}(0) = (-1)^k\frac{(2k)!}{2^{2k}(k!)^2}$~\cite{Olver2010} gives $I_{2m+1} = \frac{P_{2m}(0)-P_{2m+2}(0)}{4m+3} = (-1)^m\frac{(2m)!}{2^{2m+1}m!(m+1)!}$. Thus the exact fractional $L^2$-weight in harmonic degree $\ell=2m+1$ is
+\begin{equation}\label{eq:w-derivation}
+w_{2m+1} = \frac{\langle c_J, h_{2m+1}\rangle_{L^2}^2}{\|h_{2m+1}\|_{L^2}^2\|c_J\|_{L^2}^2} = \frac{3(4m+3)(4m+5)}{(2m+4)^2}\,I_{2m+1}^2.
+\end{equation}
+At $m=0$ ($\ell=1$), $I_1=\frac{1}{2}$ gives $w_1=\frac{45}{64}$, matching $1-\Phi(0)$. By Stirling's formula, $w_{2m+1}\sim \frac{3}{\pi m^3}$, so the series converges rapidly: $\sum_{m=1}^\infty w_{2m+1} \approx 0.139833$ and $\|c_{J,\mathrm{bulk}}\|_{L^2}^2/\|c_J\|_{L^2}^2 = 1-\sum_{m=0}^\infty w_{2m+1} \approx 0.157042$. Applying Theorems~\ref{thm:splitting} and~\ref{thm:curvature} yields~\eqref{eq:janus-ratio}. At $\nu=0.27$, $\alpha_J(0.27)\approx 0.183626$: the free surface relaxes $81.64\%$ of the Bitter--Crum energy, and $85.5\%$ of the surviving elastic energy ($0.157042/0.183626$) resides in the unrelaxable $H_0^2(B_R)$ bulk Beltrami mode; direct 3D finite-element verification at $\nu=0.27$ yields $\alpha_J^{\mathrm{FEM}}(0.27)=0.184537$, within $0.50\%$ of this exact series value (Section~\ref{subsec:fem-verif}). Figure~\ref{fig:fem-janus} shows the decomposition of the energy.
+
+\begin{remark}[An earlier computation]\label{rem:earlier-computation}
+In the normalization $U := \frac{4\pi}{3}\mu\frac{1+\nu}{1-\nu}\eta^2 R^3$ used by Kolesnikova et al.~\cite[Fig.~8, p.~255]{Kolesnikova2018}, where $\EBC[\mathbf{1}_{E_{\mathrm{cap}}}]/U = 2\bar{c}(1-\bar{c})$, our universal variational upper bound~\eqref{eq:universal-bracket}--\eqref{eq:phi-s} guarantees $\Efree[\mathbf{1}_{E_{\mathrm{cap}}}]/U \le 2\bar{c}(1-\bar{c})\Phi(s) \le 0.164771$ for every planar spherical cap, and our exact series~\eqref{eq:janus-ratio} gives $\alpha_J(0.30)=0.182277$, i.e.\ $\Efree[c_J]/U = 0.091138$ at $\nu=0.30$. Kolesnikova et al.\ report a maximum strain energy near $0.42\,U$ at $\nu=0.30$ and note difficulties with the convergence of their series. We have not reconstructed their computation, and the source of the difference is open.
+\end{remark}
+
+\paragraph{Step 4.4 (Critical radius for sharp interfaces).}
+For any finite-perimeter set $E\subset B_R$ of volume fraction $\bar{c}$, $\Fcal_{\mathrm{sharp}}[E]-\Fcal_{\mathrm{sharp}}[\bar{c}] = \gamma_{\mathrm{int}}\Per_{B_R}(E) + \Efree[\mathbf{1}_E;B_R] - \Delta f_{\mathrm{ch}}(\bar{c})|B_R|$. Applying the sharp relative isoperimetric inequality in a ball (Bokowski and Sperner~\cite{BokowskiSperner1979}, extended to finite-perimeter sets $\Per_{B_R}(E)$ in Ros~\cite[Theorem~1.5]{Ros2005} with smooth-boundary approximation in $B_R$ via Maggi~\cite[Ch.~12 and \S 13.2]{Maggi2012}, giving $\Per_{B_R}(E)\ge\pi R^2\psi_{\mathrm{iso}}(\bar{c})$ with $\psi_{\mathrm{iso}}(1/2)=1$ attained by the equatorial disk) together with~\eqref{eq:binary-elastic-floor} yields~\eqref{eq:sharp-fe-lb}. When $\Delta f_{\mathrm{ch}}(\bar{c}) \le \frac{\eta^2 Y}{7+5\nu}\Phi(s(\bar{c}))\bar{c}(1-\bar{c})$, the right-hand side is strictly positive for all $R>0$ ($R_c(\bar{c})=+\infty$); otherwise it stays strictly positive for $R < R_c^{\mathrm{LB}}(\bar{c})$. Evaluating $\Fcal_{\mathrm{sharp}}$ on the Janus hemisphere at $\bar{c}=1/2$ yields the upper bound $R_c(1/2)\le R_c^{\mathrm{Janus}}(1/2)$, completing Part~(4). \hfill$\square$
+
+
+
+\section{Proof of Theorem~\ref{thm:anisotropic}}\label{sec:proof5}
+
+\paragraph{Step 5.1 (Monotonicity).}
+If $\Ctensor_1(\vx)\le\Ctensor_2(\vx)$ in the Loewner order for a.e.\ $\vx\in\Omega$, then for every $\vv\in H^1(\Omega;\R^3)$, $\frac{1}{2}\int_\Omega (\veps(\vv)-c\veps_0):\Ctensor_1:(\veps(\vv)-c\veps_0)\dd V \le \frac{1}{2}\int_\Omega (\veps(\vv)-c\veps_0):\Ctensor_2:(\veps(\vv)-c\veps_0)\dd V$. Taking the infimum over $\vv\in H^1(\Omega;\R^3)$ gives~\eqref{eq:loewner-mono}. Applying~\eqref{eq:loewner-mono} to $\Ctensor_{\min}\le\Ctensor(c(\vx))\le\Ctensor_{\max}$ and invoking Theorem~\ref{thm:spinodal}(1) for $c_{\mathrm{aff}}$ proves Part~(1).
+
+\paragraph{Step 5.2 (Cubic crystals).}
+In the orthonormal six-dimensional Kelvin basis of $\R^{3\times 3}_{\mathrm{sym}}$---consisting of the 1D hydrostatic subspace $\operatorname{span}\{\frac{1}{\sqrt{3}}\vI\}$, the 2D tetragonal deviatoric subspace $E_g$, and the 3D shear subspace $T_{2g}$---any cubic elasticity tensor $\Ctensor_{\mathrm{cubic}}$ is diagonal with eigenvalues $3K = C_{11}+2C_{12}$ (multiplicity 1), $2\mu_1 = C_{11}-C_{12}$ (multiplicity 2), and $2\mu_2 = 2C_{44}$ (multiplicity 3). An isotropic tensor $\Ctensor_{\mathrm{iso}}(K,\mu)$ is diagonal in the exact same basis with eigenvalues $3K$ (multiplicity 1) and $2\mu$ (multiplicity 5). Consequently, $\Ctensor_-=\Ctensor_{\mathrm{iso}}(K,\mu_-)\le\Ctensor_{\mathrm{cubic}}\le\Ctensor_{\mathrm{iso}}(K,\mu_+)=\Ctensor_+$ holds sharply in the Loewner order.
+
+For any isotropic $(K,\mu)$, $\frac{Y}{1-\nu}=\frac{18K\mu}{3K+4\mu}$. Direct substitution yields:
+\begin{align}
+\frac{18 K\mu_1}{3K+4\mu_1} &= \frac{3(C_{11}+2C_{12})(C_{11}-C_{12})}{(C_{11}+2C_{12})+2(C_{11}-C_{12})} = \frac{(C_{11}+2C_{12})(C_{11}-C_{12})}{C_{11}} = Y_{\langle 100\rangle}, \label{eq:cahn-100} \\
+\frac{18 K\mu_2}{3K+4\mu_2} &= \frac{6(C_{11}+2C_{12})C_{44}}{C_{11}+2C_{12}+4C_{44}} = Y_{\langle 111\rangle}, \label{eq:cahn-111}
+\end{align}
+establishing~\eqref{eq:cubic-cahn}. Combining Step~5.1 with Theorem~\ref{thm:splitting}(2)--(3) applied to $\Ctensor_-$ and $\Ctensor_+$ yields~\eqref{eq:cubic-bracket}. To prove exact finite-domain attainment of both bulk prefactors on any bounded Lipschitz domain $\Omega$, take a compactly supported wavepacket $c_k(\vx)=\chi(\vx)\cos(\vk\cdot\vx)$ ($\chi\in C_c^\infty(\Omega)\setminus\{0\}$, $|\vk|\to\infty$) along $\hat{\vk}=\langle 100\rangle$ or $\langle 111\rangle$. Setting $\psi_k(\vx) := -\chi(\vx)\cos(\vk\cdot\vx)/|\vk|^2 \in H_0^2(\Omega)$ gives $\Delta\psi_k - c_k = [2(\nabla\chi\cdot\vk)\sin(\vk\cdot\vx) - (\Delta\chi)\cos(\vk\cdot\vx)]/|\vk|^2 = O(|\vk|^{-1})$ in $L^2(\Omega)$, so $\operatorname{dist}_{L^2(\Omega)}(c_k,\Hcal(\Omega)^\perp) = O(|\vk|^{-1})$ (since $\Hcal(\Omega)^\perp=\Delta(H_0^2(\Omega))$), confirming that $c_k$ is asymptotically pure bulk. On one hand, restricting the full-space solution gives $\limsup_{|\vk|\to\infty}\Efree[c_k;\Omega]/\|c_k\|_{L^2}^2 \le B(\hat{\vk}) = \eta^2 Y_{\hat{\vk}}$ by Plancherel. On the other hand, let $\boldsymbol{\Sigma}(\hat{\vk}) := \Ctensor_{\mathrm{cubic}}:(\hat{\vk}\otimes_s\mathbf{a}(\hat{\vk}) - \eta\vI)$ be the constant plane-wave stress tensor minimizing $\frac{1}{2}\vE:\Ctensor_{\mathrm{cubic}}:\vE$, so $\boldsymbol{\Sigma}(\hat{\vk})\hat{\vk}=\mathbf{0}$ and $-\boldsymbol{\Sigma}(\hat{\vk}):(\eta\vI) - \frac{1}{2}\boldsymbol{\Sigma}(\hat{\vk}):\Ctensor_{\mathrm{cubic}}^{-1}:\boldsymbol{\Sigma}(\hat{\vk}) = B(\hat{\vk})$. Testing Castigliano's square-completion identity against the compactly supported stress $\vtau_k(\vx) := \chi(\vx)\cos(\vk\cdot\vx)\,\boldsymbol{\Sigma}(\hat{\vk})\in C_c^\infty(\Omega;\R^{3\times 3}_{\mathrm{sym}})$ and the traction-free minimizer $\vu_k\in H^1(\Omega;\R^3)/\Rcal$ (which satisfies $\|\vu_k\|_{H^1/\Rcal}\le C\|c_k\|_{L^2}=O(1)$ by Korn's inequality) gives
+\[
+\Efree[c_k;\Omega] \;\ge\; \int_\Omega \vtau_k:\veps(\vu_k)\dd V + B(\hat{\vk})\|c_k\|_{L^2(\Omega)}^2.
+\]
+Because $\boldsymbol{\Sigma}(\hat{\vk})\hat{\vk}=\mathbf{0}$, we have $\nabla\cdot\vtau_k = (\boldsymbol{\Sigma}(\hat{\vk})\nabla\chi)\cos(\vk\cdot\vx) = \frac{1}{|\vk|}\hat{\vk}\cdot\nabla\big(\sin(\vk\cdot\vx)\,\boldsymbol{\Sigma}(\hat{\vk})\nabla\chi\big) - \frac{1}{|\vk|}\sin(\vk\cdot\vx)\,\hat{\vk}\cdot\nabla(\boldsymbol{\Sigma}(\hat{\vk})\nabla\chi)$, so integrating by parts yields $\big|\int_\Omega \vtau_k:\veps(\vu_k)\dd V\big| = \big|\int_\Omega (\nabla\cdot\vtau_k)\cdot\vu_k\dd V\big| = O(|\vk|^{-1})$. Hence $\lim_{|\vk|\to\infty}\Efree[c_k;\Omega]/\|c_k\|_{L^2(\Omega)}^2 = \eta^2 Y_{\hat{\vk}}$ exactly on every bounded Lipschitz domain $\Omega$. This proves Part~(2).
+
+\paragraph{Step 5.3 (General crystals and misfits).}
+For the upper bound, set $f:=c-P_{\mathrm{aff}}c$ and extend by zero to $\tilde{f}=f\mathbf{1}_\Omega\in L^2(\R^3)$. Solving the full-space equilibrium equation $\nabla\cdot(\Ctensor:(\veps(\vv_0)-\tilde{f}\veps_0))=\mathbf{0}$ via Fourier transform gives $\hat{\vv}_0(\vk) = -i(\hat{\vk}\cdot\Ctensor\cdot\hat{\vk})^{-1}(\Ctensor:\veps_0)\hat{\vk}\,\frac{\widehat{\tilde{f}}(\vk)}{|\vk|}$, so $\vv_0\in\dot{H}^1(\R^3;\R^3)$ and $\vv_0|_\Omega\in H^1(\Omega;\R^3)$. By Plancherel and Khachaturyan's identity~\cite{Khachaturyan1983},
+\begin{equation}\label{eq:khach-ub}
+\Efree[c;\Omega,\Ctensor,\veps_0] = \Efree[f;\Omega,\Ctensor,\veps_0] \;\le\; \frac{1}{(2\pi)^3}\int_{\R^3} B(\hat{\vk})|\widehat{\tilde{f}}(\vk)|^2\dd\vk \;\le\; B_{\max}\|f\|_{L^2(\Omega)}^2.
+\end{equation}
+For the lower bound, apply Step~5.1 with $\Ctensor\ge\Ctensor_- := \Ctensor_{\mathrm{iso}}(K_-,\mu_-)$. For any weakly traction-free stress field $\vtau\in L^2(\Omega;\R^{3\times 3}_{\mathrm{sym}})$ satisfying $\int_\Omega \vtau:\veps(\vv)\dd V = 0$ for all $\vv\in H^1(\Omega;\R^3)$, Castigliano's complementary-energy inequality~\cite{Ciarlet2021} follows by completing the square in $\vE = \veps(\vv)-c\veps_0$:
+\begin{equation}\label{eq:castigliano}
+\begin{aligned}
+\frac{1}{2}\int_\Omega \vE:\Ctensor_-:\vE\dd V
+&= \frac{1}{2}\int_\Omega (\vE-\Ctensor_-^{-1}:\vtau):\Ctensor_-:(\vE-\Ctensor_-^{-1}:\vtau)\dd V \\
+&\quad - \int_\Omega \vtau:(c\veps_0)\dd V - \frac{1}{2}\int_\Omega \vtau:\Ctensor_-^{-1}:\vtau\dd V.
+\end{aligned}
+\end{equation}
+Choosing the weakly traction-free $H_0^2(\Omega)$ Beltrami test stress $\vtau = -t((\Delta\psi)\vI - \nabla^2\psi)$ ($t\in\R$, $\psi\in H_0^2(\Omega)$, $\Delta\psi=c_{\mathrm{bulk}}$) from Theorem~\ref{thm:splitting}(1) and decomposing $\veps_0 = \eta_{\mathrm{vol}}\vI + \veps_0^{\mathrm{dev}}$ ($\tr\veps_0^{\mathrm{dev}}=0$) gives:
+\begin{itemize}[leftmargin=1.4em]
+\item $-\int_\Omega \vtau:(c\veps_0)\dd V = 2t\eta_{\mathrm{vol}}\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2 - t\int_\Omega c\,(\veps_0^{\mathrm{dev}}:\nabla^2\psi)\dd V$ (since $\langle\Delta\psi,c_{\mathrm{harm}}\rangle_{L^2}=0$);
+\item using $\tr\vtau = -2t\Delta\psi$, $|\vtau|_F^2 = t^2((\Delta\psi)^2+|\nabla^2\psi|_F^2)$, and $\|\nabla^2\psi\|_{L^2(\Omega)}^2 = \|\Delta\psi\|_{L^2(\Omega)}^2 = \|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2$ from~\eqref{eq:hessian-isometry},
+\begin{equation}\label{eq:comp-energy}
+\frac{1}{2}\int_\Omega \vtau:\Ctensor_-^{-1}:\vtau\dd V = \frac{1}{2}\int_\Omega \left(\frac{1+\nu_-}{Y_-}|\vtau|_F^2 - \frac{\nu_-}{Y_-}(\tr\vtau)^2\right)\dd V = \frac{1-\nu_-}{Y_-}\,t^2\|c_{\mathrm{bulk}}\|_{L^2(\Omega)}^2.
+\end{equation}
+\end{itemize}
+Maximizing the resulting concave quadratic in $t\in\R$ establishes~\eqref{eq:castigliano-lb}. For a zero-mean radial $c=c(r)$ on $B_R$, the unique $\psi\in H_0^2(B_R)$ solving $\Delta\psi=c(r)$ is radial, so $\nabla^2\psi = \frac{\psi'(r)}{r}\vI + (\psi''(r)-\frac{\psi'(r)}{r})\hat{\vx}\otimes\hat{\vx}$; averaging over the unit sphere $S^2$ uses $\frac{1}{4\pi}\int_{S^2}\hat{\vx}\otimes\hat{\vx}\dd S = \frac{1}{3}\vI$ and $\tr\veps_0^{\mathrm{dev}}=0$ to annihilate $\int_{B_R}c(r)(\veps_0^{\mathrm{dev}}:\nabla^2\psi)\dd V$ identically. This proves Part~(3). \hfill$\square$
+
+\section{Proof of Theorem~\ref{thm:dynamics}}\label{sec:proof6}
+
+\paragraph{Step 6.1 (Strong convexity and uniqueness).}
+Set $\tilde{c}:=c-\bar{c}$ ($\int_\Omega\tilde{c}\dd V=0$). By Taylor's theorem with integral remainder and $f''_{\mathrm{ch}}(s)\ge -\alpha$ on $I$, $f_{\mathrm{ch}}(c) - f_{\mathrm{ch}}(\bar{c}) - f'_{\mathrm{ch}}(\bar{c})\tilde{c} \ge -\frac{\alpha}{2}\tilde{c}^2$. Integrating over $\Omega$ and invoking the variational definition~\eqref{eq:spinodal-def} of $\Lfree(\Omega)$ yields
+\begin{equation}\label{eq:sc-step}
+\Fcal[c] - \Fcal[\bar{c}] \;\ge\; \frac{1}{2}\left(\int_\Omega \nabla\tilde{c}\cdot\vK\nabla\tilde{c}\dd V + 2\Efree[\tilde{c}] - \alpha\|\tilde{c}\|_{L^2(\Omega)}^2\right),
+\end{equation}
+which immediately implies both inequalities in~\eqref{eq:strong-convexity} whenever $\gamma:=\Lfree(\Omega)-\alpha>0$. Moreover, on the convex set $\Acal_{\bar{c}}(I):=\{c\in\Acal_{\bar{c}} : c(\vx)\in I\text{ a.e.}\}$, rewrite $\Gcal[c] := \Fcal[c] - \frac{\gamma}{2}\|c-\bar{c}\|_{L^2(\Omega)}^2$ as
+\[
+\Gcal[c] = \int_\Omega \!\Big(f_{\mathrm{ch}}(c) + \frac{\alpha}{2}(c-\bar{c})^2\Big)\dd V + \frac{1}{2}\!\left(\int_\Omega \nabla\tilde{c}\cdot\vK\nabla\tilde{c}\dd V + 2\Efree[\tilde{c}] - \Lfree(\Omega)\|\tilde{c}\|_{L^2(\Omega)}^2\right).
+\]
+The scalar function $s\mapsto f_{\mathrm{ch}}(s)+\frac{\alpha}{2}(s-\bar{c})^2$ has second derivative $f''_{\mathrm{ch}}(s)+\alpha\ge 0$ everywhere on $I$ and is therefore convex on $I$, while the remaining quadratic functional is positive semidefinite on zero-mean $H^1(\Omega)$ by~\eqref{eq:spinodal-def}. Hence $\Gcal$ is convex on $\Acal_{\bar{c}}(I)$ without requiring interior perturbations of $I$, so $\Fcal$ is $\gamma$-strongly convex on $\Acal_{\bar{c}}(I)$ and $c\equiv\bar{c}$ is the unique global minimizer. Moreover, if $c\in\Acal_{\bar{c}}(I)$ satisfies the constrained variational inequality $\langle\Fcal'[c], v-c\rangle \ge 0$ for all $v\in\Acal_{\bar{c}}(I)$, testing with $v=\bar{c}\in\Acal_{\bar{c}}(I)$ and using $\gamma$-strong convexity gives $\Fcal[\bar{c}] - \Fcal[c] \ge \langle\Fcal'[c],\bar{c}-c\rangle + \frac{\gamma}{2}\|c-\bar{c}\|_{L^2(\Omega)}^2 \ge \frac{\gamma}{2}\|c-\bar{c}\|_{L^2(\Omega)}^2$; combined with $\Fcal[c]\ge\Fcal[\bar{c}]$, this forces $c=\bar{c}$ a.e. This proves Part~(1).
+
+\paragraph{Step 6.2 (Polyak--{\L}ojasiewicz inequality and exponential decay).}
+Assume the energy-dissipating weak solution $c(\cdot,t)\in\Acal_{\bar{c}}(I)$ satisfies the regularity that $\mu\in L^2_{\mathrm{loc}}(0,\infty;H^1(\Omega))$ represents the constrained first variation $\delta\Fcal[c]/\delta c$ in $L^2(\Omega)$ for a.e.\ $t>0$ and $t\mapsto\Fcal[c(t)]$ is absolutely continuous on $[0,\infty)$ with $\frac{\mathrm{d}}{\mathrm{d}t}\Fcal[c(t)]=-\int_\Omega M(c)|\nabla\mu|^2\dd V$ a.e. Because $\Gcal[c]$ is convex on $\Acal_{\bar{c}}(I)$ with $L^2$-gradient $\mu - \bar{\mu} - \gamma(c-\bar{c})$ (where $\bar{\mu}:=\frac{1}{|\Omega|}\int_\Omega\mu\dd V$), the first-order convexity inequality $\Gcal[\bar{c}] \ge \Gcal[c] + \langle \nabla\Gcal[c],\bar{c}-c\rangle_{L^2}$ yields
+\begin{equation}\label{eq:pl-ineq}
+\Fcal[c] - \Fcal[\bar{c}] \;\le\; \langle\mu-\bar{\mu}, c-\bar{c}\rangle_{L^2(\Omega)} - \frac{\gamma}{2}\|c-\bar{c}\|_{L^2(\Omega)}^2 \;\le\; \frac{1}{2\gamma}\|\mu-\bar{\mu}\|_{L^2(\Omega)}^2,
+\end{equation}
+where the second step completes the square: $\frac{1}{2\gamma}\|\mu-\bar{\mu}-\gamma\tilde{c}\|_{L^2}^2\ge 0$. Applying the Neumann Poincar\'e inequality $\|\nabla\mu\|_{L^2(\Omega)}^2 \ge \mu_1^N(\Omega)\|\mu-\bar{\mu}\|_{L^2(\Omega)}^2$~\cite{Evans2010} (with $\mu_1^N(\Omega)>0$ since $\Omega$ is connected) to the energy-dissipation identity with $M(c)\ge M_0>0$ gives
+\begin{equation}\label{eq:dissipation-gronwall}
+\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}t}\big(\Fcal[c(t)]-\Fcal[\bar{c}]\big)
+&= -\int_\Omega M(c)|\nabla\mu|^2\dd V \;\le\; -M_0\mu_1^N(\Omega)\|\mu-\bar{\mu}\|_{L^2(\Omega)}^2 \\
+&\le -2 M_0\mu_1^N(\Omega)\gamma\,\big(\Fcal[c(t)]-\Fcal[\bar{c}]\big).
+\end{aligned}
+\end{equation}
+Gr\"onwall's lemma~\cite{Evans2010} yields~\eqref{eq:exp-decay}, and combining with~\eqref{eq:strong-convexity} yields the $L^2$-decay bound, proving Part~(2).
+
+\paragraph{Step 6.3 (Cap against core-shell).}
+By Theorem~\ref{thm:splitting}(2), the radial core-shell $E_{\mathrm{CS}}=B_{\bar{c}^{1/3}R}$ satisfies $\mathbf{1}_{E_{\mathrm{CS}}}-\bar{c}\in\Hcal(B_R)^\perp$, so $\Efree[\mathbf{1}_{E_{\mathrm{CS}}};B_R] = \EBC[\mathbf{1}_{E_{\mathrm{CS}}};B_R] = \frac{\eta^2 Y}{1-\nu}\bar{c}(1-\bar{c})|B_R|$ identically. By contrast, any spherical cap $E_{\mathrm{cap}}(s)=\{x_3>s R\}\cap B_R$ has nonzero affine projection ($M_1(s)=\frac{3}{16}(1-s^2)^2>0$), so by Theorem~\ref{thm:splitting}(3) and Theorem~\ref{thm:bathtub}(2), $\Efree[\mathbf{1}_{E_{\mathrm{cap}}};B_R] \le \Phi(s)\EBC[\mathbf{1}_{E_{\mathrm{cap}}};B_R] < \EBC[\mathbf{1}_{E_{\mathrm{cap}}};B_R]$ strictly. Setting the internal cap-disk area $\Per_{B_R}(E_{\mathrm{cap}}(s)) = \pi(1-s^2)R^2$ equal to the concentric-sphere area $\Per_{B_R}(E_{\mathrm{CS}}) = 4\pi\bar{c}(s)^{2/3}R^2$ with $\bar{c}(s)=\frac{1}{4}(1-s)^2(2+s)$ gives $(1-s^2)^3 = 4(1-s)^4(2+s)^2 \iff (1+s)^3 = 4(1-s)(2+s)^2 \iff 5s^3 + 15s^2 + 3s - 15 = 0$, which has the unique root $s_*\approx 0.811917$ in $(-1,1)$, corresponding to $\bar{c}_* = \bar{c}(s_*)\approx 0.024868$. For all $\bar{c}\in[\bar{c}_*,1)$ (including $\bar{c}=1/2$, where $\pi R^2 < 2^{4/3}\pi R^2$ and $\alpha_J(\nu)<1$), the surface cap has both smaller or equal area and strictly lower elastic energy, beating $E_{\mathrm{CS}}$ for every $R>0$. For every dilute fraction $0 < \bar{c} < \bar{c}_*$, $\Delta A := \Per_{B_R}(E_{\mathrm{cap}})-\Per_{B_R}(E_{\mathrm{CS}}) > 0$ scales as $R^2$ whereas the elastic saving $\Delta E_{\mathrm{el}} := \Efree[E_{\mathrm{CS}}] - \Efree[E_{\mathrm{cap}}] > 0$ scales as $R^3$, yielding the unique crossover radius $R_{\mathrm{CS\to cap}}(\bar{c},\nu) := \frac{\gamma_{\mathrm{int}}\Delta A/R^2}{\Delta E_{\mathrm{el}}/R^3} > 0$ above which the surface-wetting cap has strictly lower free energy than the interior core-shell. \hfill$\square$
+
+\section{Numerical tests and material data}\label{sec:numerics}
+
+\subsection{Tests of the theorems}\label{subsec:tests}
+
+We have tested the theorems with three kinds of computation. The details are in Appendix~\ref{app:computations}.
+
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Bodies with a free surface (Theorems~\ref{thm:splitting}--\ref{thm:bathtub}).} We solved the traction-free elastic problem with finite elements on eleven bodies, $139$ solutions in all. Table~\ref{tab:fem-summary} compares them with the exact values. Figure~\ref{fig:fem-janus} shows the half-ball pattern and the energies of three patterns in five bodies. We compared patterns in six of the bodies, and in each of them a planar cut has the least energy among the patterns that we sampled.
+\item \emph{Anisotropic and two-phase crystals (Theorem~\ref{thm:anisotropic}).} We solved $60$ periodic elastic problems, with cubic crystals and with stiffness that depends on the composition, among them the pair $\mathrm{LiFePO}_4$ and $\mathrm{FePO}_4$. All energies lie within the corresponding bounds for periodic cells.
+\item \emph{Dynamics (Theorem~\ref{thm:dynamics}).} We integrated the Cahn--Hilliard--Larch\'e equations in a cube with a free surface and in seven periodic cells. The energy decreases at every time step in all eight runs. In the three runs below the threshold, the cube and two periodic cells, it stays below the exponential envelope at every step. For the periodic cells the threshold is that of the periodic problem. Figure~\ref{fig:chl-materials}(a) shows four periodic runs above the threshold.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact values and numerical solutions at $\nu=0.27$. The numerical values come from finite elements with quadratic ($Q_2$) or linear ($Q_1$) shape functions, and in the last but one row from an expansion in $24$ polynomials.}
+\label{tab:fem-summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Theorem & Quantity & Exact & Numerical & Remark \\
+\midrule
+\ref{thm:splitting}(2) & $\Efree/\EBC$, non-harmonic mode in a cube & $1.000000$ & $1.000014$ & \\
+\ref{thm:splitting}(2) & Interaction of the two parts, relative & $0$ & $3.1\times 10^{-7}$ & asymmetric test, cube \\
+\ref{thm:curvature}(2) & Ball, $\lambda_2^{\mathrm{int}}$ & $0.087425$ & $0.087428$ & sharp constant \\
+\ref{thm:curvature}(2) & Ball, $\lambda_3^{\mathrm{int}}$ & $0.147079$ & $0.147095$ & below $\frac{1-\nu}{2}=0.365$ \\
+\ref{thm:curvature}(3) & Cavity, $\lambda_1^{\mathrm{ext}}$ & $1.000000$ & $1.034944$ & outer radius $20R$, see~\ref{subsec:fem-verif} \\
+\ref{thm:curvature}(3) & Cavity, $\lambda_2^{\mathrm{ext}}$ & $0.775221$ & $0.775443$ & above $\frac{1-\nu}{2}=0.365$ \\
+\ref{thm:spinodal}(1) & Affine compositions, $18$ tests & $0$ & $\le 2.1\times 10^{-22}$ & six bodies, three materials \\
+\ref{thm:spinodal}(3) & $\hat{\Lambda}(\frac{35}{8})$ & $4.375000$ & $4.375000$ & error $<10^{-9}$ for eight $\beta$ \\
+\ref{thm:bathtub}(3) & Half-ball pattern, $\alpha_J(0.27)$ & $0.183626$ & $0.184537$ & $Q_1$ elements \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig2_3d_fem_janus_splitting.pdf}
+\caption{Two-phase patterns in particles with a free surface. (a) Energy of a ball that is cut into two halves, as a fraction of~\eqref{eq:intro-bc} (Theorem~\ref{thm:bathtub}(3)). The linear part of the composition is $45/64$ of the variance and costs no energy. The non-harmonic part keeps its full energy (dark), and the harmonic part of degree $\ell\ge 3$ keeps the share shown above it (light). The upper bound follows from Theorem~\ref{thm:splitting}(3), the lower bound from Theorem~\ref{thm:bathtub}(2). The star is a finite-element solution. (b) Finite-element energies of three patterns in five bodies, for volume fractions between $0.475$ and $0.534$ and $\nu=0.27$. The planar cut has the best of the sampled orientations. The value $1.037$ of the core-shell pattern in the sphere lies above the exact value $1$ because the mesh approximates the surface by small steps.}
+\label{fig:fem-janus}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig4_gpu_chl_and_materials.pdf}
+\caption{Simulations and materials. (a) Mid-plane sections of four periodic simulations on a grid of $128^3$ points, all above the threshold, from $c=0$ (purple) to $c=1$ (yellow): without misfit, isotropic, cubic with Zener ratio $A_Z=2.8$, and $\mathrm{LiFePO}_4$ with rescaled misfit. The number $\mathcal{A}_{100}$ measures the alignment with the cubic axes ($1$ for perfect alignment, $0.6$ for none), and $\theta_{[100]}$ is the angle between the dominant wave vector and $[100]$. The cubic run starts from a smooth initial state and the others from random noise, so the panels illustrate the four cases and are no controlled comparison. In the run without misfit, values up to $0.0063$ below $0$ and $0.0012$ above $1$ are clipped. (b) Elastic energy per variance of eight crystals (Table~\ref{tab:materials}): the exact range $[B_{\min},B_{\max}]$ in an infinite crystal, and estimates for a half-space and for a ball that is cut into two halves. The estimates use isotropic averages of the elastic constants and the mean of $B_{\min}$ and $B_{\max}$.}
+\label{fig:chl-materials}
+\end{figure}
+
+\subsection{Six alloys and intercalation compounds}\label{subsec:materials}
+
+Table~\ref{tab:materials} evaluates the theorems for six systems that separate coherently, with published single-crystal elastic constants and lattice parameters. The sources are listed in Appendix~\ref{subsec:constants}. The columns $B_{\min}$ and $B_{\max}$ are exact limits for the infinite crystal. In a finite body with a free surface, $B_{\max}\|c-P_{\mathrm{aff}}c\|_{L^2}^2$ is still an upper bound for the energy by Theorem~\ref{thm:anisotropic}(3), while affine compositions cost nothing. The last two columns are estimates, because they replace the crystal by an isotropic average.
+
+\begin{table}[t]
+\centering
+\caption{Coherent elastic energy of eight crystals in six systems. $B_{\min}$ and $B_{\max}$ are the least and the largest energy per variance, over all directions of a plane wave in the infinite crystal. $A_Z$ is the Zener ratio and $\eta_{\mathrm{vol}}=\frac{1}{3}\tr\veps_0$. The estimates for a half-space, $\frac{1-\nu_H}{2}$, and for a ball that is cut into two halves, $\alpha_J(\nu_H)$, use the Poisson ratio $\nu_H$ of the Voigt--Reuss--Hill average.}
+\label{tab:materials}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+System (crystal) & Symmetry & $A_Z$ & $|\eta_{\mathrm{vol}}|$ & $B_{\min}$ & $B_{\max}$ & $\frac{1-\nu_H}{2}$ & $\alpha_J(\nu_H)$ \\
+ & & & & ($\mathrm{MJ/m}^3$) & ($\mathrm{MJ/m}^3$) & (estimate) & (estimate) \\
+\midrule
+$\mathrm{LiFePO}_4$ & Ortho. & --- & $0.0226$ & $105.60$ & $388.49$ & $0.360$ & $0.1832$ \\
+$\mathrm{FePO}_4$ & Ortho. & --- & $0.0226$ & $98.92$ & $336.23$ & $0.392$ & $0.1861$ \\
+$\mathrm{PdH}_x$ (Pd) & Cubic & $2.810$ & $0.0630$ & $516.84$ & $1142.30$ & $0.307$ & $0.1785$ \\
+$\mathrm{Au\text{--}Ni}$ (Au) & Cubic & $2.851$ & $0.1500$ & $1785.60$ & $4282.24$ & $0.288$ & $0.1770$ \\
+$\mathrm{Ni\text{--}Al}$ ($\gamma$ Ni) & Cubic & $2.450$ & $0.0056$ & $6.94$ & $12.25$ & $0.351$ & $0.1824$ \\
+$\mathrm{Ni\text{--}Al}$ ($\gamma'$ $\mathrm{Ni}_3\mathrm{Al}$) & Cubic & $3.278$ & $0.0056$ & $5.53$ & $11.98$ & $0.347$ & $0.1820$ \\
+$\mathrm{Cu\text{--}Co}$ (Cu) & Cubic & $3.210$ & $0.0180$ & $37.16$ & $84.55$ & $0.327$ & $0.1803$ \\
+$\mathrm{Al\text{--}Zn}$ (Al) & Cubic & $1.225$ & $0.0257$ & $65.00$ & $74.81$ & $0.327$ & $0.1802$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two consequences for real materials:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{Spinodal decomposition in particles:} In an infinite solid, the full Bitter--Crum energy strongly depresses the coherent spinodal below the incoherent miscibility gap (e.g., $\mathrm{Au\text{--}Ni}$~\cite{GoldingMoss1967} and $\mathrm{PdH}_x$~\cite{SchwarzKhachaturyan2006}). Theorem~\ref{thm:spinodal} proves that on any finite traction-free crystal, the affine trial family bounds the linear coherent spinodal eigenvalue below the modulus-independent covariance ceiling (capping the elastic shift of an isotropic sphere at $\le 15.3946\%$ above the stress-free gradient threshold $\mu_1^N(B_R)\kappa$ regardless of how large $\eta$ is). Conversely, for finite-amplitude sharp-interface phase separation in a \emph{spherical} particle with isotropic dilatational misfit, Theorem~\ref{thm:bathtub}(2) proves that free surfaces cannot eliminate coherency strain completely: every measurable binary configuration retains strictly more than $\frac{19(1-\nu)}{64(7+5\nu)}\EBC$ (and the symmetric Janus half-ball retains $\alpha_J(0.27)=18.36\%$ of $\EBC$ at $\nu=0.27$; by contrast, slender rod-like geometries of aspect ratio $L\gg 1$ cut at mid-length can relax $\Efree/\EBC$ as $O(L^{-1})\to 0$). In roughly equiaxed particles, this surviving non-affine coherency floor provides a geometric mechanism contributing to open-system hysteresis even under traction-free boundaries~\cite{SchwarzKhachaturyan1995,SchwarzKhachaturyan2006,Lim2016}.
+\item \emph{Miscibility gap of small $\mathrm{Li}_y\mathrm{FePO}_4$ particles:} Meethong et al.~\cite{Meethong2007ESL,Meethong2007AFM} (Table~I, p.~A137, $23^\circ\mathrm{C}$ XRD, writing lithium occupancy $y_{\mathrm{Li}}:=1-x$ in $\mathrm{Li}_{1-x}\mathrm{FePO}_4$) measured systematic contraction of the room-temperature miscibility gap as average particle diameter shrinks from $D=113\text{ nm}$ (lithium occupancies $y_{\mathrm{Li},\alpha}=0.0149$, $y_{\mathrm{Li},\beta}=0.9738$, XRD gap $0.9589$; PITT gap $0.9790$) to $D=42\text{ nm}$ ($0.0802$--$0.9608$, XRD gap $0.8806$; PITT $0.8220$) and $D=34\text{ nm}$ ($0.1151$--$0.8811$, XRD gap $0.7660$; PITT $0.7079$). Theorem~\ref{thm:bathtub}(4) and Theorem~\ref{thm:dynamics}(1) show structurally how capillary energy ($\propto R^{-1}$ in sharp-interface form, $\propto R^{-2}$ in diffuse-interface spinodal form) combines with the irreducible non-affine coherency floor $\Phi(s(\bar{c}))$ (which increases steeply toward $1$ at dilute phase fractions $\bar{c}\to 0,1$, Figure~\ref{fig:spinodal-bathtub}(b)) to shrink the two-phase coexistence window as $R$ decreases, while Theorem~\ref{thm:dynamics}(3) shows that coherent elasticity favors surface-wetting Janus/cap domains over concentric core-shells, qualitatively consistent with operando X-ray microscopy of $\mathrm{Li}_x\mathrm{FePO}_4$ primary particles~\cite{Lim2016}. Because real olivine particles are faceted $\{010\}$ platelets with orthorhombic misfit and electrolyte-dependent surface wetting, this comparison concerns the order of magnitude only and is no measurement of $\Phi$.
+\end{enumerate}
+
+\section{Limits of the model and open questions}\label{sec:scope}
+
+\subsection{Limits of the model}\label{subsec:limits}
+
+The following physical effects are outside the hypotheses of Theorems~\ref{thm:splitting}--\ref{thm:dynamics}:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Small strains and full coherency:} All six theorems assume small-strain linear elasticity and a coherent lattice without misfit dislocations, fracture, or plastic yielding. In large particles or ultra-high-misfit systems (such as $\mathrm{Au\text{--}Ni}$ at $\eta\approx 0.15$), dislocation nucleation or geometric nonlinearity can relax stress beyond the coherent bounds proved here.
+\item \emph{Free surfaces without surface stress:} We impose $\vsig\vn=\mathbf{0}$ on $\partial\Omega$. Nanoscale surface stress (Shuttleworth effect, $\sim 1\text{--}3\text{ N/m}$) or rigid clamping by a substrate/electrode binder breaks the exact affine zero-stress nullspace of Theorem~\ref{thm:spinodal}(1) and shifts the boundary eigenvalues of Theorem~\ref{thm:curvature}.
+\item \emph{Vegard's law:} All six theorems assume $\veps^*(c)=c\,\veps_0$. Nonlinear composition dependence of the lattice parameter introduces quadratic mode coupling even for affine composition gradients.
+\item \emph{Conserved mass and composition-independent stiffness in Theorem~\ref{thm:dynamics}:} Theorem~\ref{thm:dynamics}(1)--(2) requires both conserved mass ($\int_\Omega c\dd V=\bar{c}|\Omega|$) and composition-independent $\Ctensor(\vx)$. In an open system at fixed chemical potential, uniform shifts $c\mapsto c+\delta$ escape both gradient and elastic penalties, so global strong convexity requires $f''_{\mathrm{ch}}>0$ rather than $\alpha<\Lfree(\Omega)$~\cite{CogswellBazant2012}; likewise, strongly composition-dependent $\Ctensor(c)$ introduces nonquadratic elastic coupling not covered by Theorem~\ref{thm:dynamics}.
+\item \emph{Shape and topology:} Theorems~\ref{thm:splitting}(1)--(3), \ref{thm:spinodal}(1)--(2), \ref{thm:bathtub}(1), \ref{thm:anisotropic}, and~\ref{thm:dynamics}(1)--(2) hold on \emph{arbitrary} bounded connected Lipschitz domains (including faceted polyhedra and porous particles), while Theorem~\ref{thm:splitting}(4)'s iff rigidity characterization additionally requires a connected complement $\R^3\setminus\overline{\Omega}$ (no internal cavities), and the closed-form eigenvalue formulas $\lambda_\ell^{\mathrm{int}}$, $\lambda_\ell^{\mathrm{ext}}$, $\hat{\Lambda}(\beta)$, $\Phi(s)$, and $\alpha_J(\nu)$ are exact specifically for spheres, half-spaces, and spherical cavities.
+\item \emph{Isotropy:} Theorems~\ref{thm:splitting}, \ref{thm:curvature}, \ref{thm:spinodal}(3), \ref{thm:bathtub}(2)--(4), and~\ref{thm:dynamics}(3) need isotropic elasticity and dilatational misfit, apart from the geometric inequality~\eqref{eq:phi-s}. For other misfits, two-phase patterns without elastic energy exist (Remark~\ref{rem:aniso-counterexample}).
+\end{enumerate}
+
+\subsection{Open questions}\label{subsec:open}
+
+Four questions seem natural to us.
+
+\medskip
+
+\noindent\textbf{Question 1 (Which shape keeps the most energy?).}
+On the ball $B_R$, Theorem~\ref{thm:curvature}(2) establishes the sharp coercivity constant $\lambda_2^{\mathrm{int}}(\nu)=\frac{1-\nu}{7+5\nu}$ on $\Hcal(B_R)\ominus\Aff(B_R)$. Among all bounded convex domains $\Omega\subset\R^3$ of fixed volume, does the ball maximize $\inf_{h\in\Hcal(\Omega)\ominus\Aff(\Omega)\setminus\{0\}} \Efree[h;\Omega]/\EBC[h;\Omega]$, or can polyhedral domains achieve a larger floor? Conversely, how does this floor vanish in the thin-rod or thin-plate degeneracy limit beyond the $O(h^2)$ upper bound of Theorem~\ref{thm:curvature}(4)?
+
+\medskip
+\noindent\textbf{Question 2 (Is there a gap for every convex body?).}
+On $B_R$, the entire open interval $(\frac{1-\nu}{2},1)$ is free of spectrum of the normalized relaxation operator $\mathcal{T}_{B_R}$, corresponding via Remark~\ref{rem:cosserat} to the absence of Cosserat traction eigenvalues $\rho\in(-1,0)$ on a ball~\cite{Mikhlin1973,MarkenscoffPaukshto1998}. On a general $C^\infty$ bounded domain, the flat half-space principal symbol concentrates the essential spectrum of $\mathcal{T}_\Omega|_{\Hcal(\Omega)}$ at $\frac{1-\nu}{2}$; does strict convexity guarantee that $\mathcal{T}_\Omega$ has zero (or at most finitely many) point-spectrum eigenvalues inside $(\frac{1-\nu}{2},1)$, and how do polyhedral corners and edges broaden the essential spectrum on non-smooth Lipschitz domains?
+
+\medskip
+\noindent\textbf{Question 3 (Does the planar cut minimize the energy itself?).}
+Theorem~\ref{thm:bathtub}(1)--(2) and Step~4.1 establish that the planar equatorial disk minimizes the non-affine $L^2$-residual $\|\mathbf{1}_E-P_{\mathrm{aff}}\mathbf{1}_E\|_{L^2(B_R)}^2$ uniquely (up to rotations and null sets), while Bokowski--Sperner~\cite{BokowskiSperner1979} guarantees that it minimizes $\Per_{B_R}(E)$ at $\bar{c}=1/2$. Does the flat equatorial Janus hemisphere $E_*=\{x_3>0\}\cap B_R$ also minimize the \emph{exact} nonlocal elastic energy $\Efree[\mathbf{1}_E;B_R]$ uniquely (up to rotations and null sets) among all measurable half-volume subsets $E\subset B_R$, or can slight interfacial curvature reduce the $H_0^2$ bulk weight $0.157042$ enough to lower $\Efree$ below $\alpha_J(\nu)\EBC$?
+
+\medskip
+\noindent\textbf{Question 4 (How fast does a finite body coarsen?).}
+Kohn and Otto~\cite{KohnOtto2002} proved upper bounds on coarsening rates for stress-free Cahn--Hilliard dynamics (and Conti, Niethammer, and Otto~\cite{ContiNiethammerOtto2006} for off-critical Mullins--Sekerka evolution), while Theorem~\ref{thm:dynamics}(2) treats the strongly convex subcritical regime $\alpha<\Lfree(\Omega)$. In the unstable supercritical regime where $c\equiv\bar{c}$ loses linear stability ($f''_{\mathrm{ch}}(\bar{c})<-\Lfree(\Omega)$) on a finite traction-free solid, how does the $H_0^2$ Beltrami splitting modify the Kohn--Otto interpolation inequality and capture elastic arrest of interior coarsening prior to surface expulsion?
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+\appendix
+\section{Details of the computations}\label{app:computations}
+
+\subsection{Bodies with a free surface (Theorems~\ref{thm:splitting}--\ref{thm:bathtub})}\label{subsec:fem-verif}
+
+The $139$ finite-element solutions of Table~\ref{tab:fem-summary} and Figure~\ref{fig:fem-janus} cover eleven traction-free three-dimensional geometries: six exact polyhedral and multiply-connected domains solved with 27-node quadratic ($Q_2$) hexahedral finite elements via matrix-free PCG (cube, $3{:}1{:}1$ rod, $3{:}3{:}1$ platelet, hollow box, non-convex L-shape, and porous three-hole block), four curved geometries solved with $Q_1$ hexahedral meshes via matrix-free PCG (sphere $B_1$, $2{:}1$ prolate and $1{:}0.35$ oblate spheroids, and hollow sphere), and curved axisymmetric $Q_2$ meshes solved via direct sparse factorization (relative linear residuals $\le 4.5\times 10^{-14}$) for the interior sphere $B_1$ and exterior spherical cavity $\R^3\setminus\overline{B_1}$ (truncated at outer radius $r_{\mathrm{out}}=20R$). In all $139$ solutions the elastic energy is integrated directly from the elastic strain, as $\frac{1}{2}\int (\veps(\vu)-\veps^*):\Ctensor:(\veps(\vu)-\veps^*)\dd V$ with $\veps^*=c\,\veps_0$, so that no cancellation occurs for stress-free fields. The reference energy of isotropic solids is $\EBC$ of~\eqref{eq:ebc-def}. Across Poisson's ratios $\nu\in\{0.00, 0.25, 0.27, 0.33, 0.39, 0.45\}$:
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Splitting (Theorem~\ref{thm:splitting}):} On the $Q_2$ cube ($5{,}832$ elements), the symmetric $\Delta H_0^2$ bulk mode satisfies $\Efree/\EBC = 1.000006$ ($\nu=0$), $1.000014$ ($\nu=0.27$), and $1.000026$ ($\nu=0.39$), while the symmetric mixed bulk--harmonic splitting discrepancy $|E_{\mathrm{mix}} - (E_{\mathrm{bulk}}+0.25\,E_{\mathrm{harm}})|/E_{\mathrm{mix}}$ is at most $3.6\times 10^{-16}$ for all tested $\nu$. An asymmetric mixed bulk--harmonic test on the same $Q_2$ cube ($\nu=0.27$, breaking all reflection and coordinate-exchange symmetries) yields $\Efree/\EBC = 1.000028$ for the asymmetric bulk mode and relative cross-term discrepancy $3.06\times 10^{-7}$ (PCG residual $\le 9.1\times 10^{-12}$), confirming vanishing cross-coupling up to finite-element discretization error. On the $Q_1$ voxelized sphere ($57{,}856$ elements), the smooth $\Delta H_0^2$ bulk mode $c_{\mathrm{bulk}}=20r^2-12$ gives $\Efree/\EBC = 0.9783$ (the $-2.2\%$ offset from exact $1.0000$ reflecting $Q_1$ boundary staircase discretization).
+\item \emph{Curved surfaces (Theorem~\ref{thm:curvature}):} Axisymmetric $Q_2$ solutions ($768$ elements, direct sparse residuals $\le 4.5\times 10^{-14}$) reproduce $\lambda_\ell^{\mathrm{int}}(\nu)$ for $\ell=1,\dots,6$ to within $10^{-3}$ across all six $\nu$ values and $\lambda_\ell^{\mathrm{ext}}(\nu)$ for $\ell=2,\dots,6$ to within $3.5\times 10^{-3}$. For the exterior dipole $\ell=1$, where $\vu\sim O(r^{-1})$ decays slowly at infinity, truncating $\R^3\setminus\overline{B_1}$ at $r_{\mathrm{out}}=20R$ introduces the expected $O(R/r_{\mathrm{out}})$ stiffening ($1.016\text{--}1.073$, e.g.\ $1.0349$ at $\nu=0.27$, matching the exact clamped-shell value $1.03493$) above the infinite-domain limit $\lambda_1^{\mathrm{ext}}(\nu)\equiv 1$.
+\item \emph{Affine compositions, threshold, and two-phase patterns (Theorems~\ref{thm:spinodal}--\ref{thm:bathtub}):} Across all $6\times 3 = 18$ combinations of the six $Q_2$ domains (cube, rod, platelet, hollow box, L-shape, and porous three-hole block) and all three constitutive tensors (isotropic $\nu=0.27$ normalized by variance-centered $\EBC$; cubic Pd and 9-constant orthorhombic $\mathrm{LiFePO}_4$ normalized by clamped energy $E_{\mathrm{clamped}}$), the computed ratios of $\Efree$ to the reference energy are at most $2.1\times 10^{-22}$ (PCG residuals $\le 7.2\times 10^{-12}$). For Theorem~\ref{thm:spinodal}(3), an independent 24-mode Jacobi-polynomial Rayleigh--Ritz spectral eigensolve in the $\ell=1$ dipole sector matches $\hat{\Lambda}(\beta)$ to $<10^{-9}$ across $\beta\in\{0,1,4,35/8,5,20,100,1000\}$ (including exact $4.375000$ at $\beta=35/8$). For sampled binary morphologies at approximately matched volume fractions ($\bar{c}\in[0.475,0.534]$, $\mathrm{Var}(c)\ge 0.2488$, $\nu=0.27$), the best of the sampled planar cuts has the least $\Efree$ and the least $\Efree/\EBC$ among all tested patterns on every geometry: on the sphere $B_1$, $\Efree/\EBC = 0.1845$ (matching the exact Bergman--Beltrami series $\alpha_J(0.27)=0.183626$ to $0.5\%$) versus $0.4848$ (two-stripe), $0.5817$ (connected eight-seed union, one face-connected component generated by eight overlapping seed balls around uniform interior centers, since eight disjoint equal balls inside $B_1$ cannot achieve $\bar{c}=0.50$ by sphere packing), and $1.0374$ (concentric core-shell, $+3.7\%$ from $Q_1$ staircase discretization); on the $2{:}1$ prolate spheroid, the long-axis $x$-cut Janus achieves $0.1098$ ($z$-cut $0.2128$) versus $1.0061$ for the approximately half-volume ellipsoidal core-shell (by~\eqref{eq:universal-bracket} the exact ratio is at most $1$, and the excess of $0.6\%$ comes from the coarse $Q_1$ mesh); on the $Q_2$ cube, platelet, rod, and porous three-hole block, the best-oriented Janus slice achieves $0.1515$, $0.0986$ ($x$-cut; $z$-cut $0.2156$), $0.0581$ ($x$-cut; $z$-cut $0.1824$), and $0.0593$, respectively, versus $0.6221\text{--}0.7767$ for the sampled core-shells.
+\end{itemize}
+
+
+\subsection{Crystals and dynamics (Theorems~\ref{thm:anisotropic} and~\ref{thm:dynamics})}\label{subsec:gpu-chl}
+
+To test Theorems~\ref{thm:anisotropic} and~\ref{thm:dynamics} in three dimensions, we ran $60$ periodic elasticity tests on strictly periodic odd $95^3$ grids (eliminating Nyquist-plane artifacts)---comprising $35$ direct-FFT homogeneous cubic evaluations and $25$ iterative FFT Lippmann--Schwinger PCG inhomogeneous solves (all preconditioned relative residuals $\le 9.8\times 10^{-12}$)---together with a direct mixed $Q_2$-displacement/$Q_1$-composition traction-free 3D cube Cahn--Hilliard--Larch\'e PDE verification of Theorem~\ref{thm:dynamics}(1)--(2) and seven periodic $128^3$/$192^3$ homogeneous-stiffness Cahn--Hilliard--Larch\'e trajectories (the energy decreases at every step):
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Cubic crystals ($35$ evaluations by FFT):} Across Zener ratios $A_Z \in \{0.3, 0.5, 1.0, 1.5, 2.5, 3.2, 4.0\}$ and five 3D morphologies (spheres, cubes, $\{100\}$ and $\{111\}$ lamellae, and bicontinuous networks), the isotropic Loewner bounds $B_{\mathrm{BC}}(\Ctensor_\pm)$ coincide identically with Cahn's directional extrema $\eta^2 Y_{\min/\max}^{\mathrm{Cahn}}$ and bracket every 3D energy, with $\{100\}$ and $\{111\}$ lamellae attaining the lower and upper Cahn endpoints for $A_Z>1$ (and reversing roles for $A_Z<1$, i.e.\ $A_Z\in\{0.3,0.5\}$) to all printed digits.
+\item \emph{Composition-dependent stiffness, including $\mathrm{Li}_x\mathrm{FePO}_4$ ($25$ Lippmann--Schwinger solutions):} Across synthetic modulus contrasts $E_\beta/E_\alpha \in [0.25, 4.00]$ (with $E_\beta/E_\alpha=1.00$ reproducing exact $1.68750000$ to 8 digits on all morphologies) and for the real two-phase olivine pair $(\mathrm{LiFePO}_4,\mathrm{FePO}_4)$ using Maxisch and Ceder's published $0\text{ K}$ DFT-GGA+$U$ Table~I stiffnesses~\cite{MaxischCeder2006} and Brunetti et al.'s Table~2 endmember lattice misfit~\cite{Brunetti2011}, the bounds bracket all computed energies. The difference of the two stiffnesses need not have a sign. For $\mathrm{Ni}/\mathrm{Ni}_3\mathrm{Al}$ using Prikhodko et al.'s~\cite{Prikhodko1999} Table~II stoichiometric N3 ($300\text{ K}$) stiffnesses $(224.5,148.6,124.4)\text{ GPa}$ alongside Alers et al.'s~\cite{Alers1960} magnetically saturated ($10\text{ kOe}$, $300\text{ K}$) $\gamma$-Ni values $(250.8,150.0,123.5)\text{ GPa}$ (compiled in NIST Table~6 of Ledbetter and Reed~\cite{LedbetterReed1973}), $\Ctensor(\mathrm{Ni})-\Ctensor(\mathrm{Ni}_3\mathrm{Al})$ is weakly indefinite (Kelvin eigenvalues $\{-1.8,\allowbreak -1.8,\allowbreak -1.8,\allowbreak +24.9,\allowbreak +24.9,\allowbreak +29.1\}\text{ GPa}$, with a small negative $T_{2g}$ shear difference $2\Delta C_{44}=-1.8\text{ GPa}$). By contrast, $\Ctensor(\mathrm{LiFePO}_4)-\Ctensor(\mathrm{FePO}_4)$ is strongly indefinite (Kelvin eigenvalues $\{-57.18,\allowbreak -16.00,\allowbreak -4.00,\allowbreak +6.20,\allowbreak +25.18,\allowbreak +77.40\}\text{ GPa}$, since $C_{11}$, $C_{44}$, and $C_{66}$ are stiffer in $\mathrm{FePO}_4$ while $C_{22}$ and $C_{33}$ are stiffer in $\mathrm{LiFePO}_4$). Constructing common Loewner minorant/majorant envelopes $\Ctensor_{\min}\le\Ctensor(c)\le\Ctensor_{\max}$ via Theorem~\ref{thm:anisotropic}(1) is therefore necessary: the common isotropic Loewner envelope ($K_-=69,\mu_-=36$; $K_+=103,\mu_+=77\text{ GPa}$) guarantees the rigorous two-phase periodic energy-per-variance bracket $[61.61, 444.04]\text{ MJ/m}^3$, while the canonical spectral-modulus matrix Loewner envelope $\Ctensor_\pm := \frac{1}{2}(\Ctensor_A+\Ctensor_B\pm|\Ctensor_A-\Ctensor_B|)$ yields $[82.70, 408.98]\text{ MJ/m}^3$ (certified over the entire unit sphere by exact rational Sylvester matrix-enclosure and Bernstein-simplex polynomial bounds; this is a closed-form valid envelope rather than a globally optimal majorant---for instance, writing $\hat{\mathbf{e}} := \veps_0/|\veps_0|_F$ in Kelvin coordinates, the rank-1-orthogonal majorant $\mathbf{U} := \Ctensor_{\mathrm{LiFePO}_4}+200(\vI-\hat{\mathbf{e}}\hat{\mathbf{e}}^T)\text{ GPa}$ yields a certified upper bound $\le 391.36\text{ MJ/m}^3$). All four simulated $95^3$ inhomogeneous 3D $\mathrm{Li}_x\mathrm{FePO}_4$ microstructures ($118.12\text{--}191.66\text{ MJ/m}^3$) and the single-phase Khachaturyan span (rounded to $98.92\text{--}388.49\text{ MJ/m}^3$) sit strictly inside both envelopes.
+\item \emph{Dynamics in a cube with a free surface, and in periodic cells:} To test Theorem~\ref{thm:spinodal}(2) and Theorem~\ref{thm:dynamics}(1)--(2) directly on a traction-free solid, we integrated the coupled Cahn--Hilliard--Larch\'e PDE on the traction-free unit cube $[0,1]^3$ using a mixed $Q_2$-displacement/$Q_1$-composition discretization ($6^3$ elements, lumped nodal mass, preserving the exact affine zero-stress nullspace to $9.90\times 10^{-14}$) with $\kappa=0.10$, $\alpha=1.0$, $\nu=0.27$, and $E_{\mathrm{BC}}$ prefactor $15.0$. In the continuum cube, the stress-free threshold is $\kappa\mu_1^N = 0.1\pi^2 \approx 0.9870 < \alpha = 1.0$, whereas traction-free elasticity stabilizes the solid solution rigorously: by reflection symmetry of $[0,1]^3$, zero-mean $H^1$ splits into eight orthogonal parity sectors, where the three equivalent dipole sectors (odd in one coordinate $x_i$, even in $x_{j\ne i}$) have lowest Neumann eigenvalue $d=\pi^2/10$ and second eigenvalue $\ge 5d$ (all other sectors having lowest eigenvalue $\ge 2d$). Testing each dipole sector with the normalized $H_0^2([0,1]^3)$ Beltrami bulk mode $\Delta\psi_i$ generated by $\psi_i(\vx)=(x_i-\tfrac{1}{2})\prod_{j=1}^3 x_j^2(1-x_j)^2$ gives squared overlap $b=\frac{3259872(10-\pi^2)^2}{1535\pi^8}\approx 0.00380556$ with the first cosine mode and exact 2D Schur-complement lower bound
+\[\Lambda_1^{\mathrm{free}}([0,1]^3)\;\ge\; d+\frac{4d+30-\sqrt{(4d+30)^2-480db}}{2} = 1.000242267\dots,\]
+guaranteeing a \emph{certified} continuum Theorem~\ref{thm:dynamics}(2) decay rate $\ge 2\pi^2(1.00024226-1) > 0.004782$. Separately, a conforming Legendre--Ritz calculation in the dipole sector gives the numerical upper estimate $\Lambda_1^{\mathrm{free}}([0,1]^3)\approx 1.0626 \le 12\kappa=1.2000$ (corresponding to an \emph{estimated}, uncertified continuum decay rate $\approx 1.235$). On the discrete $6^3$ lumped-mass FEM mesh, the discrete eigenvalues are $\kappa\mu_{1,h}^N = 0.9646 < \alpha = 1.0 < \Lambda_{1,h}^{\mathrm{free}} = 1.0408 \le \Lambda_{\mathrm{aff},h} = 12\kappa/(1+2/6^2) = 1.1368$, giving discrete Theorem~\ref{thm:dynamics}(2) continuous-time rate $2 M_0\mu_{1,h}^N(\Lambda_{1,h}^{\mathrm{free}}-\alpha)=0.7866$. Across all $1{,}200$ time steps of the semi-implicit scheme of Eyre type, the energy decreases strictly ($\mathrm{std}(c): 6.77\times 10^{-2}\to 6.15\times 10^{-3}$), obeys the cumulative exponential envelope $\Fcal[c(t)]-\Fcal[\bar{c}]\le (\Fcal[c(0)]-\Fcal[\bar{c}])e^{-0.7866 t}$ at every step, and achieves a trajectory-averaged logarithmic decay rate of $1.371$ (while the final-step instantaneous discrete rate is $0.682$, reflecting finite time-step damping of the semi-implicit Eyre scheme rather than a violation of the continuous-time bound).
+
+To illustrate periodic coarsening on $[0,2\pi]^3$ (where no affine escape mode exists), the exact discrete periodic spinodal threshold is $\Lambda_1^{\mathrm{per}} := \min_{\vk\in\mathbb{Z}^3\setminus\{\mathbf{0}\}}(\kappa|\vk|^2 + 2B(\hat{\vk})) \ge \kappa + 2B_{\min}$ (with the factor of $2$ reflecting $2E_{\mathrm{el}}$ in~\eqref{eq:spinodal-def} versus $E_{\mathrm{el}}=B\|c-\bar{c}\|_{L^2}^2$, and equality with $\kappa+2B_{\min}$ whenever $B(\hat{\vk})$ minimizes on a unit mode $|\vk|=1$). Among the seven dimensionless periodic trajectories on $128^3$ and $192^3$ grids, both subcritical cases satisfy their cumulative exponential decay envelopes at every step ($\Lambda_1^{\mathrm{per}}=1.3900$ isotropic and $\Lambda_1^{\mathrm{per}}=1.3525$ attained at $\vk=(2,0,\pm 1)$ [lower bound $1.2700$] for rescaled orthorhombic $\mathrm{LiFePO}_4$: $\mathrm{std}(c)\to 1.65\times 10^{-6}$ and $2.61\times 10^{-7}$; as in the traction-free cube, semi-implicit finite-step damping produces a slightly lower late-time instantaneous discrete rate of $0.726$ vs.\ continuous-time bound $0.780$ in the isotropic subcritical run while preserving the cumulative exponential envelope at every step; the value $0.726$ is the plateau of the rate, and the last step gives $0.7245$ because of rounding). In the supercritical regime ($\alpha>\Lambda_1^{\mathrm{per}}$), measuring cubic alignment by the fourth-order directional spectral moment $\mathcal{A}_{100} := \langle(\hat{k}_x^4+\hat{k}_y^4+\hat{k}_z^4)\rangle_{S(\vk)}$ ($1.00$ pure $\langle 100\rangle$, $0.60$ isotropic, $1/3$ pure $\langle 111\rangle$), the cubic crystal ($A_Z=2.8$) reaches $\mathcal{A}_{100}=0.8211$ (compared with $0.4970$ for the isotropic run). The cubic run starts from a deterministic sum of several modes, among them the mode $(1,0,-3)$ tilted $18.4^\circ$ from $\langle 100\rangle$, so that it can be repeated on a finer grid. The isotropic run starts from Gaussian random noise. The two runs therefore illustrate the two cases and are no controlled comparison. On the $192^3$ grid with the same initial condition, the initial and final standard deviations, $\mathcal{A}_{100}$, and the final energy agree to a relative difference below $10^{-10}$. Meanwhile, dimensionless supercritical orthorhombic $\mathrm{Li}_x\mathrm{FePO}_4$ ($\Lambda_1^{\mathrm{per}}=0.5418$ at $\vk=(1,0,0)$ vs.\ lower bound $0.4700$, with misfit amplitude rescaled so $2B_{\min}=0.45$) concentrates $68.2\%$ of its integrated 3D spectral power in the $k_y=0$ ($a$--$c$) plane, with unweighted dominant 3D Fourier mode $\vk=(2,0,-1)$ (canonicalized up to $\pm\vk$ inversion) tilted at $26.6^\circ$ from $[100]$---a low-wavenumber lattice mode near the analytical $25.1^\circ$ soft valley selected by the balance of $\kappa|\vk|^2$ gradient cost and directional elasticity (Figure~\ref{fig:chl-materials}(a)).
+\end{enumerate}
+
+
+\subsection{Material constants}\label{subsec:constants}
+
+For $\mathrm{LiFePO}_4$ and $\mathrm{FePO}_4$ we use the stiffnesses of Maxisch and Ceder~\cite[Table~I]{MaxischCeder2006}, computed at $0\text{ K}$ by density functional theory (GGA+$U$), and the room-temperature lattice parameters of Brunetti et al.~\cite[Table~2]{Brunetti2011}. Relative to $\mathrm{LiFePO}_4$, the change $(10.33,6.01,4.69)\to(9.81,5.79,4.78)\,\text{\AA}$ gives $\veps_0=\mathrm{diag}(0.0503,0.0366,-0.0192)$. Related determinations of the end members and of the miscibility gap are in~\cite{Padhi1997,ChenSongRichardson2006,Yamada2006}. For $\gamma$-$\mathrm{Ni}$ we use the values of Alers et al.~\cite{Alers1960} at $300\text{ K}$, magnetically saturated at $10\text{ kOe}$, as compiled by Ledbetter and Reed~\cite[Table~6]{LedbetterReed1973}, and for stoichiometric $\mathrm{Ni}_3\mathrm{Al}$ those of Prikhodko et al.~\cite[Table~II]{Prikhodko1999} at $300\text{ K}$. The constants of Pd, Au, Cu, and Al are ultrasonic values at $300\text{ K}$~\cite{Rayne1960,GoldingMossAverbach1967,OvertonGaffney1955,KammAlers1964}. The misfits of the alloys and of $\mathrm{PdH}_x$ are taken from~\cite{SchwarzKhachaturyan2006,GoldingMoss1967,ArdellNicholson1966,AshbyBrown1963,Phillips1966,RundmanHilliard1967}.
+
+In Khachaturyan's convention $2B(\hat{\vk})$, $\mathrm{LiFePO}_4$ and $\mathrm{FePO}_4$ attain $2B_{\min}\approx 0.211$ and $0.198\text{ GPa}$ for the plane normals $(\pm 0.906,0,\pm 0.424)$, at $25.1^\circ$ from $[100]$, and $(\pm 0.881,0,\pm 0.473)$, at $28.2^\circ$ from $[100]$. This is close to the minimum of $0.19\text{ GPa}$ near $25^\circ$ that Cogswell and Bazant~\cite{CogswellBazant2012} found with their input parameters and reported as $\{101\}$. In $Pnma$ coordinates ($a=10.33$, $c=4.69\,\text{\AA}$), a normal at $25.1^\circ$ from $[100]$ is close to the direct-lattice direction $[101]$ ($\arctan(c/a)=24.4^\circ$). It belongs to reciprocal planes near $\{501\}$, since $h/l=(n_a/n_c)(a/c)\approx 4.7$, and not to $\{101\}$, whose normal is at $65.6^\circ$ from $[100]$.
+
+\subsection{Numerical parameters}\label{subsec:parameters}
+
+All solvers work in double precision. The conjugate-gradient solutions of the three-dimensional finite-element problems have relative residuals of at most $10^{-9}$. The axisymmetric problems are solved by direct factorization with relative residuals of at most $4.5\times 10^{-14}$, and the periodic Lippmann--Schwinger problems have preconditioned relative residuals of at most $9.8\times 10^{-12}$. The decrease of the energy and the exponential envelopes were checked at every time step. The reference energies are $\EBC$ for isotropic solids and the clamped energy $E_{\mathrm{clamped}}$, that is, the energy at zero displacement, for anisotropic ones.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{AshbyBrown1963} M.~F.~Ashby and L.~M.~Brown, \emph{Diffraction contrast from spherically symmetrical coherency strains}, Philosophical Magazine \textbf{8} (1963), 1083--1103. \href{https://doi.org/10.1080/14786436308207338}{doi:10.1080/14786436308207338}.
+
+\bibitem{ArdellNicholson1966} A.~J.~Ardell and R.~B.~Nicholson, \emph{On the modulated structure of aged {Ni--Al} alloys}, Acta Metallurgica \textbf{14} (1966), 1295--1309. \href{https://doi.org/10.1016/0001-6160(66)90247-1}{doi:10.1016/0001-6160(66)90247-1}.
+
+\bibitem{Phillips1966} V.~A.~Phillips, \emph{Electron microscope observations on moir{\'e} fringes and interfacial dislocations at cobalt precipitates in copper}, Acta Metallurgica \textbf{14} (1966), 271--278. \href{https://doi.org/10.1016/0001-6160(66)90084-8}{doi:10.1016/0001-6160(66)90084-8}.
+
+\bibitem{Ardell1972} A.~J.~Ardell, \emph{The effect of volume fraction on particle coarsening: theoretical considerations}, Acta Metallurgica \textbf{20} (1972), 61--71. \href{https://doi.org/10.1016/0001-6160(72)90114-9}{doi:10.1016/0001-6160(72)90114-9}.
+
+\bibitem{RundmanHilliard1967} K.~B.~Rundman and J.~E.~Hilliard, \emph{Early stages of spinodal decomposition in an aluminum--zinc alloy}, Acta Metallurgica \textbf{15} (1967), 1025--1033. \href{https://doi.org/10.1016/0001-6160(67)90266-0}{doi:10.1016/0001-6160(67)90266-0}.
+
+\bibitem{GoldingMoss1967} B.~Golding and S.~C.~Moss, \emph{A re-calculation of the gold--nickel spinodal}, Acta Metallurgica \textbf{15} (1967), 1239--1241. \href{https://doi.org/10.1016/0001-6160(67)90404-x}{doi:10.1016/0001-6160(67)90404-x}.
+
+\bibitem{Alefeld1972} G.~Alefeld, \emph{Phase transitions of hydrogen in metals due to elastic interaction}, Berichte der Bunsengesellschaft f{\"u}r physikalische Chemie \textbf{76} (1972), 746--755. \href{https://doi.org/10.1002/bbpc.19720760809}{doi:10.1002/bbpc.19720760809}.
+
+\bibitem{SchwarzKhachaturyan2006} R.~B.~Schwarz and A.~G.~Khachaturyan, \emph{Thermodynamics of open two-phase systems with coherent interfaces: Application to metal--hydrogen systems}, Acta Materialia \textbf{54} (2006), 313--323. \href{https://doi.org/10.1016/j.actamat.2005.08.044}{doi:10.1016/j.actamat.2005.08.044}.
+
+\bibitem{Padhi1997} A.~K.~Padhi, K.~S.~Nanjundaswamy, and J.~B.~Goodenough, \emph{Phospho-olivines as positive-electrode materials for rechargeable lithium batteries}, Journal of The Electrochemical Society \textbf{144} (1997), 1188--1194. \href{https://doi.org/10.1149/1.1837571}{doi:10.1149/1.1837571}.
+
+\bibitem{Yamada2006} A.~Yamada, H.~Koizumi, S.-i.~Nishimura, N.~Sonoyama, R.~Kanno, M.~Yonemura, T.~Nakamura, and Y.~Kobayashi, \emph{Room-temperature miscibility gap in {$\mathrm{Li}_x\mathrm{FePO}_4$}}, Nature Materials \textbf{5} (2006), 357--360. \href{https://doi.org/10.1038/nmat1634}{doi:10.1038/nmat1634}.
+
+\bibitem{Meethong2007ESL} N.~Meethong, H.-Y.~S.~Huang, W.~C.~Carter, and Y.-M.~Chiang, \emph{Size-dependent lithium miscibility gap in nanoscale {$\mathrm{Li}_{1-x}\mathrm{FePO}_4$}}, Electrochemical and Solid-State Letters \textbf{10} (2007), A134--A138. \href{https://doi.org/10.1149/1.2710960}{doi:10.1149/1.2710960}.
+
+\bibitem{CogswellBazant2012} D.~A.~Cogswell and M.~Z.~Bazant, \emph{Coherency strain and the kinetics of phase separation in {$\mathrm{LiFePO}_4$} nanoparticles}, ACS Nano \textbf{6} (2012), 2215--2225. \href{https://doi.org/10.1021/nn204177u}{doi:10.1021/nn204177u}.
+
+\bibitem{Lim2016} J.~Lim, Y.~Li, D.~H.~Alsem, H.~So, S.~C.~Lee, P.~Bai, D.~A.~Cogswell, X.~Liu, N.~Jin, Y.-s.~Yu, N.~J.~Salmon, D.~A.~Shapiro, M.~Z.~Bazant, T.~Tyliszczak, and W.~C.~Chueh, \emph{Origin and hysteresis of lithium compositional spatiodynamics within battery primary particles}, Science \textbf{353} (2016), 566--571. \href{https://doi.org/10.1126/science.aaf4914}{doi:10.1126/science.aaf4914}.
+
+\bibitem{Bitter1931} F.~Bitter, \emph{On Impurities in Metals}, Physical Review \textbf{37} (1931), 1527--1547. \href{https://doi.org/10.1103/physrev.37.1527}{doi:10.1103/physrev.37.1527}.
+
+\bibitem{Nabarro1940} F.~R.~N.~Nabarro, \emph{The strains produced by precipitation in alloys}, Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences \textbf{175} (1940), 519--538. \href{https://doi.org/10.1098/rspa.1940.0072}{doi:10.1098/rspa.1940.0072}.
+
+\bibitem{Cahn1961} J.~W.~Cahn, \emph{On spinodal decomposition}, Acta Metallurgica \textbf{9} (1961), 795--801. \href{https://doi.org/10.1016/0001-6160(61)90182-1}{doi:10.1016/0001-6160(61)90182-1}.
+
+\bibitem{Mikhlin1973} S.~G.~Mikhlin, \emph{The spectrum of a family of operators in the theory of elasticity}, Russian Mathematical Surveys \textbf{28} (1973), 45--88. \href{https://doi.org/10.1070/RM1973v028n03ABEH001563}{doi:10.1070/RM1973v028n03ABEH001563}.
+
+\bibitem{MarkenscoffPaukshto1998} X.~Markenscoff and M.~Paukshto, \emph{The {Cosserat} spectrum in the theory of elasticity and applications}, Proceedings of the Royal Society of London. Series A: Mathematical, Physical and Engineering Sciences \textbf{454} (1998), 631--643. \href{https://doi.org/10.1098/rspa.1998.0177}{doi:10.1098/rspa.1998.0177}.
+
+\bibitem{Cahn1962} J.~W.~Cahn, \emph{On spinodal decomposition in cubic crystals}, Acta Metallurgica \textbf{10} (1962), 179--183. \href{https://doi.org/10.1016/0001-6160(62)90114-1}{doi:10.1016/0001-6160(62)90114-1}.
+
+\bibitem{BoleyWeiner1960} B.~A.~Boley and J.~H.~Weiner, \emph{Theory of Thermal Stresses}, John Wiley \& Sons, New York, 1960.
+
+\bibitem{Szabo1989} I.~A.~Szab{\'o}, \emph{Thermodynamic aspects of chemically curved crystals}, Journal of Materials Science \textbf{24} (1989), 2295--2299. \href{https://doi.org/10.1007/BF01174486}{doi:10.1007/BF01174486}.
+
+\bibitem{Johnson2001} W.~C.~Johnson, \emph{Spinodal decomposition in a small radially stressed sphere}, Acta Materialia \textbf{49} (2001), 3463--3474. \href{https://doi.org/10.1016/S1359-6454(01)00255-5}{doi:10.1016/S1359-6454(01)00255-5}.
+
+\bibitem{Hoyt2009} J.~J.~Hoyt, \emph{Linear stability analysis of phase separation in nanoscale systems}, Acta Materialia \textbf{57} (2009), 1105--1111. \href{https://doi.org/10.1016/j.actamat.2008.10.044}{doi:10.1016/j.actamat.2008.10.044}.
+
+\bibitem{TangKarma2012} M.~Tang and A.~Karma, \emph{Surface modes of coherent spinodal decomposition}, Physical Review Letters \textbf{108} (2012), 265701. \href{https://doi.org/10.1103/PhysRevLett.108.265701}{doi:10.1103/PhysRevLett.108.265701}.
+
+\bibitem{ZhangTang2027} Y.~Zhang and M.~Tang, \emph{Effect of coherency stress on spinodal decomposition in nanoscale particles}, Acta Materialia \textbf{322} (2027), 122875. \href{https://doi.org/10.1016/j.actamat.2026.122875}{doi:10.1016/j.actamat.2026.122875}.
+
+\bibitem{Kolesnikova2018} A.~L.~Kolesnikova, M.~Yu.~Gutkin, S.~A.~Krasnitckii, A.~M.~Smirnov, M.~V.~Dorogov, V.~S.~Serebryakova, A.~E.~Romanov, and E.~C.~Aifantis, \emph{On the elastic description of a spherical {Janus} particle}, Reviews on Advanced Materials Science \textbf{57} (2018), 246--256. \href{https://doi.org/10.1515/rams-2018-0070}{doi:10.1515/rams-2018-0070}.
+
+\bibitem{Eshelby1957} J.~D.~Eshelby, \emph{The determination of the elastic field of an ellipsoidal inclusion, and related problems}, Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences \textbf{241} (1957), 376--396. \href{https://doi.org/10.1098/rspa.1957.0133}{doi:10.1098/rspa.1957.0133}.
+
+\bibitem{Khachaturyan1983} A.~G.~Khachaturyan, \emph{Theory of Structural Transformations in Solids}, John Wiley \& Sons, New York, 1983.
+
+\bibitem{LarcheCahn1973} F.~Larch{\'e} and J.~W.~Cahn, \emph{A linear theory of thermochemical equilibrium of solids under stress}, Acta Metallurgica \textbf{21} (1973), 1051--1063. \href{https://doi.org/10.1016/0001-6160(73)90021-7}{doi:10.1016/0001-6160(73)90021-7}.
+
+\bibitem{LarcheCahn1982} F.~C.~Larch{\'e} and J.~W.~Cahn, \emph{The effect of self-stress on diffusion in solids}, Acta Metallurgica \textbf{30} (1982), 1835--1845. \href{https://doi.org/10.1016/0001-6160(82)90023-2}{doi:10.1016/0001-6160(82)90023-2}.
+
+\bibitem{LarcheCahn1985} F.~C.~Larch{\'e} and J.~W.~Cahn, \emph{Overview no. 41: The interactions of composition and stress in crystalline solids}, Acta Metallurgica \textbf{33} (1985), 331--357. \href{https://doi.org/10.1016/0001-6160(85)90077-x}{doi:10.1016/0001-6160(85)90077-x}.
+
+\bibitem{Onuki1989} A.~Onuki, \emph{{Ginzburg--Landau} approach to elastic effects in the phase separation of solids}, Journal of the Physical Society of Japan \textbf{58} (1989), 3065--3068. \href{https://doi.org/10.1143/jpsj.58.3065}{doi:10.1143/jpsj.58.3065}.
+
+\bibitem{Onuki2002} A.~Onuki, \emph{Phase Transition Dynamics}, Cambridge University Press, 2002. \href{https://doi.org/10.1017/cbo9780511534874}{doi:10.1017/cbo9780511534874}.
+
+\bibitem{Fratzl1999} P.~Fratzl, O.~Penrose, and J.~L.~Lebowitz, \emph{Modeling of phase separation in alloys with coherent elastic misfit}, Journal of Statistical Physics \textbf{95} (1999), 1429--1503. \href{https://doi.org/10.1023/a:1004587425006}{doi:10.1023/a:1004587425006}.
+
+\bibitem{Garcke2003} H.~Garcke, \emph{On {Cahn--Hilliard} systems with elasticity}, Proceedings of the Royal Society of Edinburgh: Section A Mathematics \textbf{133} (2003), 307--331. \href{https://doi.org/10.1017/s0308210500002419}{doi:10.1017/s0308210500002419}.
+
+\bibitem{HashinShtrikman1963} Z.~Hashin and S.~Shtrikman, \emph{A variational approach to the theory of the elastic behaviour of multiphase materials}, Journal of the Mechanics and Physics of Solids \textbf{11} (1963), 127--140. \href{https://doi.org/10.1016/0022-5096(63)90060-7}{doi:10.1016/0022-5096(63)90060-7}.
+
+\bibitem{Levin1967} V.~M.~Levin, \emph{Thermal expansion coefficients of heterogeneous materials}, Mekhanika Tverdogo Tela \textbf{2} (1967), 88--94.
+
+\bibitem{Milton2002} G.~W.~Milton, \emph{The Theory of Composites}, Cambridge University Press, 2002. \href{https://doi.org/10.1017/cbo9780511613357}{doi:10.1017/cbo9780511613357}.
+
+\bibitem{SchwarzKhachaturyan1995} R.~B.~Schwarz and A.~G.~Khachaturyan, \emph{Thermodynamics of open two-phase systems with coherent interfaces}, Physical Review Letters \textbf{74} (1995), 2523--2526. \href{https://doi.org/10.1103/physrevlett.74.2523}{doi:10.1103/physrevlett.74.2523}.
+
+\bibitem{SongAhluwalia2008} J.~C.~W.~Song and R.~Ahluwalia, \emph{Critical size for phase separation in binary alloys: Role of elastic interactions and mechanical constraints}, Physical Review B \textbf{78} (2008), 064204. \href{https://doi.org/10.1103/physrevb.78.064204}{doi:10.1103/physrevb.78.064204}.
+
+\bibitem{BurchBazant2009} D.~Burch and M.~Z.~Bazant, \emph{Size-dependent spinodal and miscibility gaps for intercalation in nanoparticles}, Nano Letters \textbf{9} (2009), 3795--3800. \href{https://doi.org/10.1021/nl9019787}{doi:10.1021/nl9019787}.
+
+\bibitem{LiuMarkenscoffPaukshto1998} W.~Liu, X.~Markenscoff, and M.~Paukshto, \emph{The {Cosserat} spectrum theory in thermoelasticity and application to the problem of heat flow past a rigid spherical inclusion}, Journal of Applied Mechanics \textbf{65} (1998), 614--618. \href{https://doi.org/10.1115/1.2789102}{doi:10.1115/1.2789102}.
+
+\bibitem{Nowacki1986} W.~Nowacki, \emph{Thermoelasticity}, 2nd edition, Pergamon Press, Oxford, 1986.
+
+\bibitem{LiebLoss2001} E.~H.~Lieb and M.~Loss, \emph{Analysis}, Graduate Studies in Mathematics, vol.~14, American Mathematical Society, 2001. \href{https://doi.org/10.1090/gsm/014}{doi:10.1090/gsm/014}.
+
+\bibitem{BokowskiSperner1979} J.~Bokowski and J.~E.~Sperner, \emph{Zerlegung konvexer {K\"orper} durch minimale {Trennfl\"achen}}, Journal f{\"u}r die reine und angewandte Mathematik \textbf{311/312} (1979), 80--100. \href{https://doi.org/10.1515/crll.1979.311-312.80}{doi:10.1515/crll.1979.311-312.80}.
+
+\bibitem{KnupferKohnOtto2013} H.~Kn{\"u}pfer, R.~V.~Kohn, and F.~Otto, \emph{Nucleation barriers for the cubic-to-tetragonal phase transformation}, Communications on Pure and Applied Mathematics \textbf{66} (2013), 867--904. \href{https://doi.org/10.1002/cpa.21448}{doi:10.1002/cpa.21448}.
+
+\bibitem{KohnOtto2002} R.~V.~Kohn and F.~Otto, \emph{Upper bounds on coarsening rates}, Communications in Mathematical Physics \textbf{229} (2002), 375--395. \href{https://doi.org/10.1007/s00220-002-0693-4}{doi:10.1007/s00220-002-0693-4}.
+
+\bibitem{ContiNiethammerOtto2006} S.~Conti, B.~Niethammer, and F.~Otto, \emph{Coarsening rates in off-critical mixtures}, SIAM Journal on Mathematical Analysis \textbf{37} (2006), 1732--1741. \href{https://doi.org/10.1137/040620059}{doi:10.1137/040620059}.
+
+\bibitem{Weyl1940} H.~Weyl, \emph{The method of orthogonal projection in potential theory}, Duke Mathematical Journal \textbf{7} (1940), 411--444. \href{https://doi.org/10.1215/s0012-7094-40-00725-6}{doi:10.1215/s0012-7094-40-00725-6}.
+
+\bibitem{GilbargTrudinger2001} D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, Springer, Berlin, 2001. \href{https://doi.org/10.1007/978-3-642-61798-0}{doi:10.1007/978-3-642-61798-0}.
+
+\bibitem{Nitsche1981} J.~A.~Nitsche, \emph{On {Korn's} second inequality}, RAIRO. Analyse num{\'e}rique \textbf{15} (1981), 237--248. \href{https://doi.org/10.1051/m2an/1981150302371}{doi:10.1051/m2an/1981150302371}.
+
+\bibitem{Brezis2011} H.~Brezis, \emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations}, Springer, New York, 2011. \href{https://doi.org/10.1007/978-0-387-70914-7}{doi:10.1007/978-0-387-70914-7}.
+
+\bibitem{Evans2010} L.~C.~Evans, \emph{Partial Differential Equations}, 2nd edition, Graduate Studies in Mathematics, vol.~19, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Stein1970} E.~M.~Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem{Grisvard1985} P.~Grisvard, \emph{Elliptic Problems in Nonsmooth Domains}, Pitman, Boston, 1985. \href{https://doi.org/10.1137/1.9781611972030}{doi:10.1137/1.9781611972030}.
+
+\bibitem{AdamsFournier2003} R.~A.~Adams and J.~J.~F.~Fournier, \emph{Sobolev Spaces}, 2nd edition, Academic Press, Amsterdam, 2003.
+
+\bibitem{Olver2010} F.~W.~J.~Olver, D.~W.~Lozier, R.~F.~Boisvert, and C.~W.~Clark (eds.), \emph{{NIST} Handbook of Mathematical Functions}, Cambridge University Press, Cambridge, 2010.
+
+\bibitem{Ros2005} A.~Ros, \emph{The isoperimetric problem}, in: \emph{Global Theory of Minimal Surfaces}, Clay Mathematics Proceedings, vol.~2, American Mathematical Society, Providence, RI, 2005, pp.~175--209.
+
+\bibitem{Maggi2012} F.~Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems: An Introduction to Geometric Measure Theory}, Cambridge University Press, Cambridge, 2012. \href{https://doi.org/10.1017/CBO9781139108133}{doi:10.1017/CBO9781139108133}.
+
+\bibitem{Ciarlet2021} P.~G.~Ciarlet, \emph{Mathematical Elasticity: Three-Dimensional Elasticity}, Society for Industrial and Applied Mathematics, 2021. \href{https://doi.org/10.1137/1.9781611976786}{doi:10.1137/1.9781611976786}.
+
+\bibitem{Meethong2007AFM} N.~Meethong, H.-Y.~S.~Huang, S.~A.~Speakman, W.~C.~Carter, and Y.-M.~Chiang, \emph{Strain accommodation during phase transformations in olivine-based cathodes as a materials selection criterion for high-power rechargeable batteries}, Advanced Functional Materials \textbf{17} (2007), 1115--1123. \href{https://doi.org/10.1002/adfm.200600938}{doi:10.1002/adfm.200600938}.
+
+\bibitem{MaxischCeder2006} T.~Maxisch and G.~Ceder, \emph{Elastic properties of olivine {$\mathrm{Li}_x\mathrm{FePO}_4$} from first principles}, Physical Review B \textbf{73} (2006), 174112. \href{https://doi.org/10.1103/physrevb.73.174112}{doi:10.1103/physrevb.73.174112}.
+
+\bibitem{Brunetti2011} G.~Brunetti, D.~Robert, P.~Bayle-Guillemaud, J.~L.~Rouvi{\`e}re, E.~F.~Rauch, J.~F.~Martin, J.~F.~Colin, F.~Bertin, and C.~Cayron, \emph{Confirmation of the domino-cascade model by {$\mathrm{LiFePO}_4$/$\mathrm{FePO}_4$} precession electron diffraction}, Chemistry of Materials \textbf{23} (2011), 4515--4524. \href{https://doi.org/10.1021/cm201783z}{doi:10.1021/cm201783z}.
+
+\bibitem{Prikhodko1999} S.~V.~Prikhodko, H.~Yang, A.~J.~Ardell, J.~D.~Carnes, and D.~G.~Isaak, \emph{Temperature and composition dependence of the elastic constants of {$\mathrm{Ni}_3\mathrm{Al}$}}, Metallurgical and Materials Transactions A \textbf{30} (1999), 2403--2408. \href{https://doi.org/10.1007/s11661-999-0248-9}{doi:10.1007/s11661-999-0248-9}.
+
+\bibitem{Alers1960} G.~A.~Alers, J.~R.~Neighbours, and H.~Sato, \emph{Temperature dependent magnetic contributions to the high field elastic constants of nickel and an {Fe--Ni} alloy}, Journal of Physics and Chemistry of Solids \textbf{13} (1960), 40--55. \href{https://doi.org/10.1016/0022-3697(60)90125-6}{doi:10.1016/0022-3697(60)90125-6}.
+
+\bibitem{LedbetterReed1973} H.~M.~Ledbetter and R.~P.~Reed, \emph{Elastic properties of metals and alloys, {I}. {Iron}, nickel, and iron--nickel alloys}, Journal of Physical and Chemical Reference Data \textbf{2} (1973), 531--618. \href{https://doi.org/10.1063/1.3253127}{doi:10.1063/1.3253127}.
+
+\bibitem{ChenSongRichardson2006} G.~Chen, X.~Song, and T.~J.~Richardson, \emph{Electron microscopy study of the {$\mathrm{LiFePO}_4$} to {$\mathrm{FePO}_4$} phase transition}, Electrochemical and Solid-State Letters \textbf{9} (2006), A295--A298. \href{https://doi.org/10.1149/1.2192695}{doi:10.1149/1.2192695}.
+
+\bibitem{Rayne1960} J.~A.~Rayne, \emph{Elastic constants of {Palladium} from 4.2--300$^\circ${K}}, Physical Review \textbf{118} (1960), 1545--1549. \href{https://doi.org/10.1103/physrev.118.1545}{doi:10.1103/physrev.118.1545}.
+
+\bibitem{GoldingMossAverbach1967} B.~Golding, S.~C.~Moss, and B.~L.~Averbach, \emph{Composition and pressure dependence of the elastic constants of gold--nickel alloys}, Physical Review \textbf{158} (1967), 637--646. \href{https://doi.org/10.1103/physrev.158.637}{doi:10.1103/physrev.158.637}.
+
+\bibitem{OvertonGaffney1955} W.~C.~Overton and J.~Gaffney, \emph{Temperature variation of the elastic constants of cubic elements. {I. Copper}}, Physical Review \textbf{98} (1955), 969--977. \href{https://doi.org/10.1103/physrev.98.969}{doi:10.1103/physrev.98.969}.
+
+\bibitem{KammAlers1964} G.~N.~Kamm and G.~A.~Alers, \emph{Low-temperature elastic moduli of aluminum}, Journal of Applied Physics \textbf{35} (1964), 327--330. \href{https://doi.org/10.1063/1.1713309}{doi:10.1063/1.1713309}.
+
+\end{thebibliography}
+
+\end{document}

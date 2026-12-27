@@ -1,0 +1,25 @@
+# No Misfit Strain, However Large, Can Stop Spinodal Decomposition in a Large Enough Free-Standing Crystal
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-27)  
+**Permanent record:** https://mathpreprints.org/QLDCC.HDSVR  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25673936  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25673935
+
+## Abstract
+
+When a solid separates into two phases on one coherent crystal lattice, the misfit between the phases costs elastic energy. In an unbounded isotropic solid with equal misfit in all directions this energy depends only on the variance of the composition (Bitter, Crum, Cahn), and a large misfit can suppress spinodal decomposition altogether. We study finite bodies with a free surface, in three-dimensional linear elasticity with a misfit strain proportional to the composition. A composition that varies linearly in space costs no elastic energy, whatever the shape of the body and whatever its elastic constants. Therefore the misfit, however large, can raise the critical size for spinodal decomposition at most by a factor that depends only on the shape and on the gradient energy. For a ball with isotropic gradient energy the increase is at most 7.43 percent, and for isotropic elasticity and equal misfit in all directions we derive the exact equation for its threshold. In this isotropic case the strain cannot be removed completely, however: every two-phase pattern in a ball keeps at least the fraction 19(1 − ν)/(64(7 + 5ν)) of the Bitter–Crum energy, where ν is Poisson's ratio. The proof starts from an exact splitting of the isotropic energy on every bounded Lipschitz domain, by which only the harmonic part of the composition can relax at the surface. We determine this relaxation for half-spaces, balls and spherical cavities, prove bounds for anisotropic and two-phase crystals, and show for stiffness independent of composition that the uniform state attracts every energy-dissipating solution of the Cahn–Hilliard–Larché equations exponentially fast, if the second derivative of the chemical energy stays above the negative of the threshold at all admissible compositions.
+
+## Contents
+
+- `paper/coherent_phase_separation_in_finite_solids_v1.pdf`: the paper (v1, 35 pages).
+- `paper/coherent_phase_separation_in_finite_solids_v1.tex`: its LaTeX source.
+- `paper/fig3_spinodal_ceiling_and_bathtub.pdf, paper/fig1_curvature_dichotomy.pdf, paper/fig2_3d_fem_janus_splitting.pdf, paper/fig4_gpu_chl_and_materials.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
