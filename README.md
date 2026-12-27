@@ -12,7 +12,9 @@ When a solid separates into two phases on one coherent crystal lattice, the misf
 
 ## Lean 4 Verification
 
-Lean source link (when available): https://github.com/david44hello/paper_coherent_phase_separation_finite_solids/tree/main/lean
+Lean 4 source: https://github.com/david44hello/paper_coherent_phase_separation_finite_solids/tree/main/lean (checked with lake comparator and nanoda).
+
+Partial formalization covering parts of Theorems 1 to 6, Corollary 1, and the rank-1 remark of the paper (31 mapped theorems in `lean/CLAIM_MAP.tsv`: 16 without external literature interfaces—four taking paper-derived scalar bounds as explicit hypotheses—and 15 conditional on explicit typed interfaces, using only standard Lean axioms; 5 unmapped rows). For the three compared theorems from Theorem 1 (1)–(2) in `lean/RegistryChallenge.lean`, concrete `H02Space D` and distributional `harmonicBergman D` are constructed in Lean and only the cited `ElasticSobolevSetup` interface is assumed (no steps of this paper's own proof are assumed in the compared three); the remaining 28 proved library theorems stay in `lean/CoherentPhaseLaw/Paper/Statements.lean` and include six library-only interfaces and scalar hypotheses packaging cited literature results together with openly disclosed steps of this paper's own proof (see [`lean/README.md`](lean/README.md) for the complete list of scope exceptions and assumptions).
 
 ## Contents
 
