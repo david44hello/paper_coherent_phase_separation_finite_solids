@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-27 06:23:21 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `b9b3c7ed55dadb386fc86db040041b1f9290a7db712640bb8cbdc19d7fbe48ca`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-27 06:23:15 UTC** (signed by DigiCert, serial `0xF83B1A96766F32FBA748277166F39FFA`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-27 06:23 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981802 at 2026-12-27 06:59:39 UTC** (block hash `000000000000000000006b774861c1062bc142dda6f87fac8aab99754bdb54fd`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -44,7 +44,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `b9b3c7ed55dadb386fc86db040041b1f9290a7db712640bb8cbdc19d7fbe48ca`) at **`2026-12-27 06:23:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b9b3c7ed55dadb386fc86db040041b1f9290a7db712640bb8cbdc19d7fbe48ca`) — **Pending Bitcoin confirmation — submitted 2026-12-27 06:23 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b9b3c7ed55dadb386fc86db040041b1f9290a7db712640bb8cbdc19d7fbe48ca`) — **Confirmed in Bitcoin block #981802 at `2026-12-27 06:59:39 UTC`** (block `000000000000000000006b774861c1062bc142dda6f87fac8aab99754bdb54fd`).
 
 ## Public Links & Third-Party Web Archives
 - **GitHub:** https://github.com/david44hello/paper_coherent_phase_separation_finite_solids/releases/tag/v1.01
