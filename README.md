@@ -26,6 +26,7 @@ When a solid separates into two phases on one coherent crystal lattice, the misf
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
+- **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](timestamps/v1.01/SHA256SUMS.txt) (27 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 06:23:15 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 06:23 UTC`)
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 02:59:27 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981784** (`2026-12-27 03:17:11 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
