@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CoherentPhaseLaw.theorem1_part1",
+    "CoherentPhaseLaw.theorem1_part2",
+    "CoherentPhaseLaw.theorem1_part2_bulk_ebc"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
