@@ -1,8 +1,9 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import CoherentPhaseLaw.Defs
 public import CoherentPhaseLaw.Proofs.LinearElasticity
+public import CoherentPhaseLaw.Proofs.SobolevH02
 public import CoherentPhaseLaw.Proofs.Theorem3Affine
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
@@ -32,7 +33,7 @@ equipped with `ElasticSobolevSetup`, `H02BeltramiSetup`, `NewtonianZeroExtInput`
 namespace CoherentPhaseLaw.Proofs.Theorem1
 
 open scoped BigOperators Matrix
-open MeasureTheory CoherentPhaseLaw.Inputs CoherentPhaseLaw.Proofs
+open MeasureTheory CoherentPhaseLaw.Inputs CoherentPhaseLaw.Proofs CoherentPhaseLaw.Proofs.SobolevH02
 
 /-! ## 1. Step 1.2: Closed-Range Identity `range Δ = ℋ(Ω)ᗮ` (Proved in Lean from Mathlib!) -/
 
@@ -92,7 +93,7 @@ theorem isClosed_range_laplL2 {D : BoundedDomain} {E : ElasticSobolevSetup D}
 /-- The orthogonal complement of `Δ(H₀²(Ω))` is exactly the harmonic Bergman subspace `ℋ(Ω)`. -/
 theorem orthogonal_range_laplL2_eq_harmonicBergman {D : BoundedDomain} {E : ElasticSobolevSetup D}
     (H : H02BeltramiSetup D E) :
-    (LinearMap.range H.laplL2.toLinearMap)ᗮ = harmonicBergman H := by
+    (LinearMap.range H.laplL2.toLinearMap)ᗮ = harmonicBergmanInternal H := by
   ext h
   simp only [Submodule.mem_orthogonal, LinearMap.mem_range, ContinuousLinearMap.coe_coe,
     forall_exists_index, forall_apply_eq_imp_iff]
@@ -114,9 +115,9 @@ theorem orthogonal_range_laplL2_eq_harmonicBergman {D : BoundedDomain} {E : Elas
 Every `c_bulk ∈ ℋ(Ω)ᗮ` has a unique clamped Sobolev potential `ψ ∈ H₀²(Ω)` with `Δψ = c_bulk`. -/
 theorem existsUnique_beltrami_potential {D : BoundedDomain} {E : ElasticSobolevSetup D}
     (H : H02BeltramiSetup D E) (c_bulk : L2Dom D.Ω)
-    (hc : c_bulk ∈ (harmonicBergman H)ᗮ) :
+    (hc : c_bulk ∈ (harmonicBergmanInternal H)ᗮ) :
     ∃! ψ : H.H02, H.laplL2 ψ = c_bulk := by
-  have hrange : LinearMap.range H.laplL2.toLinearMap = (harmonicBergman H)ᗮ := by
+  have hrange : LinearMap.range H.laplL2.toLinearMap = (harmonicBergmanInternal H)ᗮ := by
     rw [← orthogonal_range_laplL2_eq_harmonicBergman H]
     have hcl := isClosed_range_laplL2 H
     have hcc : ((LinearMap.range H.laplL2.toLinearMap)ᗮ)ᗮ =
@@ -198,7 +199,7 @@ lemma frobInner_sq_le (A B : Mat3) :
 
 /-- Proved integrability of the Beltrami stress pairing `((Δψ)I - ∇²ψ) : ε(v)` from
 `L²` measurability and integrability of `H.hess ψ` and `E.symmGrad v`. -/
-lemma _root_.CoherentPhaseLaw.Inputs.H02BeltramiSetup.beltrami_pairing_integrable {D : BoundedDomain} {E : ElasticSobolevSetup D}
+lemma _root_.CoherentPhaseLaw.Proofs.SobolevH02.H02BeltramiSetup.beltrami_pairing_integrable {D : BoundedDomain} {E : ElasticSobolevSetup D}
     (H : H02BeltramiSetup D E) (ψ : H.H02) (v : E.V) :
     Integrable (fun x => frobInner (matTrace (H.hess ψ x) • (1 : Mat3) - H.hess ψ x) (E.symmGrad v x))
       (volume.restrict D.Ω) := by
@@ -438,10 +439,10 @@ theorem elastIso_uniformlyCoercive (Ω : Set Vec3) {Y ν : ℝ}
 For any `c_bulk ∈ ℋ(Ω)ᗮ`, there is a unique `ψ ∈ H₀²(Ω)` with `Δψ = c_bulk`, and the explicit
 displacement `u_bulk = η(1+ν)/(1-ν) ∇ψ ∈ E.V` satisfies the exact Beltrami stress formula,
 weak traction-free equilibrium, and exact bulk energy `Efree[c_bulk] = (η² Y / (1 - ν)) ‖c_bulk‖²`. -/
-theorem theorem1_part1_beltrami_bulk {D : BoundedDomain} {E : ElasticSobolevSetup D}
+theorem theorem1_part1_beltrami_bulk_aux {D : BoundedDomain} {E : ElasticSobolevSetup D}
     (H : H02BeltramiSetup D E) {Y ν η : ℝ}
     (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
-    (c_bulk : L2Dom D.Ω) (hc_bulk : c_bulk ∈ (harmonicBergman H)ᗮ) :
+    (c_bulk : L2Dom D.Ω) (hc_bulk : c_bulk ∈ (harmonicBergmanInternal H)ᗮ) :
     ∃! ψ : H.H02, H.laplL2 ψ = c_bulk ∧
       ∃ u_bulk : E.V,
         (∀ᵐ x ∂(volume.restrict D.Ω),
@@ -523,7 +524,7 @@ lemma cAff_memLp (D : BoundedDomain) (a₀ : ℝ) (g x₀ : Vec3) :
 /-- Every affine function lies in the harmonic Bergman space `ℋ(Ω)` (proved directly from
 `uAff` and compact-support Beltrami integration by parts). -/
 theorem affineSubspace_le_harmonicBergman {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) : affineSubspace D ≤ harmonicBergman H := by
+    (H : H02BeltramiSetup D E) : affineSubspace D ≤ harmonicBergmanInternal H := by
   rintro f ⟨a₀, g, hf⟩ φ hφ
   have hcont : ContinuousOn (uAffJacobian (1 : Mat3) a₀ g 0) (closure D.Ω) := by
     have hfull : Continuous (uAffJacobian (1 : Mat3) a₀ g 0) := by
@@ -588,29 +589,29 @@ theorem finiteDimensional_affineSubspace (D : BoundedDomain) :
 
 /-- **Canonical Three-Way Orthogonal Decomposition** (`L²(Ω) = Aff(Ω) ⊕⊥ (ℋ(Ω) ∩ Aff(Ω)ᗮ) ⊕⊥ ℋ(Ω)ᗮ`):
 Every `c ∈ L²(Ω)` has a unique orthogonal decomposition `c = c_aff + c_harm_perp + c_bulk`. -/
-theorem existsUnique_three_way_decomposition {D : BoundedDomain} {E : ElasticSobolevSetup D}
+theorem existsUnique_three_way_decomposition_aux {D : BoundedDomain} {E : ElasticSobolevSetup D}
     (H : H02BeltramiSetup D E) (c : L2Dom D.Ω) :
     ∃! p : L2Dom D.Ω × L2Dom D.Ω × L2Dom D.Ω,
       p.1 ∈ affineSubspace D ∧
-      p.2.1 ∈ harmonicBergman H ⊓ (affineSubspace D)ᗮ ∧
-      p.2.2 ∈ (harmonicBergman H)ᗮ ∧
+      p.2.1 ∈ harmonicBergmanInternal H ⊓ (affineSubspace D)ᗮ ∧
+      p.2.2 ∈ (harmonicBergmanInternal H)ᗮ ∧
       c = p.1 + p.2.1 + p.2.2 := by
   have : FiniteDimensional ℝ (affineSubspace D) := finiteDimensional_affineSubspace D
   have hcl_aff : IsClosed (affineSubspace D : Set (L2Dom D.Ω)) :=
     Submodule.isClosed_of_finiteDimensional _
-  have hcl_harm : IsClosed (harmonicBergman H : Set (L2Dom D.Ω)) := by
+  have hcl_harm : IsClosed (harmonicBergmanInternal H : Set (L2Dom D.Ω)) := by
     rw [← orthogonal_range_laplL2_eq_harmonicBergman H]
     exact Submodule.isClosed_orthogonal _
   have : CompleteSpace (affineSubspace D) := hcl_aff.completeSpace_coe
-  have : CompleteSpace (harmonicBergman H) := hcl_harm.completeSpace_coe
+  have : CompleteSpace (harmonicBergmanInternal H) := hcl_harm.completeSpace_coe
   obtain ⟨c_harm, hc_harm, c_bulk, hc_bulk, hsplit1⟩ :=
-    Submodule.exists_add_mem_mem_orthogonal (K := harmonicBergman H) c
+    Submodule.exists_add_mem_mem_orthogonal (K := harmonicBergmanInternal H) c
   obtain ⟨c_aff, hc_aff, c_hp, hc_hp_orth, hsplit2⟩ :=
     Submodule.exists_add_mem_mem_orthogonal (K := affineSubspace D) c_harm
-  have hc_hp_harm : c_hp ∈ harmonicBergman H := by
+  have hc_hp_harm : c_hp ∈ harmonicBergmanInternal H := by
     have heq : c_hp = c_harm - c_aff := eq_sub_of_add_eq' hsplit2.symm
     rw [heq]
-    exact (harmonicBergman H).sub_mem hc_harm (affineSubspace_le_harmonicBergman H hc_aff)
+    exact (harmonicBergmanInternal H).sub_mem hc_harm (affineSubspace_le_harmonicBergman H hc_aff)
   refine ⟨(c_aff, c_hp, c_bulk),
     ⟨hc_aff, ⟨hc_hp_harm, hc_hp_orth⟩, hc_bulk, by rw [hsplit1, hsplit2]⟩, ?_⟩
   rintro ⟨a', hp', b'⟩ ⟨ha', ⟨hhp', hhp'_orth⟩, hb', hsum'⟩
@@ -618,13 +619,13 @@ theorem existsUnique_three_way_decomposition {D : BoundedDomain} {E : ElasticSob
     rw [sub_eq_sub_iff_add_eq_add]
     have h1 : c_aff + c_hp + c_bulk = a' + hp' + b' := by rw [← hsplit2, ← hsplit1, hsum']
     rw [h1, add_comm (a' + hp') b']
-  have hmem_H : b' - c_bulk ∈ harmonicBergman H := by
+  have hmem_H : b' - c_bulk ∈ harmonicBergmanInternal H := by
     rw [← hdiff_b]
-    exact (harmonicBergman H).sub_mem
-      ((harmonicBergman H).add_mem (affineSubspace_le_harmonicBergman H hc_aff) hc_hp_harm)
-      ((harmonicBergman H).add_mem (affineSubspace_le_harmonicBergman H ha') hhp')
-  have hmem_Ho : b' - c_bulk ∈ (harmonicBergman H)ᗮ :=
-    (harmonicBergman H)ᗮ.sub_mem hb' hc_bulk
+    exact (harmonicBergmanInternal H).sub_mem
+      ((harmonicBergmanInternal H).add_mem (affineSubspace_le_harmonicBergman H hc_aff) hc_hp_harm)
+      ((harmonicBergmanInternal H).add_mem (affineSubspace_le_harmonicBergman H ha') hhp')
+  have hmem_Ho : b' - c_bulk ∈ (harmonicBergmanInternal H)ᗮ :=
+    (harmonicBergmanInternal H)ᗮ.sub_mem hb' hc_bulk
   have hb_eq : b' = c_bulk := by
     have h0 : inner ℝ (b' - c_bulk) (b' - c_bulk) = 0 :=
       (Submodule.mem_orthogonal _ _).mp hmem_Ho _ hmem_H
@@ -657,8 +658,8 @@ theorem theorem1_part2_pythagorean_splitting {D : BoundedDomain} {E : ElasticSob
     (H : H02BeltramiSetup D E) {Y ν η : ℝ}
     (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
     (a₀ : ℝ) (g x₀ : Vec3)
-    (c_harm : L2Dom D.Ω) (hc_harm : c_harm ∈ harmonicBergman H)
-    (c_bulk : L2Dom D.Ω) (hc_bulk : c_bulk ∈ (harmonicBergman H)ᗮ)
+    (c_harm : L2Dom D.Ω) (hc_harm : c_harm ∈ harmonicBergmanInternal H)
+    (c_bulk : L2Dom D.Ω) (hc_bulk : c_bulk ∈ (harmonicBergmanInternal H)ᗮ)
     (c : Vec3 → ℝ)
     (hc_decomp : c =ᵐ[volume.restrict D.Ω]
       fun x => cAff a₀ g x₀ x + (c_harm : Vec3 → ℝ) x + (c_bulk : Vec3 → ℝ) x) :
@@ -676,7 +677,7 @@ theorem theorem1_part2_pythagorean_splitting {D : BoundedDomain} {E : ElasticSob
   obtain ⟨u_harm, hu_harm, _⟩ :=
     existsUnique_tractionFree_equilibrium E hC h1sym (Lp.memLp c_harm)
   obtain ⟨ψ, ⟨hψ, u_bulk, hu_bulk_grad, hstress_bulk, hu_bulk_eq, hE_bulk⟩, _⟩ :=
-    theorem1_part1_beltrami_bulk H hY hνlo hνhi c_bulk hc_bulk
+    theorem1_part1_beltrami_bulk_aux H hY hνlo hνhi c_bulk hc_bulk
   -- `c_aff` is MemLp 2 on bounded `D.Ω`
   have hc_aff_memLp : MemLp (cAff a₀ g x₀) 2 (volume.restrict D.Ω) := cAff_memLp D a₀ g x₀
   have hc_memLp : MemLp c 2 (volume.restrict D.Ω) :=
@@ -810,25 +811,65 @@ theorem theorem1_part2_pythagorean_splitting {D : BoundedDomain} {E : ElasticSob
     integral_const_mul]
   linarith
 
-/-- **Theorem 1(2) (Canonical Three-Way Orthogonal Decomposition and Pythagorean Splitting):**
-For every `c : L2Dom D.Ω`, there is a unique orthogonal decomposition `c = c_aff + c_harm_perp + c_bulk`
-into `affineSubspace D`, `harmonicBergman H ⊓ (affineSubspace D)ᗮ`, and `(harmonicBergman H)ᗮ`,
-and the free elastic energy splits with zero cross-terms:
-`Efree[c] = bcModulus Y ν η * ‖c_bulk‖² + Efree[c_harm_perp]`. -/
-theorem theorem1_part2_canonical {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) {Y ν η : ℝ}
-    (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
+/-- **Theorem 1(1) (Concrete `H₀²(Ω)` Beltrami Representation of Bulk Modes):** -/
+theorem theorem1_part1_beltrami_bulk {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    {Y ν η : ℝ} (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
+    (c_bulk : L2Dom D.Ω) (hc_bulk : c_bulk ∈ (harmonicBergman D)ᗮ) :
+    ∃! ψ : H02Space D, laplH02 D ψ = c_bulk ∧
+      ∃ u_bulk : E.V,
+        (∀ᵐ x ∂(volume.restrict D.Ω),
+          E.symmGrad u_bulk x = (η * (1 + ν) / (1 - ν)) • hessH02 D ψ x) ∧
+        (∀ᵐ x ∂(volume.restrict D.Ω),
+          (elastIso Y ν).apply (E.symmGrad u_bulk x - (c_bulk : Vec3 → ℝ) x • (η • (1 : Mat3))) =
+            (-(η * Y / (1 - ν))) • (matTrace (hessH02 D ψ x) • (1 : Mat3) - hessH02 D ψ x)) ∧
+        (∀ v : E.V,
+          ∫ x in D.Ω, (elastIso Y ν).pairing
+            (E.symmGrad u_bulk x - (c_bulk : Vec3 → ℝ) x • (η • (1 : Mat3))) (E.symmGrad v x) = 0) ∧
+        Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c_bulk : Vec3 → ℝ) =
+          bcModulus Y ν η * ‖c_bulk‖ ^ 2 := by
+  let H := mkH02BeltramiSetup D E
+  have hhb : harmonicBergmanInternal H = harmonicBergman D := mkH02BeltramiSetup_harmonicBergman D E
+  have hc_bulk' : c_bulk ∈ (harmonicBergmanInternal H)ᗮ := by rwa [hhb]
+  obtain ⟨ψ, ⟨hψ, u_bulk, hgrad, hstress, hweq, henergy⟩, huniq⟩ :=
+    theorem1_part1_beltrami_bulk_aux H hY hνlo hνhi c_bulk hc_bulk'
+  refine ⟨ψ, ⟨hψ, u_bulk, ?_, ?_, hweq, henergy⟩, fun ψ' hψ' => ?_⟩
+  · filter_upwards [hgrad, mkH02BeltramiSetup_hess_ae D E ψ] with x hx1 hx2
+    rw [hx1, hx2]
+  · filter_upwards [hstress, mkH02BeltramiSetup_hess_ae D E ψ] with x hx1 hx2
+    rw [hx1, hx2]
+  · exact laplL2_injective H (hψ'.1.trans hψ.symm)
+
+theorem existsUnique_three_way_decomposition {D : BoundedDomain} (E : ElasticSobolevSetup D)
     (c : L2Dom D.Ω) :
     ∃! p : L2Dom D.Ω × L2Dom D.Ω × L2Dom D.Ω,
       p.1 ∈ affineSubspace D ∧
-      p.2.1 ∈ harmonicBergman H ⊓ (affineSubspace D)ᗮ ∧
-      p.2.2 ∈ (harmonicBergman H)ᗮ ∧
+      p.2.1 ∈ harmonicBergman D ⊓ (affineSubspace D)ᗮ ∧
+      p.2.2 ∈ (harmonicBergman D)ᗮ ∧
+      c = p.1 + p.2.1 + p.2.2 := by
+  let H := mkH02BeltramiSetup D E
+  rw [← mkH02BeltramiSetup_harmonicBergman D E]
+  exact existsUnique_three_way_decomposition_aux H c
+
+/-- **Theorem 1(2) (Canonical Three-Way Orthogonal Decomposition and Pythagorean Splitting):**
+For every `c : L2Dom D.Ω`, there is a unique orthogonal decomposition `c = c_aff + c_harm_perp + c_bulk`
+into `affineSubspace D`, `harmonicBergman D ⊓ (affineSubspace D)ᗮ`, and `(harmonicBergman D)ᗮ`,
+and the free elastic energy splits with zero cross-terms:
+`Efree[c] = bcModulus Y ν η * ‖c_bulk‖² + Efree[c_harm_perp]`. -/
+theorem theorem1_part2_canonical {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    {Y ν η : ℝ} (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
+    (c : L2Dom D.Ω) :
+    ∃! p : L2Dom D.Ω × L2Dom D.Ω × L2Dom D.Ω,
+      p.1 ∈ affineSubspace D ∧
+      p.2.1 ∈ harmonicBergman D ⊓ (affineSubspace D)ᗮ ∧
+      p.2.2 ∈ (harmonicBergman D)ᗮ ∧
       c = p.1 + p.2.1 + p.2.2 ∧
       Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c : Vec3 → ℝ) =
         bcModulus Y ν η * ‖p.2.2‖ ^ 2 +
         Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (p.2.1 : Vec3 → ℝ) := by
+  let H := mkH02BeltramiSetup D E
+  rw [← mkH02BeltramiSetup_harmonicBergman D E]
   obtain ⟨⟨c_aff, c_hp, c_bulk⟩, ⟨hc_aff, ⟨hc_hp_harm, hc_hp_orth⟩, hc_bulk, hsum⟩, huniq⟩ :=
-    existsUnique_three_way_decomposition H c
+    existsUnique_three_way_decomposition_aux H c
   obtain ⟨a₀, g, haff_ae⟩ := hc_aff
   have hc_decomp : (c : Vec3 → ℝ) =ᵐ[volume.restrict D.Ω]
       fun x => cAff a₀ g 0 x + (c_hp : Vec3 → ℝ) x + (c_bulk : Vec3 → ℝ) x := by
@@ -866,19 +907,18 @@ theorem newtonian_trial_energy_density (Y ν η : ℝ)
   field_simp [h2]
   ring
 
-/-- **Step 1.5 Elasticity Calculation in Lean:** From `NewtonianZeroExtInput D E H`,
+/-- **Step 1.5 Elasticity Calculation in Lean:** From `NewtonianZeroExtInput D E`,
 constructs the scaled trial displacement `v₀ = (η(1+ν)/(1-ν)) • u_w ∈ E.V` and proves
 `strainEnergy(v₀) + (η² Y (1 + ν) / (2 (1 - ν)²)) E_hess_ext = bcModulus Y ν η * ‖f‖²`. -/
-theorem newtonian_elastic_energy_split {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) {Y ν η : ℝ}
-    (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
-    (N : NewtonianZeroExtInput D E H) (f : L2Dom D.Ω) :
+theorem newtonian_elastic_energy_split {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    {Y ν η : ℝ} (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
+    (N : NewtonianZeroExtInput D E) (f : L2Dom D.Ω) :
     ∃ (v₀ : E.V) (E_hess_ext : ℝ),
       0 ≤ E_hess_ext ∧
       strainEnergy D.Ω (fun _ => elastIso Y ν) (η • (1 : Mat3)) (f : Vec3 → ℝ) (E.symmGrad v₀) +
         (η ^ 2 * Y * (1 + ν) / (2 * (1 - ν) ^ 2)) * E_hess_ext =
         bcModulus Y ν η * ‖f‖ ^ 2 ∧
-      (IsConnected (closure D.Ω)ᶜ → E_hess_ext = 0 → ∃ w : H.H02, H.laplL2 w = f) := by
+      (IsConnected (closure D.Ω)ᶜ → E_hess_ext = 0 → ∃ w : H02Space D, laplH02 D w = f) := by
   have h1 : 1 + ν ≠ 0 := by linarith
   have h2 : 1 - ν ≠ 0 := by linarith
   have h3 : 1 - 2 * ν ≠ 0 := by linarith
@@ -913,20 +953,20 @@ theorem newtonian_elastic_energy_split {D : BoundedDomain} {E : ElasticSobolevSe
   ring
 
 /-- **Theorem 1(3)–(4) (Universal Upper Bound and Connected-Complement Bitter–Crum Rigidity):** -/
-theorem theorem1_part3_and_part4 {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) {Y ν η : ℝ}
-    (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2) (hη : η ≠ 0)
-    (N : NewtonianZeroExtInput D E H)
+theorem theorem1_part3_and_part4 {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    {Y ν η : ℝ} (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2) (hη : η ≠ 0)
+    (N : NewtonianZeroExtInput D E)
     (c₀ : L2Dom D.Ω) :
     Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c₀ : Vec3 → ℝ) ≤
       bcModulus Y ν η * ‖c₀‖ ^ 2 ∧
     (IsConnected (closure D.Ω)ᶜ →
       (Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c₀ : Vec3 → ℝ) =
-        bcModulus Y ν η * ‖c₀‖ ^ 2 ↔ c₀ ∈ (harmonicBergman H)ᗮ)) := by
+        bcModulus Y ν η * ‖c₀‖ ^ 2 ↔ c₀ ∈ (harmonicBergman D)ᗮ)) := by
+  let H := mkH02BeltramiSetup D E
   have hC := elastIso_uniformlyCoercive D.Ω hY hνlo hνhi
   have h1sym : (η • (1 : Mat3)).IsSymm := Matrix.isSymm_one.smul η
   obtain ⟨v₀, E_hess_ext, hE_nn, hsplit, hzero_ext⟩ :=
-    newtonian_elastic_energy_split H hY hνlo hνhi N c₀
+    newtonian_elastic_energy_split E hY hνlo hνhi N c₀
   have hcoef_pos : 0 < η ^ 2 * Y * (1 + ν) / (2 * (1 - ν) ^ 2) := by
     have hη2 : 0 < η ^ 2 := sq_pos_of_ne_zero hη
     have h1p : 0 < 1 + ν := by linarith
@@ -951,6 +991,8 @@ theorem theorem1_part3_and_part4 {D : BoundedDomain} {E : ElasticSobolevSetup D}
     have hE_hess_zero : E_hess_ext = 0 :=
       (mul_eq_zero.mp hprod0).resolve_left (ne_of_gt hcoef_pos)
     obtain ⟨w, hw⟩ := hzero_ext hconn hE_hess_zero
+    rw [← mkH02BeltramiSetup_harmonicBergman D E]
+    change c₀ ∈ (harmonicBergmanInternal H)ᗮ
     rw [← hw]
     rw [← orthogonal_range_laplL2_eq_harmonicBergman H]
     rw [Submodule.mem_orthogonal]
@@ -960,7 +1002,7 @@ theorem theorem1_part3_and_part4 {D : BoundedDomain} {E : ElasticSobolevSetup D}
     exact hu (H.laplL2 w) ⟨w, rfl⟩
   · intro hbulk
     obtain ⟨ψ, ⟨_, _, _, _, _, henergy⟩, _⟩ :=
-      theorem1_part1_beltrami_bulk H hY hνlo hνhi c₀ hbulk
+      theorem1_part1_beltrami_bulk E hY hνlo hνhi c₀ hbulk
     exact henergy
 
 /-- **Theorem 1(2) Radial Core-Shell Rigidity Corollary (via Weyl's Mean-Value Identity):**
@@ -968,16 +1010,16 @@ Every radial composition profile `c₀ = c - c̄ ∈ L²(B_R)` with zero mean is
 harmonic Bergman space `ℋ(B_R)`, and hence satisfies exact Bitter–Crum rigidity
 `Efree[c₀; B_R] = (η² Y / (1 - ν)) ‖c₀‖²`. -/
 theorem theorem1_part2_radial_coreshell_rigidity {R Y ν η : ℝ}
-    {D : BoundedDomain} {E : ElasticSobolevSetup D} (H : H02BeltramiSetup D E)
-    (W : WeylMeanValueInput R D E H)
+    {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    (W : WeylMeanValueInput R D)
     (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
     (c₀ : L2Dom D.Ω) (g : ℝ → ℝ)
     (hrad : ∀ᵐ x ∂(volume.restrict D.Ω), c₀ x = g (normSq3 x))
     (hmean : (∫ x in D.Ω, c₀ x) = 0) :
-    c₀ ∈ (harmonicBergman H)ᗮ ∧
+    c₀ ∈ (harmonicBergman D)ᗮ ∧
     Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c₀ : Vec3 → ℝ) =
       bcModulus Y ν η * ‖c₀‖ ^ 2 := by
-  have hbulk : c₀ ∈ (harmonicBergman H)ᗮ := by
+  have hbulk : c₀ ∈ (harmonicBergman D)ᗮ := by
     rw [Submodule.mem_orthogonal]
     intro h hh
     rw [L2.inner_def]
@@ -987,21 +1029,20 @@ theorem theorem1_part2_radial_coreshell_rigidity {R Y ν η : ℝ}
     rw [hcomm, W.radial_mean_value c₀ g hrad h hh, hmean, mul_zero]
   refine ⟨hbulk, ?_⟩
   obtain ⟨ψ, ⟨_, _, _, _, _, henergy⟩, _⟩ :=
-    theorem1_part1_beltrami_bulk H hY hνlo hνhi c₀ hbulk
+    theorem1_part1_beltrami_bulk E hY hνlo hνhi c₀ hbulk
   exact henergy
 
 /-- **Theorem 1(3) (Complete Two-Sided Universal Bitter–Crum Bracket on Canonical Decomposition):**
 For every `c : L2Dom D.Ω`, its canonical three-way decomposition `c = c_aff + c_harm_perp + c_bulk`
 obeys `bcModulus Y ν η * ‖c_bulk‖² ≤ Efree[c] ≤ bcModulus Y ν η * ‖c_harm_perp + c_bulk‖²`. -/
-theorem theorem1_part3_universal_bracket {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) {Y ν η : ℝ}
-    (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2) (hη : η ≠ 0)
-    (N : NewtonianZeroExtInput D E H)
+theorem theorem1_part3_universal_bracket {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    {Y ν η : ℝ} (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2) (hη : η ≠ 0)
+    (N : NewtonianZeroExtInput D E)
     (c : L2Dom D.Ω) :
     ∃! p : L2Dom D.Ω × L2Dom D.Ω × L2Dom D.Ω,
       p.1 ∈ affineSubspace D ∧
-      p.2.1 ∈ harmonicBergman H ⊓ (affineSubspace D)ᗮ ∧
-      p.2.2 ∈ (harmonicBergman H)ᗮ ∧
+      p.2.1 ∈ harmonicBergman D ⊓ (affineSubspace D)ᗮ ∧
+      p.2.2 ∈ (harmonicBergman D)ᗮ ∧
       c = p.1 + p.2.1 + p.2.2 ∧
       bcModulus Y ν η * ‖p.2.2‖ ^ 2 ≤
         Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c : Vec3 → ℝ) ∧
@@ -1010,7 +1051,7 @@ theorem theorem1_part3_universal_bracket {D : BoundedDomain} {E : ElasticSobolev
   have hC := elastIso_uniformlyCoercive D.Ω hY hνlo hνhi
   have h1sym : (η • (1 : Mat3)).IsSymm := Matrix.isSymm_one.smul η
   obtain ⟨⟨c_aff, c_hp, c_bulk⟩, ⟨hc_aff, ⟨hc_hp_harm, hc_hp_orth⟩, hc_bulk, hsum, hsplit⟩, huniq⟩ :=
-    theorem1_part2_canonical H (η := η) hY hνlo hνhi c
+    theorem1_part2_canonical E (η := η) hY hνlo hνhi c
   have hEharm_nn : 0 ≤ Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c_hp : Vec3 → ℝ) := by
     apply le_csInf
     · exact ⟨strainEnergy D.Ω (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c_hp : Vec3 → ℝ) (E.symmGrad 0),
@@ -1020,7 +1061,7 @@ theorem theorem1_part3_universal_bracket {D : BoundedDomain} {E : ElasticSobolev
       exact mul_nonneg (by norm_num) (integral_nonneg_of_ae
         (ElastTensor.energyDensity_nonneg_ae_of_coercive hC
           fun x => (E.symmGrad_symm w x).sub (h1sym.smul _)))
-  have hEharm_ub := (theorem1_part3_and_part4 H hY hνlo hνhi hη N c_hp).1
+  have hEharm_ub := (theorem1_part3_and_part4 E hY hνlo hνhi hη N c_hp).1
   have horth : inner ℝ c_hp c_bulk = 0 :=
     (Submodule.mem_orthogonal _ _).mp hc_bulk c_hp hc_hp_harm
   have hpyth : ‖c_hp + c_bulk‖ ^ 2 = ‖c_hp‖ ^ 2 + ‖c_bulk‖ ^ 2 := by
@@ -1028,21 +1069,22 @@ theorem theorem1_part3_universal_bracket {D : BoundedDomain} {E : ElasticSobolev
   refine ⟨(c_aff, c_hp, c_bulk),
     ⟨hc_aff, ⟨hc_hp_harm, hc_hp_orth⟩, hc_bulk, hsum, by linarith, by rw [hsplit, hpyth]; linarith⟩, ?_⟩
   rintro p ⟨hp1, hp2, hp3, hp4, _⟩
-  exact (existsUnique_three_way_decomposition H c).unique ⟨hp1, hp2, hp3, hp4⟩
+  exact (existsUnique_three_way_decomposition E c).unique ⟨hp1, hp2, hp3, hp4⟩
     ⟨hc_aff, ⟨hc_hp_harm, hc_hp_orth⟩, hc_bulk, hsum⟩
 
 /-- Every bulk mode `c_bulk ∈ ℋ(Ω)ᗮ` has zero mean on `Ω`, hence `Efree[c_bulk] = EBCBounded[c_bulk]`. -/
-theorem integral_eq_zero_of_mem_harmonicBergman_orth {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) {Y ν η : ℝ}
-    (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
-    (c_bulk : L2Dom D.Ω) (hc_bulk : c_bulk ∈ (harmonicBergman H)ᗮ) :
+theorem integral_eq_zero_of_mem_harmonicBergman_orth {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    {Y ν η : ℝ} (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2)
+    (c_bulk : L2Dom D.Ω) (hc_bulk : c_bulk ∈ (harmonicBergman D)ᗮ) :
     (∫ x in D.Ω, (c_bulk : Vec3 → ℝ) x) = 0 ∧
     Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (c_bulk : Vec3 → ℝ) =
       EBCBounded D.Ω Y ν η (c_bulk : Vec3 → ℝ) := by
+  let H := mkH02BeltramiSetup D E
   have : IsFiniteMeasure (volume.restrict D.Ω) := ⟨by simp [D.vol_ne_top.lt_top]⟩
   have h1_memLp : MemLp (fun _ : Vec3 => (1 : ℝ)) 2 (volume.restrict D.Ω) := memLp_const 1
   let oneL2 : L2Dom D.Ω := h1_memLp.toLp (fun _ : Vec3 => (1 : ℝ))
-  have hone_harm : oneL2 ∈ harmonicBergman H := by
+  have hone_harm : oneL2 ∈ harmonicBergman D := by
+    rw [← mkH02BeltramiSetup_harmonicBergman D E]
     refine affineSubspace_le_harmonicBergman H ⟨1, 0, ?_⟩
     filter_upwards [MemLp.coeFn_toLp h1_memLp] with x hx
     simpa [oneL2, cAff, dot3] using hx
@@ -1058,7 +1100,7 @@ theorem integral_eq_zero_of_mem_harmonicBergman_orth {D : BoundedDomain} {E : El
     rw [integral_congr_ae hae] at hinner0
     exact hinner0
   refine ⟨hmean0, ?_⟩
-  obtain ⟨_, ⟨_, _, _, _, _, henergy⟩, _⟩ := theorem1_part1_beltrami_bulk H hY hνlo hνhi c_bulk hc_bulk
+  obtain ⟨_, ⟨_, _, _, _, _, henergy⟩, _⟩ := theorem1_part1_beltrami_bulk E hY hνlo hνhi c_bulk hc_bulk
   rw [henergy]
   simp only [EBCBounded, meanOn, hmean0, zero_div, sub_zero]
   congr 1
@@ -1069,12 +1111,11 @@ theorem integral_eq_zero_of_mem_harmonicBergman_orth {D : BoundedDomain} {E : El
 /-- **Theorem 1(4) Strict Relaxation Corollary:**
 When `(closure D.Ω)ᶜ` is connected and `η ≠ 0`, every nonzero harmonic mode `h ∈ ℋ(Ω)` with
 zero mean experiences strict free-surface relaxation: `Efree[h; Ω] < EBCBounded[h; Ω]`. -/
-theorem strict_relaxation_nonconst_harmonic {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) {Y ν η : ℝ}
-    (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2) (hη : η ≠ 0)
-    (N : NewtonianZeroExtInput D E H)
+theorem strict_relaxation_nonconst_harmonic {D : BoundedDomain} (E : ElasticSobolevSetup D)
+    {Y ν η : ℝ} (hY : 0 < Y) (hνlo : -1 < ν) (hνhi : ν < 1 / 2) (hη : η ≠ 0)
+    (N : NewtonianZeroExtInput D E)
     (hconn : IsConnected (closure D.Ω)ᶜ)
-    (h : L2Dom D.Ω) (hh_harm : h ∈ harmonicBergman H) (hh_ne : h ≠ 0)
+    (h : L2Dom D.Ω) (hh_harm : h ∈ harmonicBergman D) (hh_ne : h ≠ 0)
     (hh_mean : ∫ x in D.Ω, (h : Vec3 → ℝ) x = 0) :
     Efree D.Ω E.strainSet (fun _ => elastIso Y ν) (η • (1 : Mat3)) (h : Vec3 → ℝ) <
       EBCBounded D.Ω Y ν η (h : Vec3 → ℝ) := by
@@ -1085,9 +1126,9 @@ theorem strict_relaxation_nonconst_harmonic {D : BoundedDomain} {E : ElasticSobo
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     simp [sq]
   rw [hnorm_eq]
-  obtain ⟨hle, hiff⟩ := theorem1_part3_and_part4 H hY hνlo hνhi hη N h
+  obtain ⟨hle, hiff⟩ := theorem1_part3_and_part4 E hY hνlo hνhi hη N h
   refine lt_of_le_of_ne hle fun heq => ?_
-  have horth : h ∈ (harmonicBergman H)ᗮ := (hiff hconn).mp heq
+  have horth : h ∈ (harmonicBergman D)ᗮ := (hiff hconn).mp heq
   have h0 : inner ℝ h h = 0 := (Submodule.mem_orthogonal _ _).mp horth h hh_harm
   exact hh_ne (inner_self_eq_zero.mp h0)
 

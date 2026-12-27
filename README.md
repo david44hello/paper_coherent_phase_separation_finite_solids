@@ -25,9 +25,9 @@ Lean source link (when available): https://github.com/david44hello/paper_coheren
 Earlier versions remain available at their tags.
 
 ## License
-
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
+- Earlier public files (`lean/`, prior to `v1.02`): Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (preserved; see `LICENSE-APACHE`).
+- New or modified files from `v1.02` on (`lean/CLAIM_MAP.tsv`, `lean/CoherentPhaseLaw.lean`, `lean/CoherentPhaseLaw/Defs.lean`, `lean/CoherentPhaseLaw/Inputs/Witness.lean`, and 9 other files added or updated in `lean/` in `v1.02`) and revised repository documentation: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

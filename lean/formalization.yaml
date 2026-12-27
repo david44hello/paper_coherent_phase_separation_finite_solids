@@ -6,22 +6,28 @@ project:
     Lean 4 formalization of Theorem 1 (1)-(2) (compared in RegistryChallenge.lean) together with 28
     additional library theorems covering parts of Theorems 1 (2)-(4), 2 to 6, Corollary 1, and the
     rank-1 remark of version 1 of the paper (31 proved theorems total; zero custom Lean axioms).
-    Compared statements (3 theorems in RegistryChallenge.lean, for homogeneous isotropic stiffness
-    elastIso Y nu with Y > 0, -1 < nu < 1/2, dilatational misfit eta I with arbitrary real eta,
-    conditional on ElasticSobolevSetup and H02BeltramiSetup, which take as given cited Sobolev
-    results together with three steps of this paper's own proof in Goel (2026) version 1—the
-    Step 1.2 Hessian-Laplacian L^2-isometry, the Step 1.2 Laplacian Poincare estimate, and the
-    Step 1.3 compact-support Beltrami integration-by-parts identity):
-    for every bulk mode c_bulk in (harmonicBergman H)^perp, unique H_0^2 Beltrami potential,
-    element u_bulk in E.V whose symmetric gradient equals (eta(1+nu)/(1-nu)) H.hess psi a.e.
+    Compared statements (3 statements from Theorem 1 (1)-(2) in RegistryChallenge.lean, for any
+    bounded open set Omega of positive finite volume—connectedness and Lipschitz regularity are not
+    assumed—homogeneous isotropic stiffness elastIso Y nu with Y > 0, -1 < nu < 1/2, dilatational
+    misfit eta I with arbitrary real eta, conditional on ElasticSobolevSetup, an abstract complete
+    Hilbert space E.V whose norm is bounded above and below by the L^2 strain norm, with C^1 field
+    inclusion and Meyers-Serrin C^1-density; identification of E.V with H^1(Omega; R^3)/R is
+    external; concrete H_0^2(Omega) as the H^2-jet closure of C_c^infty(Omega) and distributional
+    harmonicBergman are defined in Lean, hess_lapl_isometry and poincare_H02 are proved from
+    Mathlib alone, and grad_in_H1 and ibp_testFun_beltrami are proved from Mathlib and the fields
+    of ElasticSobolevSetup):
+    for every c_bulk in (harmonicBergman D)^perp (L^2-orthogonal to all square-integrable harmonic
+    functions), unique H02Space D Beltrami potential,
+    element u_bulk in E.V whose symmetric gradient equals (eta(1+nu)/(1-nu)) hessH02 D psi a.e.
     (the explicit identification u_bulk = (eta(1+nu)/(1-nu)) grad(psi) and membership in H_0^1 are
     external), explicit a.e. Beltrami stress formula, weak traction-free equilibrium, and bulk
     energy bcModulus * ||c_bulk||^2 (theorem1_part1); canonical unique three-way orthogonal
     decomposition c = c_aff + c_harm_perp + c_bulk in L^2(Omega) and, for homogeneous isotropic
     stiffness and misfit eta I, Pythagorean energy splitting
     Efree[c] = bcModulus * ||c_bulk||^2 + Efree[c_harm_perp] (theorem1_part2); and zero mean for
-    every bulk mode together with the Bitter-Crum identity for homogeneous isotropic stiffness and
-    misfit eta I (theorem1_part2_bulk_ebc).
+    every c_bulk in (harmonicBergman D)^perp together with the Bitter-Crum identity for homogeneous
+    isotropic stiffness and misfit eta I (theorem1_part2_bulk_ebc; the radial sentence of (2) is
+    not compared).
     Additional proved library theorems (28 theorems in CoherentPhaseLaw.Paper.Statements, not
     compared in RegistryChallenge.lean): zero-mean radial core-shell rigidity from WeylMeanValueInput,
     and for Y > 0, -1 < nu < 1/2, eta != 0, universal bracket and connected-complement equality
@@ -45,7 +51,7 @@ project:
     weighted FTC identity, and interval integrability, and crossover cubic root s_* with scalar sign
     tests (Theorem 6).
   authors: [Dave Goel]
-  license: Apache-2.0
+  license: All rights reserved
   responsible_maintainers: [Dave Goel]
 classification:
   arxiv: [cond-mat.mtrl-sci, math.AP, math-ph]
@@ -59,12 +65,23 @@ sources:
   relationship: formalizes
   note: >-
     Preprint (2026). Concept DOI for all versions; theorem numbers follow Goel (2026), version 1
-    (doi:10.5281/zenodo.25673936). The 3 statements of Theorem 1 (1)-(2) are compared in
-    RegistryChallenge.lean; 28 additional theorems are proved in the library. Goel (2026), version 1,
-    Sec. 3 Steps 1.2-1.3 derive the Laplacian Poincare bound and Beltrami IBP packaged in
-    H02BeltramiSetup; Sec. 3 Step 1.5 (final paragraph) derives the combined exterior-vanishing
-    rigidity argument packaged in library-only NewtonianZeroExtInput; Sec. 7 Step 5.3 derives the
-    finite-domain bound packaged in library-only KhachaturyanFourierInput.
+    (doi:10.5281/zenodo.25673936). Three statements from Theorem 1 (1)-(2) are compared in
+    RegistryChallenge.lean (the radial sentence of (2) is not compared and u_bulk = const * grad(psi)
+    in H_0^1 is not proved; concrete H02Space D, hess_lapl_isometry, and poincare_H02 are proved
+    from Mathlib alone, while grad_in_H1 and ibp_testFun_beltrami are proved from Mathlib and the
+    fields of ElasticSobolevSetup in Proofs/SobolevH02.lean); 28 additional theorems are proved in
+    the library. Goel (2026), version 1, Sec. 3 Step 1.5 (final paragraph) derives the combined
+    exterior-vanishing rigidity argument packaged in library-only NewtonianZeroExtInput; Sec. 7
+    Step 5.3 derives the finite-domain bound packaged in library-only KhachaturyanFourierInput.
+- title: "H = W"
+  authors: [Norman G. Meyers, James Serrin]
+  id: "10.1073/pnas.51.6.1055"
+  type: paper
+  location: https://doi.org/10.1073/pnas.51.6.1055
+  relationship: other
+  note: >-
+    Proc. Natl. Acad. Sci. USA 51(6) (1964), 1055-1056: density of C^infty (hence C^1) functions in
+    Sobolev spaces H^1(Omega), referenced by the dense_c1_fields field of ElasticSobolevSetup.
 - title: "On Korn's second inequality"
   authors: [J. A. Nitsche]
   id: "10.1051/m2an/1981150302371"
@@ -90,10 +107,9 @@ sources:
   location: https://doi.org/10.1090/gsm/019
   relationship: other
   note: >-
-    2nd ed., AMS (2010): Ch. 5 Sec. 5.6.1 Thm. 3 and App. C Sec. C.2 motivate H02BeltramiSetup
-    (alongside the Step 1.2 Laplacian Poincare and Step 1.3 Beltrami IBP derivations in Goel v1);
-    Ch. 2 Sec. 2.2.2 Thm. 2 (p. 25) motivates library-only WeylMeanValueInput; Ch. 5 Sec. 5.8.1
-    Thm. 1 motivates library-only NeumannPoincareInput.
+    2nd ed., AMS (2010): Ch. 5 Sec. 5.3.2 Thm. 2 motivates the Meyers-Serrin C^1-density field of
+    ElasticSobolevSetup; Ch. 2 Sec. 2.2.2 Thm. 2 (p. 25) motivates library-only WeylMeanValueInput;
+    Ch. 5 Sec. 5.8.1 Thm. 1 motivates library-only NeumannPoincareInput.
 - title: "The method of orthogonal projection in potential theory"
   authors: [Hermann Weyl]
   id: "10.1215/s0012-7094-40-00725-6"
@@ -151,7 +167,7 @@ sources:
 - title: "The isoperimetric problem"
   authors: [Antonio Ros]
   id: "clay-math-proc-2-ros-2005"
-  type: book
+  type: paper
   location: https://www.claymath.org/library/proceedings/cmip02c.pdf
   relationship: other
   note: >-
@@ -200,31 +216,38 @@ summary:
   title: >-
     Exact Beltrami bulk equilibrium and orthogonal energy splitting for coherent phase separation in finite traction-free solids (Theorem 1 (1)–(2))
   abstract: >-
-    Machine-checked Lean 4 proofs of Theorem 1 (1)-(2) on coherent elastic-misfit phase separation
-    in finite traction-free 3D solids with homogeneous isotropic stiffness and dilatational misfit
-    eta I (compared in RegistryChallenge.lean, for Y > 0, -1 < nu < 1/2, conditional on
-    ElasticSobolevSetup and H02BeltramiSetup, which take as given cited Sobolev results together
-    with three steps of this paper's own proof in Goel (2026) version 1—the Step 1.2
-    Hessian-Laplacian L^2-isometry, the Step 1.2 Laplacian Poincare estimate, and the Step 1.3
-    compact-support Beltrami integration-by-parts identity; zero custom Lean axioms). Proves unique H_0^2 Beltrami potential existence, explicit a.e. Beltrami stress formula,
-    weak traction-free equilibrium, exact Bitter-Crum energy for every non-harmonic bulk mode,
+    Machine-checked Lean 4 proofs of three statements from Theorem 1 (1)-(2) on coherent
+    elastic-misfit phase separation in bounded open 3D sets Omega of positive finite volume
+    (connectedness and Lipschitz regularity are not assumed) with homogeneous isotropic stiffness
+    and dilatational misfit eta I (compared in RegistryChallenge.lean, for Y > 0, -1 < nu < 1/2,
+    conditional on ElasticSobolevSetup—an abstract complete Hilbert space E.V whose norm is bounded
+    above and below by the L^2 strain norm, with C^1 field inclusion and Meyers-Serrin C^1-density;
+    identification with H^1(Omega; R^3)/R is external—while concrete H_0^2(Omega), distributional
+    harmonicBergman, hess_lapl_isometry, and poincare_H02 are proved from Mathlib alone, and
+    grad_in_H1 and ibp_testFun_beltrami are proved from Mathlib and the fields of
+    ElasticSobolevSetup; zero custom Lean axioms). Proves unique H02Space D Beltrami potential
+    existence, explicit a.e. Beltrami stress formula, weak traction-free equilibrium, exact
+    Bitter-Crum energy for every c_bulk L^2-orthogonal to all square-integrable harmonic functions,
     canonical unique three-way orthogonal decomposition L^2(Omega) = Aff(Omega) + (H(Omega) cap
     Aff(Omega)^perp) + H(Omega)^perp, and exact Pythagorean energy splitting Efree[c] = B_BC
-    ||c_bulk||^2 + Efree[c_harm_perp] with zero cross-terms. The accompanying library additionally
-    proves 28 uncompared theorems covering parts of Theorems 1 (2)-(4) and 2 to 6 and Corollary 1
-    (including the affine zero-stress nullspace, directional inertia-tensor spinodal ceiling,
-    numerical inequalities sqrt(5)/z_11 < 1.0743 and sqrt(12)/pi < 1.1027—linkage to ball/box
-    L_c/L_0 is not proved in Lean—sharp cubic Loewner-Cahn bounds, Castigliano Beltrami lower
-    bound, and algebraic/calculus/conditional scalar results).
+    ||c_bulk||^2 + Efree[c_harm_perp] with zero cross-terms (the radial sentence of (2) is not
+    compared and the explicit formula u_bulk = const * grad(psi) in H_0^1 of (1) is not proved).
+    The accompanying library additionally proves 28 uncompared theorems covering parts of Theorems
+    1 (2)-(4) and 2 to 6 and Corollary 1 (including the affine zero-stress nullspace, directional
+    inertia-tensor spinodal ceiling, numerical inequalities sqrt(5)/z_11 < 1.0743 and
+    sqrt(12)/pi < 1.1027—linkage to ball/box L_c/L_0 is not proved in Lean—sharp cubic Loewner-Cahn
+    bounds, Castigliano Beltrami lower bound, and algebraic/calculus/conditional scalar results).
 status:
   scope: >-
-    3 compared theorems in RegistryChallenge.lean (Theorem 1 (1)-(2): theorem1_part1,
+    3 compared statements from Theorem 1 (1)-(2) in RegistryChallenge.lean (theorem1_part1,
     theorem1_part2, theorem1_part2_bulk_ebc) and 28 additional proved library theorems in
     CoherentPhaseLaw.Paper.Statements (31 proved theorems total: 16 without external literature
     interfaces—four taking paper-derived scalar bounds as explicit hypotheses—and 15 conditional
-    on eight typed PDE/elasticity/GMT interfaces).
+    on seven typed PDE/elasticity/GMT interfaces, with only ElasticSobolevSetup used by the 3
+    compared statements).
     Not formalized: explicit identification u_bulk = (eta(1+nu)/(1-nu)) grad(psi) in H_0^1 in
-    Theorem 1(1); full 3D Sobolev/Fourier/solid-harmonic operator diagonalization, sharpness,
+    Theorem 1(1), Theorem 1(2) for radial c with nonzero mean, Theorem 1(4) for c_0 and h with
+    nonzero mean, and constant-shift invariance Efree[c] = Efree[c - meanOn D.Omega c]; full 3D Sobolev/Fourier/solid-harmonic operator diagonalization, sharpness,
     Cosserat operator remark, and Efree bounds in Theorem 2(1)-(4); optimal inertia eigenvalue
     1/lambda_max, volume criterion, flat-surface remark, 3D dipole spectral reduction, existence and
     uniqueness of implicit resolvent roots s and q, identification of either resolvent equation or
@@ -247,21 +270,26 @@ automation:
     tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
 fidelity:
   divergences: >-
-    The 3 compared statements in RegistryChallenge.lean are conditional on two abstract Hilbert-space
-    interfaces (ElasticSobolevSetup, H02BeltramiSetup) passed as explicit structure parameters (zero
-    custom axioms); identification with H^1(Omega; R^3)/R and H_0^2(Omega) is external,
-    H02BeltramiSetup packages the Step 1.2 Laplacian Poincare estimate, Hessian-Laplacian isometry,
-    gradient admission, and Step 1.3 Beltrami IBP identity, and theorem1_part1 specifies only the
-    symmetric gradient of u_bulk rather than u_bulk = const * grad(psi) in H_0^1. The 28 uncompared
-    library theorems use six additional typed interfaces (NewtonianZeroExtInput, WeylMeanValueInput,
-    BathtubPrincipleInput, BokowskiSpernerInput, KhachaturyanFourierInput, NeumannPoincareInput)
-    and paper-derived scalar hypotheses disclosed in README.md and CLAIM_MAP.tsv (four interface-free
-    theorems—corollary1_critical_size, theorem4_part2, theorem6_part1, theorem6_part3—and two
-    interface-conditional theorems—theorem4_part4, theorem6_part2—take paper-derived scalar bounds
-    as explicit hypotheses). Lax-Milgram,
+    The 3 compared statements in RegistryChallenge.lean are stated for any bounded open set Omega of
+    positive finite volume (connectedness and Lipschitz regularity are not assumed) and are
+    conditional on one abstract Hilbert-space interface (ElasticSobolevSetup: an abstract complete
+    Hilbert space E.V whose norm is bounded above and below by the L^2 strain norm, with C^1 field
+    inclusion and Meyers-Serrin C^1-density) passed as an explicit structure parameter (zero custom
+    axioms); identification of E.V with H^1(Omega; R^3)/R is external, and theorem1_part1 specifies
+    only the symmetric gradient of u_bulk rather than u_bulk = const * grad(psi) in H_0^1. Concrete
+    H_0^2(Omega) (H02Space D), distributional harmonicBergman D, hess_lapl_isometry, and
+    poincare_H02 are proved directly from Mathlib alone, while grad_in_H1 and ibp_testFun_beltrami
+    are proved from Mathlib and the fields of ElasticSobolevSetup (all four in
+    Proofs/SobolevH02.lean). The 28
+    uncompared library theorems use six additional typed interfaces (NewtonianZeroExtInput,
+    WeylMeanValueInput, BathtubPrincipleInput, BokowskiSpernerInput, KhachaturyanFourierInput,
+    NeumannPoincareInput) and paper-derived scalar hypotheses disclosed in README.md and
+    CLAIM_MAP.tsv (four interface-free theorems—corollary1_critical_size, theorem4_part2,
+    theorem6_part1, theorem6_part3—and two interface-conditional theorems—theorem4_part4,
+    theorem6_part2—take paper-derived scalar bounds as explicit hypotheses). Lax-Milgram,
     Bonnet Legendre derivative identities and odd integrals, the radial l = 1 modified spherical
-    Bessel ODE and both radial-moment derivatives, certified uniqueness and bounds for z_11 and s_*, and the
-    differential Gronwall lemma are proved directly from Mathlib.
+    Bessel ODE and both radial-moment derivatives, certified uniqueness and bounds for z_11 and s_*,
+    and the differential Gronwall lemma are proved directly from Mathlib.
 review:
   status: agent-reviewed
   reviewers: [Claude]
@@ -269,15 +297,15 @@ review:
 alignment:
   namespace: CoherentPhaseLaw
   statements:
-  - source: "Theorem 1 (1), Section 3: H_0^2 Beltrami potential, explicit a.e. Beltrami stress formula, weak traction-free equilibrium, and bulk energy for homogeneous isotropic stiffness and dilatational misfit eta I (Y > 0, -1 < nu < 1/2; symmetric gradient only, u_bulk = const * grad(psi) in H_0^1 external)."
+  - source: "Theorem 1 (1), Section 2.2 (proved in Section 3): H_0^2 Beltrami potential, explicit a.e. Beltrami stress formula, weak traction-free equilibrium, and bulk energy for homogeneous isotropic stiffness and dilatational misfit eta I (Y > 0, -1 < nu < 1/2; symmetric gradient only, u_bulk = const * grad(psi) in H_0^1 external)."
     lean: CoherentPhaseLaw.theorem1_part1
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 1 (2), Section 3: canonical three-way orthogonal decomposition in L^2(Omega) and, for homogeneous isotropic stiffness and dilatational misfit eta I (Y > 0, -1 < nu < 1/2), exact Pythagorean energy splitting."
+  - source: "Theorem 1 (2), Section 2.2 (proved in Section 3): canonical three-way orthogonal decomposition in L^2(Omega) and, for homogeneous isotropic stiffness and dilatational misfit eta I (Y > 0, -1 < nu < 1/2), exact Pythagorean energy splitting."
     lean: CoherentPhaseLaw.theorem1_part2
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 1 (2), Section 3: zero mean for every non-harmonic bulk mode and, for homogeneous isotropic stiffness and dilatational misfit eta I (Y > 0, -1 < nu < 1/2), the Bitter-Crum energy identity."
+  - source: "Theorem 1 (2), Section 2.2 (proved in Section 3): zero mean for every c_bulk L^2-orthogonal to all square-integrable harmonic functions and, for homogeneous isotropic stiffness and dilatational misfit eta I (Y > 0, -1 < nu < 1/2), the Bitter-Crum energy identity."
     lean: CoherentPhaseLaw.theorem1_part2_bulk_ebc
     module: RegistryChallenge
     status: proved

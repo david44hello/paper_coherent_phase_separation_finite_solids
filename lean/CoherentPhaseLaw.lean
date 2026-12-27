@@ -1,7 +1,8 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import CoherentPhaseLaw.Defs
+public import CoherentPhaseLaw.Proofs.SobolevH02
 public import CoherentPhaseLaw.Inputs.Witness
 public import CoherentPhaseLaw.Proofs.LinearElasticity
 public import CoherentPhaseLaw.Proofs.Theorem3Affine

@@ -1,1 +1,23 @@
 Copyright (C) Dave Goel 2026--now.
+
+The following earlier files from version 1.01 (commit 0c6f7ab8066144bc9d49a965ec809d2b8fe8164d,
+https://github.com/david44hello/paper_coherent_phase_separation_finite_solids/tree/0c6f7ab8066144bc9d49a965ec809d2b8fe8164d)
+retain their original Apache-2.0 grant (full original terms in third_party/Apache-2.0.txt):
+- lean/CoherentPhaseLaw/Proofs/LinearElasticity.lean
+- lean/CoherentPhaseLaw/Proofs/Theorem2Curvature.lean
+- lean/CoherentPhaseLaw/Proofs/Theorem3Affine.lean
+- lean/CoherentPhaseLaw/Proofs/Theorem3SphereSpinodal.lean
+- lean/CoherentPhaseLaw/Proofs/Theorem4Bathtub.lean
+- lean/CoherentPhaseLaw/Proofs/Theorem6Dynamics.lean
+- lean/PrintAxioms.lean
+- lean/RegistrySolution.lean
+- lean/scripts/audit.py
+- lean/scripts/check.sh
+
+Modified files descended from commit 0c6f7ab8066144bc9d49a965ec809d2b8fe8164d
+(lean/CoherentPhaseLaw.lean, lean/RegistryChallenge.lean, lean/CoherentPhaseLaw/Defs.lean,
+lean/CoherentPhaseLaw/Inputs/Witness.lean, lean/CoherentPhaseLaw/Paper/Statements.lean,
+lean/CoherentPhaseLaw/Proofs/Theorem1Beltrami.lean, lean/CoherentPhaseLaw/Proofs/Theorem5Anisotropic.lean,
+and updated documentation) retain the prior Apache-2.0 grant for their unchanged v1.01 material;
+all new Lean work (including lean/CoherentPhaseLaw/Proofs/SobolevH02.lean) and new documentation
+are Copyright (C) Dave Goel 2026--now, All rights reserved.

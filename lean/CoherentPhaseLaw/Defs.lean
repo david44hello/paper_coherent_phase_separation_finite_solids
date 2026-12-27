@@ -1,11 +1,13 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -140,17 +142,6 @@ noncomputable def cahnY100 (C11 C12 : ℝ) : ℝ :=
 noncomputable def cahnY111 (C11 C12 C44 : ℝ) : ℝ :=
   6 * C44 * (C11 + 2 * C12) / (C11 + 2 * C12 + 4 * C44)
 
-/-! ## 3. Canonical 3D Geometries -/
-def ball3 (R : ℝ) : Set Vec3 := { x | normSq3 x < R ^ 2 }
-def halfSpace3 : Set Vec3 := { x | 0 < x 2 }
-def extBall3 (R : ℝ) : Set Vec3 := { x | R ^ 2 < normSq3 x }
-def sphCap3 (R s : ℝ) : Set Vec3 := { x | x ∈ ball3 R ∧ s * R < x 2 }
-noncomputable def coreShell3 (R cbar : ℝ) : Set Vec3 :=
-  ball3 (cbar ^ ((1 : ℝ) / 3) * R)
-def rectBox3 (a : Vec3) : Set Vec3 := { x | ∀ i : Fin 3, 0 < x i ∧ x i < a i }
-def thinPlate3 (ω : Set (ℝ × ℝ)) (h : ℝ) : Set Vec3 :=
-  { x | (x 0, x 1) ∈ ω ∧ -(h / 2) < x 2 ∧ x 2 < h / 2 }
-
 /-! ## 4. Variational Coherent Elastic Energy, Bitter–Crum Energy, and Affine Displacement -/
 noncomputable abbrev L2Dom (Ω : Set Vec3) := Lp ℝ 2 (volume.restrict Ω)
 noncomputable def meanOn (Ω : Set Vec3) (c : Vec3 → ℝ) : ℝ :=
@@ -245,7 +236,8 @@ structure BoundedDomain where
 lemma BoundedDomain.measurableSet (D : BoundedDomain) : MeasurableSet D.Ω :=
   D.isOpen.measurableSet
 /-- Abstract Hilbert-space interface for the displacement quotient `H¹(Ω; ℝ³)/ℛ` equipped with
-Nitsche's (1981) / Oleinik–Shamaev–Yosifian's (1992) second Korn inequality and inclusion of `C¹` fields. -/
+Nitsche's (1981) / Oleinik–Shamaev–Yosifian's (1992) second Korn inequality, inclusion of `C¹` fields,
+and Meyers–Serrin (1964) `C¹(Ω)`-density. -/
 structure ElasticSobolevSetup (D : BoundedDomain) where
   V : Type*
   [instNormedAddCommGroup : NormedAddCommGroup V]
@@ -263,46 +255,112 @@ structure ElasticSobolevSetup (D : BoundedDomain) where
     (∀ x ∈ D.Ω, HasFDerivAt u (matToCLM (J x)) x) →
     ContinuousOn J (closure D.Ω) →
     ∃ v : V, ∀ᵐ x ∂(volume.restrict D.Ω), symmGrad v x = symmPart (J x)
+  dense_c1_fields : ∀ (v : V) (ε : ℝ), 0 < ε →
+    ∃ (u : Vec3 → Vec3) (J : Vec3 → Mat3),
+      (∀ x ∈ D.Ω, HasFDerivAt u (matToCLM (J x)) x) ∧
+      ContinuousOn J D.Ω ∧
+      (∀ i j : Fin 3, AEStronglyMeasurable (fun x => J x i j) (volume.restrict D.Ω)) ∧
+      Integrable (fun x => frobNormSq (symmPart (J x))) (volume.restrict D.Ω) ∧
+      ∫ x in D.Ω, frobNormSq (symmGrad v x - symmPart (J x)) < ε
 attribute [instance] ElasticSobolevSetup.instNormedAddCommGroup
   ElasticSobolevSetup.instInnerProductSpace ElasticSobolevSetup.instCompleteSpace
 def ElasticSobolevSetup.strainSet {D : BoundedDomain} (E : ElasticSobolevSetup D) :
     Set (Vec3 → Mat3) :=
   Set.range E.symmGrad
-/-- Abstract Hilbert-space interface for the clamped Sobolev space `H₀²(Ω)` with a dense `TestFun`
-subspace, Hessian–Laplacian `L²`-isometry, Laplacian Poincaré estimate (`poincare_H02`, derived in Step 1.2),
-a.e. gradient admission into `E.V`, and compact-support Beltrami integration by parts (Evans, 2010;
-identification with `H₀²(Ω)` and these packaged PDE identities are external). -/
-structure H02BeltramiSetup (D : BoundedDomain) (E : ElasticSobolevSetup D) where
-  H02 : Type*
-  [instNormedAddCommGroup : NormedAddCommGroup H02]
-  [instInnerProductSpace : InnerProductSpace ℝ H02]
-  [instCompleteSpace : CompleteSpace H02]
-  TestFun : Submodule ℝ H02
-  dense_testFun : Dense (TestFun : Set H02)
-  hess : H02 →ₗ[ℝ] (Vec3 → Mat3)
-  hess_symm : ∀ (ψ : H02) (x : Vec3), (hess ψ x).IsSymm
-  hess_aestronglyMeasurable : ∀ (ψ : H02) (i j : Fin 3),
-    AEStronglyMeasurable (fun x => hess ψ x i j) (volume.restrict D.Ω)
-  hess_sq_integrable : ∀ ψ : H02,
-    Integrable (fun x => frobNormSq (hess ψ x)) (volume.restrict D.Ω)
-  laplL2 : H02 →L[ℝ] L2Dom D.Ω
-  laplL2_ae : ∀ ψ : H02, (laplL2 ψ : Vec3 → ℝ) =ᵐ[volume.restrict D.Ω] (fun x => matTrace (hess ψ x))
-  hess_lapl_isometry : ∀ ψ : H02,
-    ∫ x in D.Ω, frobNormSq (hess ψ x) = ‖laplL2 ψ‖ ^ 2
-  poincare_H02 : ∃ cP : ℝ, 0 < cP ∧ ∀ ψ : H02, cP * ‖ψ‖ ^ 2 ≤ ‖laplL2 ψ‖ ^ 2
-  grad_in_H1 : ∀ ψ : H02, ∃ u : E.V, ∀ᵐ x ∂(volume.restrict D.Ω), E.symmGrad u x = hess ψ x
-  ibp_testFun_beltrami : ∀ (φ : H02), φ ∈ TestFun → ∀ v : E.V,
-    ∫ x in D.Ω, frobInner (matTrace (hess φ x) • (1 : Mat3) - hess φ x) (E.symmGrad v x) = 0
-attribute [instance] H02BeltramiSetup.instNormedAddCommGroup
-  H02BeltramiSetup.instInnerProductSpace H02BeltramiSetup.instCompleteSpace
-def harmonicBergman {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E) : Submodule ℝ (L2Dom D.Ω) where
-  carrier := { h | ∀ φ : H.H02, φ ∈ H.TestFun → inner ℝ h (H.laplL2 φ) = 0 }
-  add_mem' {h₁ h₂} hh₁ hh₂ φ hφ := by
-    rw [inner_add_left, hh₁ φ hφ, hh₂ φ hφ, add_zero]
-  zero_mem' φ _ := inner_zero_left _
-  smul_mem' r {h} hh φ hφ := by
-    rw [inner_smul_left, conj_trivial, hh φ hφ, mul_zero]
+/-- Coordinate basis vector `e_i ∈ Vec3`. -/
+def basis3 (i : Fin 3) : Vec3 := Pi.single i (1 : ℝ)
+/-- Coordinate partial derivative `∂_i f(x) = Df(x)(e_i)` on `Vec3 = Fin 3 → ℝ`. -/
+noncomputable def partialD (i : Fin 3) (f : Vec3 → ℝ) (x : Vec3) : ℝ :=
+  fderiv ℝ f x (basis3 i)
+/-- Scalar Laplacian `Δf(x) = ∑_i ∂_i ∂_i f(x)`. -/
+noncomputable def lapl3 (f : Vec3 → ℝ) (x : Vec3) : ℝ :=
+  ∑ i : Fin 3, partialD i (partialD i f) x
+/-- Smooth (`C^∞`) compactly supported test functions `C_c^∞(D.Ω)`. -/
+def IsCcInf (D : BoundedDomain) (φ : Vec3 → ℝ) : Prop :=
+  ContDiff ℝ (⊤ : ℕ∞) φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ D.Ω
+/-- 10-component Euclidean `H²`-jet space `(φ, ∇φ, ∇²φ)` with exact Hilbert Frobenius weights. -/
+abbrev Jet10 := EuclideanSpace ℝ (Fin 10)
+/-- The 10-component `H²`-jet of `φ`: `(φ, ∂₀φ, ∂₁φ, ∂₂φ, ∂₀₀φ, ∂₁₁φ, ∂₂₂φ, √2 ∂₀₁φ, √2 ∂₀₂φ, √2 ∂₁₂φ)`. -/
+noncomputable def jet10Of (φ : Vec3 → ℝ) (x : Vec3) : Jet10 :=
+  (WithLp.equiv 2 (Fin 10 → ℝ)).symm
+    ![φ x,
+      partialD 0 φ x, partialD 1 φ x, partialD 2 φ x,
+      partialD 0 (partialD 0 φ) x, partialD 1 (partialD 1 φ) x, partialD 2 (partialD 2 φ) x,
+      Real.sqrt 2 * partialD 0 (partialD 1 φ) x,
+      Real.sqrt 2 * partialD 0 (partialD 2 φ) x,
+      Real.sqrt 2 * partialD 1 (partialD 2 φ) x]
+/-- Extract the symmetric `3×3` Hessian matrix from components `4..9` of a `Jet10` vector. -/
+noncomputable def jet10ToHess (w : Jet10) : Mat3 :=
+  let s := (Real.sqrt 2)⁻¹
+  Matrix.of ![![w 4, s * w 7, s * w 8],
+              ![s * w 7, w 5, s * w 9],
+              ![s * w 8, s * w 9, w 6]]
+/-- Extract the Laplacian trace `w 4 + w 5 + w 6` from a `Jet10` vector. -/
+noncomputable def jet10ToLaplCLM : Jet10 →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun w => w 4 + w 5 + w 6
+      map_add' := fun u v => by simp; ring
+      map_smul' := fun r v => by simp; ring }
+/-- The set of `H²`-jets of `C_c^∞(D.Ω)` test functions inside `L²(D.Ω; ℝ¹⁰)`. -/
+def ccInfJetSet (D : BoundedDomain) : Set (Lp Jet10 2 (volume.restrict D.Ω)) :=
+  { f | ∃ φ : Vec3 → ℝ, IsCcInf D φ ∧ (f : Vec3 → Jet10) =ᵐ[volume.restrict D.Ω] jet10Of φ }
+/-- Concrete clamped Sobolev Hilbert space `H₀²(D.Ω)`: the closure of the `H²`-jets of
+`C_c^∞(D.Ω)` inside `L²(D.Ω; ℝ¹⁰)`. -/
+noncomputable abbrev H02Space (D : BoundedDomain) :=
+  (Submodule.span ℝ (ccInfJetSet D)).topologicalClosure
+/-- Pointwise symmetric Hessian matrix extracted from `ψ ∈ H₀²(D.Ω)`. -/
+noncomputable def hessH02 (D : BoundedDomain) (ψ : H02Space D) (x : Vec3) : Mat3 :=
+  jet10ToHess ((ψ.1 : Vec3 → Jet10) x)
+/-- Continuous linear Laplacian `Δ : H₀²(D.Ω) →L[ℝ] L²(D.Ω)`. -/
+noncomputable def laplH02 (D : BoundedDomain) : H02Space D →L[ℝ] L2Dom D.Ω :=
+  (jet10ToLaplCLM.compLpL 2 (volume.restrict D.Ω)).comp (Submodule.subtypeL (H02Space D))
+/-- The harmonic Bergman subspace `ℋ(D.Ω) = { h ∈ L²(D.Ω) : ∀ φ ∈ C_c^∞(D.Ω), ∫_Ω h Δφ = 0 }`. -/
+def harmonicBergman (D : BoundedDomain) : Submodule ℝ (L2Dom D.Ω) where
+  carrier := { h | ∀ φ : Vec3 → ℝ, IsCcInf D φ →
+    ∫ x in D.Ω, (h : Vec3 → ℝ) x * lapl3 φ x = 0 }
+  add_mem' := by
+    rintro h₁ h₂ hh₁ hh₂ φ hφ
+    have hcont : Continuous (lapl3 φ) := by
+      have hc : ∀ i : Fin 3, Continuous (partialD i (partialD i φ)) := fun i =>
+        let h1 : ContDiff ℝ (⊤ : ℕ∞) (partialD i φ) :=
+          (ContinuousLinearMap.apply ℝ ℝ (basis3 i)).contDiff.comp
+            (hφ.1.fderiv_right (m := (⊤ : ℕ∞)) (by simp))
+        ((ContinuousLinearMap.apply ℝ ℝ (basis3 i)).contDiff.comp
+          (h1.fderiv_right (m := (⊤ : ℕ∞)) (by simp))).continuous
+      have hpt : lapl3 φ = fun x =>
+          (partialD 0 (partialD 0 φ) x + partialD 1 (partialD 1 φ) x) +
+            partialD 2 (partialD 2 φ) x := by
+        ext x; simp [lapl3, Fin.sum_univ_three]
+      rw [hpt]; exact ((hc 0).add (hc 1)).add (hc 2)
+    have : IsFiniteMeasure (volume.restrict D.Ω) := ⟨by simp [D.vol_ne_top.lt_top]⟩
+    obtain ⟨M, hM⟩ := D.isBounded.isCompact_closure.exists_bound_of_continuousOn hcont.continuousOn
+    have hlap : MemLp (lapl3 φ) 2 (volume.restrict D.Ω) := by
+      refine MemLp.of_bound hcont.aestronglyMeasurable M ?_
+      filter_upwards [ae_restrict_mem D.isOpen.measurableSet] with x hx
+      exact hM x (subset_closure hx)
+    have hi1 : Integrable (fun x => (h₁ : Vec3 → ℝ) x * lapl3 φ x) (volume.restrict D.Ω) :=
+      (Lp.memLp h₁).integrable_mul hlap
+    have hi2 : Integrable (fun x => (h₂ : Vec3 → ℝ) x * lapl3 φ x) (volume.restrict D.Ω) :=
+      (Lp.memLp h₂).integrable_mul hlap
+    have hae : (fun x => ((h₁ + h₂ : L2Dom D.Ω) : Vec3 → ℝ) x * lapl3 φ x) =ᵐ[volume.restrict D.Ω]
+        fun x => (h₁ : Vec3 → ℝ) x * lapl3 φ x + (h₂ : Vec3 → ℝ) x * lapl3 φ x := by
+      filter_upwards [Lp.coeFn_add h₁ h₂] with x hx
+      rw [hx, Pi.add_apply, add_mul]
+    rw [integral_congr_ae hae, integral_add hi1 hi2, hh₁ φ hφ, hh₂ φ hφ, add_zero]
+  zero_mem' := by
+    intro φ _
+    have hae : (fun x => ((0 : L2Dom D.Ω) : Vec3 → ℝ) x * lapl3 φ x) =ᵐ[volume.restrict D.Ω]
+        fun _ => 0 := by
+      filter_upwards [Lp.coeFn_zero ℝ 2 (volume.restrict D.Ω)] with x hx
+      rw [hx, Pi.zero_apply, zero_mul]
+    rw [integral_congr_ae hae, integral_zero]
+  smul_mem' := by
+    rintro r h hh φ hφ
+    have hae : (fun x => ((r • h : L2Dom D.Ω) : Vec3 → ℝ) x * lapl3 φ x) =ᵐ[volume.restrict D.Ω]
+        fun x => r * ((h : Vec3 → ℝ) x * lapl3 φ x) := by
+      filter_upwards [Lp.coeFn_smul r h] with x hx
+      rw [hx, Pi.smul_apply, smul_eq_mul, mul_assoc]
+    rw [integral_congr_ae hae, integral_const_mul, hh φ hφ, mul_zero]
 /-- The 4-dimensional subspace of affine compositions `x ↦ a₀ + g · x` inside `L²(D.Ω)`. -/
 def affineSubspace (D : BoundedDomain) : Submodule ℝ (L2Dom D.Ω) where
   carrier := { f | ∃ (a₀ : ℝ) (g : Vec3),
@@ -325,28 +383,42 @@ def affineSubspace (D : BoundedDomain) : Submodule ℝ (L2Dom D.Ω) where
     simp only [hsm, Pi.smul_apply, smul_eq_mul, hfx, cAff, dot3, Pi.sub_apply, Pi.zero_apply,
       sub_zero, Fin.sum_univ_three]
     ring
+
+end Inputs
+
+/-! ## 3. Canonical 3D Geometries -/
+def ball3 (R : ℝ) : Set Vec3 := { x | normSq3 x < R ^ 2 }
+def halfSpace3 : Set Vec3 := { x | 0 < x 2 }
+def extBall3 (R : ℝ) : Set Vec3 := { x | R ^ 2 < normSq3 x }
+def sphCap3 (R s : ℝ) : Set Vec3 := { x | x ∈ ball3 R ∧ s * R < x 2 }
+noncomputable def coreShell3 (R cbar : ℝ) : Set Vec3 :=
+  ball3 (cbar ^ ((1 : ℝ) / 3) * R)
+def rectBox3 (a : Vec3) : Set Vec3 := { x | ∀ i : Fin 3, 0 < x i ∧ x i < a i }
+def thinPlate3 (ω : Set (ℝ × ℝ)) (h : ℝ) : Set Vec3 :=
+  { x | (x 0, x 1) ∈ ω ∧ -(h / 2) < x 2 ∧ x 2 < h / 2 }
+
+namespace Inputs
+
 /-- Interface supplying an admissible strain `u_w : E.V` with prescribed trace `f`, an exact
 squared-norm balance `∫ |ε(u_w)|² + E_hess_ext = ‖f‖²` with `E_hess_ext ≥ 0`, and the
-connected-complement zero-remainder rigidity implication into `H.H02` (Goel v1 §3 Step 1.5, combining
+connected-complement zero-remainder rigidity implication into `H02Space D` (Goel v1 §3 Step 1.5, combining
 Stein 1970 Plancherel `L²`-isometry with Adams–Fournier 2003 / Grisvard 1985 `H₀²` zero-extension).
 Its Newtonian-potential realization and exterior integral are external. -/
-structure NewtonianZeroExtInput (D : BoundedDomain) (E : ElasticSobolevSetup D)
-    (H : H02BeltramiSetup D E) where
+structure NewtonianZeroExtInput (D : BoundedDomain) (E : ElasticSobolevSetup D) where
   newtonian_potential : ∀ (f : L2Dom D.Ω),
     ∃ (u_w : E.V) (E_hess_ext : ℝ),
       0 ≤ E_hess_ext ∧
       (∀ᵐ x ∂(volume.restrict D.Ω), matTrace (E.symmGrad u_w x) = (f : Vec3 → ℝ) x) ∧
       (∫ x in D.Ω, frobNormSq (E.symmGrad u_w x)) + E_hess_ext = ‖f‖ ^ 2 ∧
       (IsConnected (closure D.Ω)ᶜ → E_hess_ext = 0 →
-        ∃ w : H.H02, H.laplL2 w = f)
+        ∃ w : H02Space D, laplH02 D w = f)
 /-- Weyl's (1940) / Evans's (2010) harmonic mean-value integral identity on `B_R`:
-every `h ∈ harmonicBergman H` integrates against any radial `L²` function as `h̄ · ∫ c`. -/
-structure WeylMeanValueInput (R : ℝ) (D : BoundedDomain)
-    (E : ElasticSobolevSetup D) (H : H02BeltramiSetup D E) where
+every `h ∈ harmonicBergman D` integrates against any radial `L²` function as `h̄ · ∫ c`. -/
+structure WeylMeanValueInput (R : ℝ) (D : BoundedDomain) where
   eq_ball : D.Ω = ball3 R
   radial_mean_value : ∀ (c : L2Dom D.Ω) (g : ℝ → ℝ),
     (∀ᵐ x ∂(volume.restrict D.Ω), c x = g (normSq3 x)) →
-    ∀ h ∈ harmonicBergman H,
+    ∀ h ∈ harmonicBergman D,
       ∫ x in D.Ω, (c : Vec3 → ℝ) x * (h : Vec3 → ℝ) x =
         meanOn D.Ω (h : Vec3 → ℝ) * ∫ x in D.Ω, (c : Vec3 → ℝ) x
 /-- Lieb & Loss (2001), Theorem 1.14 (Bathtub Principle) for measurable functions with null level sets. -/

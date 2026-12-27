@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import CoherentPhaseLaw.Defs
@@ -322,8 +322,7 @@ For any uniformly coercive 21-constant tensor field `ℂ(x)` with a.e. isotropic
 component `c_bulk ∈ ℋ(Ω)ᗮ` is nonzero with unique potential `ψ ∈ H₀²(Ω)` (`Δψ = c_bulk`):
 `Efree[c; Ω, ℂ, ε₀] ≥ (Y_- / (1 - ν_-)) * (η_vol ‖c_bulk‖² - ½ ∫_Ω c (ε₀^dev : ∇²ψ))² / ‖c_bulk‖²`.
 All pairing and integrability conditions are proved automatically from `L²` membership and `H02BeltramiSetup`. -/
-theorem theorem5_part3_castigliano_beltrami_lb {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E)
+theorem theorem5_part3_castigliano_beltrami_lb {D : BoundedDomain} (E : ElasticSobolevSetup D)
     {C : Vec3 → ElastTensor} {c₀ C₀ Ym νm : ℝ}
     (hC : UniformlyCoerciveOn D.Ω C c₀ C₀)
     (hYm : 0 < Ym) (hνlo : -1 < νm) (hνhi : νm < 1 / 2)
@@ -331,17 +330,28 @@ theorem theorem5_part3_castigliano_beltrami_lb {D : BoundedDomain} {E : ElasticS
     {ε₀ : Mat3} (hε₀ : ε₀.IsSymm)
     (c : L2Dom D.Ω) :
     ∀ c_harm c_bulk : L2Dom D.Ω,
-      c_harm ∈ harmonicBergman H → c_bulk ∈ (harmonicBergman H)ᗮ →
+      c_harm ∈ harmonicBergman D → c_bulk ∈ (harmonicBergman D)ᗮ →
       c = c_harm + c_bulk → c_bulk ≠ 0 →
-      ∃! ψ : H.H02, H.laplL2 ψ = c_bulk ∧
+      ∃! ψ : H02Space D, laplH02 D ψ = c_bulk ∧
         let normSq := ‖c_bulk‖ ^ 2
-        let devTerm := ∫ x in D.Ω, (c : Vec3 → ℝ) x * frobInner (devPart ε₀) (H.hess ψ x)
+        let devTerm := ∫ x in D.Ω, (c : Vec3 → ℝ) x * frobInner (devPart ε₀) (hessH02 D ψ x)
         (Ym / (1 - νm)) * (volPart ε₀ * normSq - (1 / 2 : ℝ) * devTerm) ^ 2 / normSq ≤
           Efree D.Ω E.strainSet C ε₀ (c : Vec3 → ℝ) := by
+  let H := SobolevH02.mkH02BeltramiSetup D E
+  have hhb : SobolevH02.harmonicBergmanInternal H = harmonicBergman D :=
+    SobolevH02.mkH02BeltramiSetup_harmonicBergman D E
   intro c_harm c_bulk hc_harm hc_bulk hdecomp hbulk_ne_zero
-  obtain ⟨ψ, hψ, hψ_uniq⟩ := Theorem1.existsUnique_beltrami_potential H c_bulk hc_bulk
+  have hc_harm' : c_harm ∈ SobolevH02.harmonicBergmanInternal H := by rwa [hhb]
+  have hc_bulk' : c_bulk ∈ (SobolevH02.harmonicBergmanInternal H)ᗮ := by rwa [hhb]
+  obtain ⟨ψ, hψ, hψ_uniq⟩ := Theorem1.existsUnique_beltrami_potential H c_bulk hc_bulk'
+  have hdev_eq : (∫ x in D.Ω, (c : Vec3 → ℝ) x * frobInner (devPart ε₀) (hessH02 D ψ x)) =
+      ∫ x in D.Ω, (c : Vec3 → ℝ) x * frobInner (devPart ε₀) (H.hess ψ x) := by
+    refine integral_congr_ae ?_
+    filter_upwards [SobolevH02.mkH02BeltramiSetup_hess_ae D E ψ] with x hx
+    rw [hx]
   refine ⟨ψ, ⟨hψ, ?_⟩, fun ψ' hψ' => hψ_uniq ψ' hψ'.1⟩
   dsimp only
+  rw [hdev_eq]
   have hc : MemLp (c : Vec3 → ℝ) 2 (volume.restrict D.Ω) := Lp.memLp c
   have h1 : 1 + νm ≠ 0 := by linarith
   have h2 : 1 - νm ≠ 0 := by linarith
@@ -365,7 +375,7 @@ theorem theorem5_part3_castigliano_beltrami_lb {D : BoundedDomain} {E : ElasticS
       simp [← hx, mul_comm]
     rw [integral_congr_ae hae, ← L2.inner_def, hdecomp, inner_add_left]
     have horth : inner ℝ c_harm c_bulk = 0 :=
-      (Submodule.mem_orthogonal _ _).mp hc_bulk c_harm hc_harm
+      (Submodule.mem_orthogonal _ _).mp hc_bulk' c_harm hc_harm'
     rw [horth, zero_add, real_inner_self_eq_norm_sq]
   have hdev_int : Integrable (fun x => (c : Vec3 → ℝ) x * frobInner (devPart ε₀) (H.hess ψ x))
       (volume.restrict D.Ω) := by
@@ -550,11 +560,10 @@ For any positive-definite cubic crystal `(C11, C12, C44)` with dilatational misf
 on every bounded domain `Ω` and every `c ∈ L²(Ω)` with canonical three-way decomposition
 `c = c_aff + c_harm_perp + c_bulk`:
 `η² Y_min^Cahn ‖c_bulk‖² + Efree[c_harm_perp; Ω, ℂ_-] ≤ Efree[c; Ω, ℂ_cubic] ≤ η² Y_max^Cahn ‖c_harm_perp + c_bulk‖²`. -/
-theorem theorem5_part2_cubic_bracket {D : BoundedDomain} {E : ElasticSobolevSetup D}
-    (H : H02BeltramiSetup D E)
+theorem theorem5_part2_cubic_bracket {D : BoundedDomain} (E : ElasticSobolevSetup D)
     {C11 C12 C44 η : ℝ}
     (hK : 0 < C11 + 2 * C12) (hμ1 : 0 < C11 - C12) (hμ2 : 0 < C44) (hη : η ≠ 0)
-    (N : NewtonianZeroExtInput D E H)
+    (N : NewtonianZeroExtInput D E)
     (c : L2Dom D.Ω) :
     let K := (C11 + 2 * C12) / 3
     let μmin := min ((C11 - C12) / 2) C44
@@ -562,8 +571,8 @@ theorem theorem5_part2_cubic_bracket {D : BoundedDomain} {E : ElasticSobolevSetu
     let YmaxCahn := max (cahnY100 C11 C12) (cahnY111 C11 C12 C44)
     ∃! p : L2Dom D.Ω × L2Dom D.Ω × L2Dom D.Ω,
       p.1 ∈ affineSubspace D ∧
-      p.2.1 ∈ harmonicBergman H ⊓ (affineSubspace D)ᗮ ∧
-      p.2.2 ∈ (harmonicBergman H)ᗮ ∧
+      p.2.1 ∈ harmonicBergman D ⊓ (affineSubspace D)ᗮ ∧
+      p.2.2 ∈ (harmonicBergman D)ᗮ ∧
       c = p.1 + p.2.1 + p.2.2 ∧
       η ^ 2 * YminCahn * ‖p.2.2‖ ^ 2 +
         Efree D.Ω E.strainSet (fun _ => elastIsoKMu K μmin) (η • (1 : Mat3)) (p.2.1 : Vec3 → ℝ) ≤
@@ -624,11 +633,11 @@ theorem theorem5_part2_cubic_bracket {D : BoundedDomain} {E : ElasticSobolevSetu
   have hmono_lo := loewner_monotonicity E hCmin hCcub (Filter.Eventually.of_forall fun _ => hlo_sand) h1sym hc_memLp
   have hmono_hi := loewner_monotonicity E hCcub hCmax (Filter.Eventually.of_forall fun _ => hhi_sand) h1sym hc_memLp
   obtain ⟨⟨c_aff, c_hp, c_bulk⟩, ⟨hc_aff, hc_hp, hc_bulk, hsum, hsplit_min⟩, huniq_min⟩ :=
-    Theorem1.theorem1_part2_canonical H (η := η) hYmin hνmin_lo hνmin_hi c
+    Theorem1.theorem1_part2_canonical E (η := η) hYmin hνmin_lo hνmin_hi c
   obtain ⟨p_max, ⟨hp1, hp2, hp3, hp4, _, hub_max⟩, _⟩ :=
-    Theorem1.theorem1_part3_universal_bracket H hYmax hνmax_lo hνmax_hi hη N c
+    Theorem1.theorem1_part3_universal_bracket E hYmax hνmax_lo hνmax_hi hη N c
   have hp_eq : p_max = (c_aff, c_hp, c_bulk) :=
-    (Theorem1.existsUnique_three_way_decomposition H c).unique
+    (Theorem1.existsUnique_three_way_decomposition E c).unique
       ⟨hp1, hp2, hp3, hp4⟩ ⟨hc_aff, hc_hp, hc_bulk, hsum⟩
   rw [hp_eq] at hub_max
   rw [heq_min] at hsplit_min
@@ -646,7 +655,7 @@ theorem theorem5_part2_cubic_bracket {D : BoundedDomain} {E : ElasticSobolevSetu
   refine ⟨(c_aff, c_hp, c_bulk),
     ⟨hc_aff, hc_hp, hc_bulk, hsum, by linarith, by linarith⟩, ?_⟩
   rintro p ⟨q1, q2, q3, q4, _⟩
-  exact (Theorem1.existsUnique_three_way_decomposition H c).unique
+  exact (Theorem1.existsUnique_three_way_decomposition E c).unique
     ⟨q1, q2, q3, q4⟩ ⟨hc_aff, hc_hp, hc_bulk, hsum⟩
 
 /-- **Theorem 5(3) (General 21-Constant Khachaturyan Upper Bound with Affine Subtraction):**

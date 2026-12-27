@@ -1,7 +1,8 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import CoherentPhaseLaw.Defs
+public import CoherentPhaseLaw.Proofs.SobolevH02
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
@@ -14,7 +15,9 @@ consistent and non-degenerate on concrete nontrivial 3D objects:
 1. `unitCubeDomain`: `(0, 1)³` as a `BoundedDomain` (`volume = 1 > 0`).
 2. `elastIso_unit_coercive`: `elastIso 1 0` is uniformly coercive with `c₀ = C₀ = 1`
    and agrees with the Frobenius norm squared on symmetric matrices.
-3. `unitCubeElasticSobolevWitness`: concrete `ElasticSobolevSetup unitCubeDomain` on `L²((0, 1)³; Sym₃)`.
+3. `unitCubeElasticSobolevWitness`: concrete `ElasticSobolevSetup unitCubeDomain` constructed as
+   the `L²((0, 1)³; Sym₃)` closure of `C¹` compatible symmetric gradients (satisfying `contains_c1_field`
+   and Meyers–Serrin `dense_c1_fields`), together with the concrete `unitCubeH02Witness`.
 4. `unitCubeNeumannPoincareWitness`: concrete `NeumannPoincareInput unitCubeDomain` on linear functions `a + b x₁`.
 5. `elastCubic_sample_witness`: positive-definite cubic crystal `(C11, C12, C44) = (2, 1, 1)`
    with exact Cahn moduli `Y_⟨100⟩ = 2`, `Y_⟨111⟩ = 3`.
@@ -166,110 +169,225 @@ private lemma lpLinearRep_ae_eq (μ : Measure Vec3) (v : Lp (EuclideanSpace ℝ 
   conv_rhs => rw [hsum]
   exact hstep (b.repr v).support (fun i => b.repr v i)
 
+private lemma matToCLM_zero : matToCLM (0 : Mat3) = 0 := by
+  ext v i; simp [matToCLM]
+
+private lemma matToCLM_add (A B : Mat3) : matToCLM (A + B) = matToCLM A + matToCLM B := by
+  ext v i; simp [matToCLM]
+
+private lemma matToCLM_smul (r : ℝ) (A : Mat3) : matToCLM (r • A) = r • matToCLM A := by
+  ext v i; simp [matToCLM]
+
+private lemma symmMatToVec6_zero : symmMatToVec6 (0 : Mat3) = 0 := by
+  ext k; fin_cases k <;> simp [symmMatToVec6]
+
+private lemma symmMatToVec6_add (A B : Mat3) :
+    symmMatToVec6 (A + B) = symmMatToVec6 A + symmMatToVec6 B := by
+  ext k; fin_cases k <;> simp [symmMatToVec6, mul_add]
+
+private lemma symmMatToVec6_smul (r : ℝ) (A : Mat3) :
+    symmMatToVec6 (r • A) = r • symmMatToVec6 A := by
+  ext k; fin_cases k <;> simp [symmMatToVec6] <;> ring
+
+private lemma symmPart_zero : symmPart (0 : Mat3) = 0 := by
+  ext i j; simp [symmPart]
+
+private lemma symmPart_add (A B : Mat3) : symmPart (A + B) = symmPart A + symmPart B := by
+  ext i j; simp [symmPart]; ring
+
+private lemma symmPart_smul (r : ℝ) (A : Mat3) : symmPart (r • A) = r • symmPart A := by
+  ext i j; simp [symmPart]; ring
+
+/-- Submodule of `C¹(closure D.Ω)`-compatible symmetric strains inside `L²(D.Ω; Sym₃)`. -/
+noncomputable def c1CompatibleStrainSubmodule (D : BoundedDomain) :
+    Submodule ℝ (Lp (EuclideanSpace ℝ (Fin 6)) 2 (volume.restrict D.Ω)) where
+  carrier := { f | ∃ (u : Vec3 → Vec3) (J : Vec3 → Mat3),
+    (∀ x ∈ D.Ω, HasFDerivAt u (matToCLM (J x)) x) ∧
+    ContinuousOn J (closure D.Ω) ∧
+    (f : Vec3 → EuclideanSpace ℝ (Fin 6)) =ᵐ[volume.restrict D.Ω]
+      fun x => symmMatToVec6 (symmPart (J x)) }
+  add_mem' := by
+    rintro f₁ f₂ ⟨u₁, J₁, hu₁, hJ₁, hf₁⟩ ⟨u₂, J₂, hu₂, hJ₂, hf₂⟩
+    refine ⟨u₁ + u₂, J₁ + J₂, fun x hx => ?_, hJ₁.add hJ₂, ?_⟩
+    · rw [Pi.add_apply, matToCLM_add]
+      exact (hu₁ x hx).add (hu₂ x hx)
+    · filter_upwards [Lp.coeFn_add f₁ f₂, hf₁, hf₂] with x hadd h1 h2
+      rw [hadd, Pi.add_apply, h1, h2, Pi.add_apply, symmPart_add, symmMatToVec6_add]
+  zero_mem' := by
+    refine ⟨0, 0, fun x _ => ?_, continuousOn_const, ?_⟩
+    · rw [Pi.zero_apply, matToCLM_zero]
+      exact hasFDerivAt_const (0 : Vec3) x
+    · filter_upwards [Lp.coeFn_zero (EuclideanSpace ℝ (Fin 6)) 2 (volume.restrict D.Ω)] with x hx
+      rw [hx, Pi.zero_apply, Pi.zero_apply, symmPart_zero, symmMatToVec6_zero]
+  smul_mem' := by
+    rintro r f ⟨u, J, hu, hJ, hf⟩
+    refine ⟨r • u, r • J, fun x hx => ?_, hJ.const_smul r, ?_⟩
+    · rw [Pi.smul_apply, matToCLM_smul]
+      exact (hu x hx).const_smul r
+    · filter_upwards [Lp.coeFn_smul r f, hf] with x hsm h1
+      rw [hsm, Pi.smul_apply, h1, Pi.smul_apply, symmPart_smul, symmMatToVec6_smul]
+
 /-- Concrete compiled non-vacuous witness for `ElasticSobolevSetup unitCubeDomain`,
-instantiated on the Hilbert space `L²((0, 1)³; Sym₃)` (`Lp (EuclideanSpace ℝ (Fin 6)) 2`),
-certifying consistency of the interface in Lean's kernel. -/
-noncomputable def unitCubeElasticSobolevWitness : ElasticSobolevSetup unitCubeDomain where
-  V := Lp (EuclideanSpace ℝ (Fin 6)) 2 (volume.restrict unitCubeDomain.Ω)
-  symmGrad :=
-    { toFun := fun v x => vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x)
-      map_add' := fun u v => by
-        ext x i j
-        change vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) (u + v) x) i j =
-          vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) u x) i j +
-          vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x) i j
-        rw [map_add, Pi.add_apply, vec6ToSymmMat_add, Matrix.add_apply]
-      map_smul' := fun r v => by
-        ext x i j
-        change vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) (r • v) x) i j =
-          r * vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x) i j
-        rw [map_smul, Pi.smul_apply, vec6ToSymmMat_smul, Matrix.smul_apply, smul_eq_mul] }
-  symmGrad_symm := fun v x => vec6ToSymmMat_symm _
-  symmGrad_aestronglyMeasurable := fun v i j => by
-    have hcont : Continuous (fun w : EuclideanSpace ℝ (Fin 6) => vec6ToSymmMat w i j) := by
-      fin_cases i <;> fin_cases j <;> simp [vec6ToSymmMat] <;> fun_prop
-    have hcomp : AEStronglyMeasurable
-        (fun x => vec6ToSymmMat ((v : Vec3 → EuclideanSpace ℝ (Fin 6)) x) i j)
-        (volume.restrict unitCubeDomain.Ω) :=
-      hcont.comp_aestronglyMeasurable (Lp.aestronglyMeasurable v)
-    refine hcomp.congr ?_
-    filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v] with x hx
-    change vec6ToSymmMat ((v : Vec3 → EuclideanSpace ℝ (Fin 6)) x) i j =
-      vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x) i j
-    rw [hx]
-  symmGrad_sq_integrable := fun v => by
-    have hae : (fun x => frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
-        fun x => ‖(v : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
-      filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v] with x hx
-      rw [hx, vec6ToSymmMat_frobNormSq]
-    exact ((Lp.memLp v).integrable_norm_rpow two_ne_zero ENNReal.ofNat_ne_top).congr
-      (by filter_upwards [hae] with x hx; simpa [Real.rpow_two] using hx.symm)
-  symmGrad_bdd := by
-    refine ⟨1, one_pos, fun v => ?_⟩
-    have hae : (fun x => frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
-        fun x => ‖(v : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
-      filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v] with x hx
-      rw [hx, vec6ToSymmMat_frobNormSq]
-    have hnorm : ∫ x in unitCubeDomain.Ω, ‖(v : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 = ‖v‖ ^ 2 := by
-      rw [← real_inner_self_eq_norm_sq, L2.inner_def]
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-      exact (real_inner_self_eq_norm_sq _).symm
-    change ∫ x in unitCubeDomain.Ω,
-      frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x)) ≤ 1 * ‖v‖ ^ 2
-    rw [integral_congr_ae hae, hnorm, one_mul]
-  korn_second := by
-    refine ⟨1, one_pos, fun v => ?_⟩
-    have hae : (fun x => frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
-        fun x => ‖(v : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
-      filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v] with x hx
-      rw [hx, vec6ToSymmMat_frobNormSq]
-    have hnorm : ∫ x in unitCubeDomain.Ω, ‖(v : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 = ‖v‖ ^ 2 := by
-      rw [← real_inner_self_eq_norm_sq, L2.inner_def]
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-      exact (real_inner_self_eq_norm_sq _).symm
-    change 1 * ‖v‖ ^ 2 ≤ ∫ x in unitCubeDomain.Ω,
-      frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v x))
-    rw [integral_congr_ae hae, hnorm, one_mul]
-  contains_c1_field := by
-    intro u J _ hJcont
-    have : IsFiniteMeasure (volume.restrict unitCubeDomain.Ω) :=
-      ⟨by simp [unitCubeDomain.vol_ne_top.lt_top]⟩
-    let f : Vec3 → EuclideanSpace ℝ (Fin 6) := fun x => symmMatToVec6 (symmPart (J x))
-    have hJent : ∀ a b : Fin 3, ContinuousOn (fun x => J x a b) (closure unitCubeDomain.Ω) :=
-      fun a b => (continuousOn_pi.mp ((continuousOn_pi.mp hJcont) a)) b
-    have hsymm_ent : ∀ a b : Fin 3, ContinuousOn (fun x => symmPart (J x) a b) (closure unitCubeDomain.Ω) := by
-      intro a b
-      have hpt : (fun x => symmPart (J x) a b) = fun x => (1 / 2 : ℝ) * (J x a b + J x b a) := by
-        ext x; simp [symmPart]
-      rw [hpt]
-      exact ((hJent a b).add (hJent b a)).const_mul (1 / 2 : ℝ)
-    have hf_cont : ContinuousOn f (closure unitCubeDomain.Ω) := by
-      have hcoord : ∀ k : Fin 6, ContinuousOn (fun x => f x k) (closure unitCubeDomain.Ω) := by
-        intro k
-        fin_cases k
-        · simpa [f, symmMatToVec6] using hsymm_ent 0 0
-        · simpa [f, symmMatToVec6] using hsymm_ent 1 1
-        · simpa [f, symmMatToVec6] using hsymm_ent 2 2
-        · simpa [f, symmMatToVec6] using (hsymm_ent 0 1).const_mul (Real.sqrt 2)
-        · simpa [f, symmMatToVec6] using (hsymm_ent 0 2).const_mul (Real.sqrt 2)
-        · simpa [f, symmMatToVec6] using (hsymm_ent 1 2).const_mul (Real.sqrt 2)
-      exact (EuclideanSpace.equiv (Fin 6) ℝ).symm.continuous.comp_continuousOn (continuousOn_pi.mpr hcoord)
-    have hf_meas : AEStronglyMeasurable f (volume.restrict unitCubeDomain.Ω) :=
-      (hf_cont.mono subset_closure).aestronglyMeasurable unitCubeDomain.measurableSet
-    obtain ⟨M, hM⟩ := unitCubeDomain.isBounded.isCompact_closure.exists_bound_of_continuousOn hf_cont
-    have hf_memLp : MemLp f 2 (volume.restrict unitCubeDomain.Ω) := by
-      refine MemLp.of_bound hf_meas M ?_
-      filter_upwards [ae_restrict_mem unitCubeDomain.measurableSet] with x hx
-      exact hM x (subset_closure hx)
-    refine ⟨hf_memLp.toLp f, ?_⟩
-    filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) (hf_memLp.toLp f),
-      MemLp.coeFn_toLp hf_memLp] with x hx1 hx2
-    change vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) (hf_memLp.toLp f) x) =
-      symmPart (J x)
-    rw [hx1, hx2]
-    have hsym : (symmPart (J x)).IsSymm := by
-      ext i j; simp [symmPart]; ring
-    exact vec6ToSymmMat_symmMatToVec6 hsym
+constructed as the `L²((0, 1)³; Sym₃)` topological closure of `C¹`-compatible symmetric
+gradients, certifying consistency of every field (including `contains_c1_field` and
+Meyers–Serrin `dense_c1_fields`) in Lean's kernel. -/
+noncomputable def unitCubeElasticSobolevWitness : ElasticSobolevSetup unitCubeDomain := by
+  letI : CompleteSpace ((c1CompatibleStrainSubmodule unitCubeDomain).topologicalClosure) :=
+    (Submodule.isClosed_topologicalClosure _).completeSpace_coe
+  refine
+    { V := (c1CompatibleStrainSubmodule unitCubeDomain).topologicalClosure
+      symmGrad :=
+        { toFun := fun v x => vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x)
+          map_add' := fun u v => by
+            ext x i j
+            change vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) (u.1 + v.1) x) i j =
+              vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) u.1 x) i j +
+              vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x) i j
+            rw [map_add, Pi.add_apply, vec6ToSymmMat_add, Matrix.add_apply]
+          map_smul' := fun r v => by
+            ext x i j
+            change vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) (r • v.1) x) i j =
+              r * vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x) i j
+            rw [map_smul, Pi.smul_apply, vec6ToSymmMat_smul, Matrix.smul_apply, smul_eq_mul] }
+      symmGrad_symm := fun v x => vec6ToSymmMat_symm _
+      symmGrad_aestronglyMeasurable := fun v i j => by
+        have hcont : Continuous (fun w : EuclideanSpace ℝ (Fin 6) => vec6ToSymmMat w i j) := by
+          fin_cases i <;> fin_cases j <;> simp [vec6ToSymmMat] <;> fun_prop
+        have hcomp : AEStronglyMeasurable
+            (fun x => vec6ToSymmMat ((v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x) i j)
+            (volume.restrict unitCubeDomain.Ω) :=
+          hcont.comp_aestronglyMeasurable (Lp.aestronglyMeasurable v.1)
+        refine hcomp.congr ?_
+        filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v.1] with x hx
+        change vec6ToSymmMat ((v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x) i j =
+          vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x) i j
+        rw [hx]
+      symmGrad_sq_integrable := fun v => by
+        have hae : (fun x => frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
+            fun x => ‖(v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
+          filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v.1] with x hx
+          rw [hx, vec6ToSymmMat_frobNormSq]
+        exact ((Lp.memLp v.1).integrable_norm_rpow two_ne_zero ENNReal.ofNat_ne_top).congr
+          (by filter_upwards [hae] with x hx; simpa [Real.rpow_two] using hx.symm)
+      symmGrad_bdd := by
+        refine ⟨1, one_pos, fun v => ?_⟩
+        have hae : (fun x => frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
+            fun x => ‖(v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
+          filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v.1] with x hx
+          rw [hx, vec6ToSymmMat_frobNormSq]
+        have hnorm : ∫ x in unitCubeDomain.Ω, ‖(v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 = ‖v‖ ^ 2 := by
+          change _ = ‖v.1‖ ^ 2
+          rw [← real_inner_self_eq_norm_sq, L2.inner_def]
+          refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+          exact (real_inner_self_eq_norm_sq _).symm
+        change ∫ x in unitCubeDomain.Ω,
+          frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x)) ≤ 1 * ‖v‖ ^ 2
+        rw [integral_congr_ae hae, hnorm, one_mul]
+      korn_second := by
+        refine ⟨1, one_pos, fun v => ?_⟩
+        have hae : (fun x => frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
+            fun x => ‖(v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
+          filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v.1] with x hx
+          rw [hx, vec6ToSymmMat_frobNormSq]
+        have hnorm : ∫ x in unitCubeDomain.Ω, ‖(v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 = ‖v‖ ^ 2 := by
+          change _ = ‖v.1‖ ^ 2
+          rw [← real_inner_self_eq_norm_sq, L2.inner_def]
+          refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+          exact (real_inner_self_eq_norm_sq _).symm
+        change 1 * ‖v‖ ^ 2 ≤ ∫ x in unitCubeDomain.Ω,
+          frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x))
+        rw [integral_congr_ae hae, hnorm, one_mul]
+      contains_c1_field := by
+        intro u J hu hJcont
+        have : IsFiniteMeasure (volume.restrict unitCubeDomain.Ω) :=
+          ⟨by simp [unitCubeDomain.vol_ne_top.lt_top]⟩
+        let f : Vec3 → EuclideanSpace ℝ (Fin 6) := fun x => symmMatToVec6 (symmPart (J x))
+        have hJent : ∀ a b : Fin 3, ContinuousOn (fun x => J x a b) (closure unitCubeDomain.Ω) :=
+          fun a b => (continuousOn_pi.mp ((continuousOn_pi.mp hJcont) a)) b
+        have hsymm_ent : ∀ a b : Fin 3, ContinuousOn (fun x => symmPart (J x) a b) (closure unitCubeDomain.Ω) := by
+          intro a b
+          have hpt : (fun x => symmPart (J x) a b) = fun x => (1 / 2 : ℝ) * (J x a b + J x b a) := by
+            ext x; simp [symmPart]
+          rw [hpt]
+          exact ((hJent a b).add (hJent b a)).const_mul (1 / 2 : ℝ)
+        have hf_cont : ContinuousOn f (closure unitCubeDomain.Ω) := by
+          have hcoord : ∀ k : Fin 6, ContinuousOn (fun x => f x k) (closure unitCubeDomain.Ω) := by
+            intro k
+            fin_cases k
+            · simpa [f, symmMatToVec6] using hsymm_ent 0 0
+            · simpa [f, symmMatToVec6] using hsymm_ent 1 1
+            · simpa [f, symmMatToVec6] using hsymm_ent 2 2
+            · simpa [f, symmMatToVec6] using (hsymm_ent 0 1).const_mul (Real.sqrt 2)
+            · simpa [f, symmMatToVec6] using (hsymm_ent 0 2).const_mul (Real.sqrt 2)
+            · simpa [f, symmMatToVec6] using (hsymm_ent 1 2).const_mul (Real.sqrt 2)
+          exact (EuclideanSpace.equiv (Fin 6) ℝ).symm.continuous.comp_continuousOn (continuousOn_pi.mpr hcoord)
+        have hf_meas : AEStronglyMeasurable f (volume.restrict unitCubeDomain.Ω) :=
+          (hf_cont.mono subset_closure).aestronglyMeasurable unitCubeDomain.measurableSet
+        obtain ⟨M, hM⟩ := unitCubeDomain.isBounded.isCompact_closure.exists_bound_of_continuousOn hf_cont
+        have hf_memLp : MemLp f 2 (volume.restrict unitCubeDomain.Ω) := by
+          refine MemLp.of_bound hf_meas M ?_
+          filter_upwards [ae_restrict_mem unitCubeDomain.measurableSet] with x hx
+          exact hM x (subset_closure hx)
+        have hmem_sub : hf_memLp.toLp f ∈ c1CompatibleStrainSubmodule unitCubeDomain :=
+          ⟨u, J, hu, hJcont, MemLp.coeFn_toLp hf_memLp⟩
+        refine ⟨⟨hf_memLp.toLp f, Submodule.le_topologicalClosure _ hmem_sub⟩, ?_⟩
+        filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) (hf_memLp.toLp f),
+          MemLp.coeFn_toLp hf_memLp] with x hx1 hx2
+        change vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) (hf_memLp.toLp f) x) =
+          symmPart (J x)
+        rw [hx1, hx2]
+        have hsym : (symmPart (J x)).IsSymm := by
+          ext i j; simp [symmPart]; ring
+        exact vec6ToSymmMat_symmMatToVec6 hsym
+      dense_c1_fields := by
+        intro v ε hε
+        have hv_cl : v.1 ∈ closure (c1CompatibleStrainSubmodule unitCubeDomain :
+            Set (Lp (EuclideanSpace ℝ (Fin 6)) 2 (volume.restrict unitCubeDomain.Ω))) := v.2
+        rw [Metric.mem_closure_iff] at hv_cl
+        obtain ⟨w, ⟨u, J, hu, hJcont, hw_ae⟩, hdist⟩ := hv_cl (Real.sqrt ε) (Real.sqrt_pos.mpr hε)
+        refine ⟨u, J, hu, hJcont.mono subset_closure, ?_, ?_, ?_⟩
+        · intro i j
+          exact (((continuousOn_pi.mp ((continuousOn_pi.mp hJcont) i)) j).mono
+            subset_closure).aestronglyMeasurable unitCubeDomain.measurableSet
+        · have hae : (fun x => frobNormSq (symmPart (J x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
+              fun x => ‖(w : Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
+            filter_upwards [hw_ae] with x hx
+            have hsym : (symmPart (J x)).IsSymm := by ext i j; simp [symmPart]; ring
+            rw [hx, ← vec6ToSymmMat_frobNormSq, vec6ToSymmMat_symmMatToVec6 hsym]
+          exact ((Lp.memLp w).integrable_norm_rpow two_ne_zero ENNReal.ofNat_ne_top).congr
+            (by filter_upwards [hae] with x hx; simpa [Real.rpow_two] using hx.symm)
+        · have hae_diff : (fun x => frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x) -
+              symmPart (J x))) =ᵐ[volume.restrict unitCubeDomain.Ω]
+              fun x => ‖((v.1 - w : Lp (EuclideanSpace ℝ (Fin 6)) 2 (volume.restrict unitCubeDomain.Ω)) :
+                Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 := by
+            filter_upwards [lpLinearRep_ae_eq (volume.restrict unitCubeDomain.Ω) v.1, hw_ae,
+              Lp.coeFn_sub v.1 w] with x hx1 hwx hsub
+            have hsym : (symmPart (J x)).IsSymm := by ext i j; simp [symmPart]; ring
+            rw [hx1, hsub, Pi.sub_apply, ← vec6ToSymmMat_symmMatToVec6 hsym, ← hwx]
+            have hminus : vec6ToSymmMat ((v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x) -
+                vec6ToSymmMat ((w : Vec3 → EuclideanSpace ℝ (Fin 6)) x) =
+                vec6ToSymmMat ((v.1 : Vec3 → EuclideanSpace ℝ (Fin 6)) x -
+                  (w : Vec3 → EuclideanSpace ℝ (Fin 6)) x) := by
+              rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_one_smul ℝ ((w : Vec3 → EuclideanSpace ℝ (Fin 6)) x),
+                vec6ToSymmMat_add, vec6ToSymmMat_smul, neg_one_smul]
+            rw [hminus, vec6ToSymmMat_frobNormSq]
+          have hnorm_sub : ∫ x in unitCubeDomain.Ω,
+              ‖((v.1 - w : Lp (EuclideanSpace ℝ (Fin 6)) 2 (volume.restrict unitCubeDomain.Ω)) :
+                Vec3 → EuclideanSpace ℝ (Fin 6)) x‖ ^ 2 = ‖v.1 - w‖ ^ 2 := by
+            rw [← real_inner_self_eq_norm_sq, L2.inner_def]
+            exact integral_congr_ae (Filter.Eventually.of_forall fun x => (real_inner_self_eq_norm_sq _).symm)
+          change ∫ x in unitCubeDomain.Ω,
+            frobNormSq (vec6ToSymmMat (lpLinearRep (volume.restrict unitCubeDomain.Ω) v.1 x) - symmPart (J x)) < ε
+          rw [integral_congr_ae hae_diff, hnorm_sub]
+          rw [dist_eq_norm] at hdist
+          have hsq : ‖v.1 - w‖ ^ 2 < (Real.sqrt ε) ^ 2 := by
+            nlinarith [norm_nonneg (v.1 - w), Real.sqrt_pos.mpr hε]
+          rwa [Real.sq_sqrt (le_of_lt hε)] at hsq }
+
+/-- Concrete compiled instantiation of the proved `H₀²((0, 1)³)` Beltrami–Sobolev construction
+on `unitCubeDomain` and `unitCubeElasticSobolevWitness`. -/
+noncomputable def unitCubeH02Witness :=
+  CoherentPhaseLaw.Proofs.SobolevH02.mkH02BeltramiSetup unitCubeDomain unitCubeElasticSobolevWitness
 
 /-- Concrete witness: positive-definite cubic crystal `(C11, C12, C44) = (2, 1, 1)`
 with `cahnY100 = 2`, `cahnY111 = 3`, and nontrivial quadratic-form energy on `1 : Mat3`. -/
